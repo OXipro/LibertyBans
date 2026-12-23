@@ -5,5 +5,54 @@ author: '${plugin.author}'
 description: ${plugin.description}
 website: ${plugin.url}
 api-version: 1.13
-softdepend: [LuckPerms, Vault]
+softdepend: [LuckPerms, Vault, PlaceholderAPI]
 folia-supported: true
+permissions:
+  libertybans.commands:
+    description: Base permission for LibertyBans commands
+    default: op
+  libertybans.admin:
+    description: Administrative LibertyBans commands
+    default: op
+    children:
+      libertybans.admin.reload: true
+      libertybans.admin.restart: true
+      libertybans.admin.addon: true
+      libertybans.admin.import: true
+      libertybans.admin.debug: true
+  libertybans.ban.do:
+    description: Issue bans
+    default: op
+  libertybans.mute.do:
+    description: Issue mutes
+    default: op
+  libertybans.warn.do:
+    description: Issue warns
+    default: op
+  libertybans.kick.do:
+    description: Issue kicks
+    default: op
+  libertybans.ban.undo:
+    description: Revoke bans
+    default: op
+  libertybans.mute.undo:
+    description: Revoke mutes
+    default: op
+  libertybans.warn.undo:
+    description: Revoke warns
+    default: op
+  libertybans.list.banlist:
+    description: View the ban list
+    default: op
+  libertybans.list.mutelist:
+    description: View the mute list
+    default: op
+  libertybans.list.history:
+    description: View punishment history
+    default: op
+  libertybans.alts.command:
+    description: Detect alternate accounts
+    default: op
+  libertybans.scope.default:
+    description: Use commands without specifying a scope
+    default: op

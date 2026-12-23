@@ -19,9 +19,9 @@
 
 package space.arim.libertybans.env.spigot;
 
+import com.oxipro.cmu.platformsupport.api.IPlatformSupport;
 import jakarta.inject.Inject;
 import net.kyori.adventure.text.Component;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
@@ -34,7 +34,6 @@ import org.bukkit.event.player.PlayerEvent;
 import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import space.arim.api.env.AudienceRepresenter;
 import space.arim.libertybans.core.env.PlatformListener;
 import space.arim.libertybans.core.selector.Guardian;
 import space.arim.omnibus.util.ThisClass;
@@ -46,15 +45,15 @@ public final class ChatListener implements PlatformListener, Listener {
 
 	private final Plugin plugin;
 	private final Guardian guardian;
-	private final AudienceRepresenter<CommandSender> audienceRepresenter;
+	private final IPlatformSupport platformSupport;
 
 	private static final Logger logger = LoggerFactory.getLogger(ThisClass.get());
 
 	@Inject
-	public ChatListener(Plugin plugin, Guardian guardian, AudienceRepresenter<CommandSender> audienceRepresenter) {
+	public ChatListener(Plugin plugin, Guardian guardian, IPlatformSupport platformSupport) {
 		this.plugin = plugin;
 		this.guardian = guardian;
-		this.audienceRepresenter = audienceRepresenter;
+		this.platformSupport = platformSupport;
 	}
 
 	@Override
@@ -103,7 +102,7 @@ public final class ChatListener implements PlatformListener, Listener {
 			return;
 		}
 		event.setCancelled(true);
-		audienceRepresenter.toAudience(player).sendMessage(message);
+		platformSupport.sendPlayerMessage(player, ComponentMessages.toPlatformText(message));
 	}
 
 }
