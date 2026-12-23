@@ -1,4 +1,0 @@
-org.libertybans
-bans-download
-${project.version}
-${deployment.self-impl-hash}
