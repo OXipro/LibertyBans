@@ -237,8 +237,6 @@
                                 <configuration>
                                     <arguments>
                                         <argument>build</argument>
-                                        <argument>--dependency-verification</argument>
-                                        <argument>lenient</argument>
                                         <argument>--stacktrace</argument>
                                     </arguments>
                                 </configuration>
@@ -264,36 +262,6 @@
                                 </goals>
                                 <configuration>
                                     <arguments>
-                                        <argument>build</argument>
-                                        <argument>-x</argument>
-                                        <argument>test</argument>
-                                        <argument>--stacktrace</argument>
-                                    </arguments>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>update-dependency-hashes</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>exec-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>build-gradle</id>
-                                <phase>prepare-package</phase>
-                                <goals>
-                                    <goal>exec</goal>
-                                </goals>
-                                <configuration>
-                                    <arguments>
-                                        <argument>--write-verification-metadata</argument>
-                                        <argument>sha512</argument>
                                         <argument>build</argument>
                                         <argument>-x</argument>
                                         <argument>test</argument>
