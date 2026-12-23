@@ -66,6 +66,16 @@
 							</excludes>
 						</filter>
 					</filters>
+					<relocations>
+						<relocation>
+							<pattern>com.oxipro.cmu</pattern>
+							<shadedPattern>space.arim.libertybans.libs.cmu</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>com.oxipro.cssdb</pattern>
+							<shadedPattern>space.arim.libertybans.libs.cssdb</shadedPattern>
+						</relocation>
+					</relocations>
 				</configuration>
 			</plugin>
 		</plugins>

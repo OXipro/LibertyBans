@@ -32,3 +32,8 @@ net.kyori
 adventure-text-serializer-plain
 ${adventure.version}
 a3389f99e0929c128cb55a05d6bd6b6f2775afb66e4f8344cefa010f98b7233e4cc4be00d5c945bf415984af02c73e72e724d2bc19ae03abda6d9c69cf134f78
+
+net.kyori
+adventure-text-minimessage
+${adventure.version}
+0c1becd9c86fa007fb02badbfea7cbb9dbf0c3793615db0927cf261744233db0eccb6d4d4d331d8bec41f06056c86b8a3729818e9c9394cc02964a365f339753

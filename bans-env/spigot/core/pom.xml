@@ -33,6 +33,13 @@
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<useModulePath>false</useModulePath>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
 					<useModulePath>false</useModulePath>
@@ -64,6 +71,33 @@
 		<dependency>
 			<groupId>org.libertybans</groupId>
 			<artifactId>bans-core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.oxipro.cmu.configlang</groupId>
+			<artifactId>bukkit</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.oxipro.cmu.platformsupport</groupId>
+			<artifactId>entrypoint</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.oxipro.cmu.eventnotifier</groupId>
+			<artifactId>core</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.oxipro.cmu.versionsupport</groupId>
+			<artifactId>sounds_version</artifactId>
+			<version>${versionsupport.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.oxipro.cmu.versionsupport</groupId>
+			<artifactId>hologram_common</artifactId>
+			<version>${versionsupport.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.oxipro.cmu.versionsupport</groupId>
+			<artifactId>tab_common</artifactId>
+			<version>${versionsupport.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>space.arim.api</groupId>
