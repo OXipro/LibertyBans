@@ -30,6 +30,7 @@ import space.arim.injector.MultiBinding;
 import space.arim.libertybans.core.config.ConfigHolder;
 import space.arim.libertybans.core.config.ConfigOptionsProvider;
 import space.arim.libertybans.core.config.ConfigResult;
+import space.arim.libertybans.core.configlang.ConfigFileFactory;
 import space.arim.omnibus.util.ThisClass;
 import space.arim.omnibus.util.concurrent.CentralisedFuture;
 import space.arim.omnibus.util.concurrent.FactoryOfTheFuture;
@@ -50,16 +51,19 @@ public final class StandardAddonCenter implements AddonCenter {
 	private final FactoryOfTheFuture futuresFactory;
 	private final Path folder;
 	private final ConfigOptionsProvider configOptions;
+	private final ConfigFileFactory configFiles;
 	private final Provider<Set<Addon<?>>> addons;
 
 	private final Map<Class<?>, ConfigWrapper<?>> configurations = new ConcurrentHashMap<>();
 
 	@Inject
 	public StandardAddonCenter(FactoryOfTheFuture futuresFactory, @Named("folder") Path folder,
-							   ConfigOptionsProvider configOptions, @MultiBinding Provider<Set<Addon<?>>> addons) {
+							   ConfigOptionsProvider configOptions, ConfigFileFactory configFiles,
+							   @MultiBinding Provider<Set<Addon<?>>> addons) {
 		this.futuresFactory = futuresFactory;
 		this.folder = folder;
         this.configOptions = configOptions;
+		this.configFiles = configFiles;
         this.addons = addons;
 	}
 
@@ -68,7 +72,7 @@ public final class StandardAddonCenter implements AddonCenter {
 
 		// Install configuration
 		ConfigWrapper<C> configWrapper = new ConfigWrapper<>(
-				new ConfigHolder<>(configClass, configOptions.getOptions()),
+				new ConfigHolder<>(configClass, configOptions.getOptions(), configFiles),
 				addonsFolder.resolve(addon.identifier() + ".yml")
 		);
 		configurations.put(configClass, configWrapper);

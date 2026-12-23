@@ -59,8 +59,8 @@ public final class AddonCommands extends AbstractSubCommandGroup {
 		return folder.resolve("addons");
 	}
 
-	private MessagesConfig.Admin.Addons addonConfig() {
-		return messages().admin().addons();
+	private MessagesConfig.Admin.Addons addonConfig(CmdSender sender) {
+		return messages(sender).admin().addons();
 	}
 
 	@Override
@@ -100,17 +100,17 @@ public final class AddonCommands extends AbstractSubCommandGroup {
 		@Override
 		public @Nullable ReactionStage<Void> execute() {
 			if (!hasPermission(sender())) {
-				sender().sendMessage(messages().admin().noPermission());
+				sender().sendMessage(messages(sender()).admin().noPermission());
 				return null;
 			}
 			if (!command().hasNext()) {
-				sender().sendMessage(addonConfig().usage());
+				sender().sendMessage(addonConfig(sender()).usage());
 				return null;
 			}
 			String firstArg = command().next();
 			switch (firstArg.toLowerCase(Locale.ROOT)) {
 			case "list":
-				var listing = addonConfig().listing();
+				var listing = addonConfig(sender()).listing();
 				var layout = listing.layout();
 				sender().sendMessage(Component.text()
 						.append(listing.message())
@@ -127,14 +127,14 @@ public final class AddonCommands extends AbstractSubCommandGroup {
 			case "reload":
 				return reloadCmd();
 			default:
-				sender().sendMessage(addonConfig().usage());
+				sender().sendMessage(addonConfig(sender()).usage());
 				break;
 			}
 			return null;
 		}
 
 		private ReactionStage<Void> installCmd() {
-			var installConfig = addonConfig().install();
+			var installConfig = addonConfig(sender()).install();
 			if (!command().hasNext()) {
 				sender().sendMessage(installConfig.usage());
 				return completedFuture(null);
@@ -167,7 +167,7 @@ public final class AddonCommands extends AbstractSubCommandGroup {
 					"The '/libertybans addon reload' command is deprecated and will be removed in a " +
 							"future release. Please use '/libertybans reload' instead."
 			);
-			var reloadConfig = addonConfig().reloadAddon();
+			var reloadConfig = addonConfig(sender()).reloadAddon();
 			if (!command().hasNext()) {
 				sender().sendMessage(reloadConfig.usage());
 				return completedFuture(null);

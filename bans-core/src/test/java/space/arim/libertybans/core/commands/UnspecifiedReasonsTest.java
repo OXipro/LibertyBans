@@ -59,6 +59,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -102,7 +103,8 @@ public class UnspecifiedReasonsTest {
 		}
 		{
 			MessagesConfig messagesConfig = mock(MessagesConfig.class);
-			when(configs.getMessagesConfig()).thenReturn(messagesConfig);
+			lenient().when(configs.getMessagesConfig()).thenReturn(messagesConfig);
+			lenient().when(configs.getMessagesConfig(any(CmdSender.class))).thenReturn(messagesConfig);
 			AdditionsSection additionsSection = mock(AdditionsSection.class);
 			when(messagesConfig.additions()).thenReturn(additionsSection);
 			when(additionsSection.forType(PunishmentType.BAN)).thenReturn(section);

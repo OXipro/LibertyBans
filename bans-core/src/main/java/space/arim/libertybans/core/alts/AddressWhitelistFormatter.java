@@ -47,24 +47,30 @@ public class AddressWhitelistFormatter {
     }
 
     public Component formatMessage(KeysetPage<AddressWhitelist.Entry, InstantThenAddress> response, int page) {
-        var listingConf = configs.getMessagesConfig().ipRecords().whitelist().list().layout();
+        return formatMessage(response, page, null);
+    }
+
+    public Component formatMessage(KeysetPage<AddressWhitelist.Entry, InstantThenAddress> response, int page,
+                                   java.util.UUID viewerId) {
+        var listingConf = configs.getMessagesConfig(viewerId).ipRecords().whitelist().list().layout();
         return new FormatAccounts<>(
                 adventure5Compat,
                 listingConf,
                 response
-        ).format(null, page, new EntryFormat(configs, listingConf, formatter));
+        ).format(null, page, new EntryFormat(configs, listingConf, formatter, viewerId));
     }
 
-    private record EntryFormat(Configs configs, AddressWhitelistListLayout listingConf, InternalFormatter formatter) implements FormatAccounts.ElementFormat<AddressWhitelist.Entry> {
+    private record EntryFormat(Configs configs, AddressWhitelistListLayout listingConf, InternalFormatter formatter,
+                               java.util.UUID viewerId) implements FormatAccounts.ElementFormat<AddressWhitelist.Entry> {
 
         @Override
         public ComponentLike format(@Nullable String target, AddressWhitelist.Entry entry) {
             Operator operator = entry.operator();
             String operatorDisplay;
             if (operator instanceof PlayerOperator) {
-                operatorDisplay = Objects.requireNonNullElse(entry.operatorName(), configs.getMessagesConfig().formatting().victimDisplay().playerNameUnknown());
+                operatorDisplay = Objects.requireNonNullElse(entry.operatorName(), configs.getMessagesConfig(viewerId).formatting().victimDisplay().playerNameUnknown());
             } else {
-                operatorDisplay = configs.getMessagesConfig().formatting().consoleDisplay();
+                operatorDisplay = configs.getMessagesConfig(viewerId).formatting().consoleDisplay();
             }
             return listingConf.layout()
                     .replaceText("%ADDRESS%", entry.address().toString())

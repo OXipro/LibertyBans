@@ -44,15 +44,21 @@ public class AccountHistoryFormatter {
     }
 
 	public Component formatMessage(KeysetPage<KnownAccount, Instant> response, String target, int page) {
-		AccountHistorySection.Listing listingConf = configs.getMessagesConfig().accountHistory().listing();
+		return formatMessage(response, target, page, null);
+	}
+
+	public Component formatMessage(KeysetPage<KnownAccount, Instant> response, String target, int page,
+								   java.util.UUID viewerId) {
+		AccountHistorySection.Listing listingConf = configs.getMessagesConfig(viewerId).accountHistory().listing();
 		return new FormatAccounts<>(
 				adventure5Compat,
 				listingConf,
 				response
-		).format(target, page, new KnownAccountFormat(configs, listingConf, formatter));
+		).format(target, page, new KnownAccountFormat(configs, listingConf, formatter, viewerId));
 	}
 
-	private record KnownAccountFormat(Configs configs, AccountHistorySection.Listing listingConf, InternalFormatter formatter)
+	private record KnownAccountFormat(Configs configs, AccountHistorySection.Listing listingConf, InternalFormatter formatter,
+									  java.util.UUID viewerId)
 			implements FormatAccounts.ElementFormat<KnownAccount> {
 
 		@Override
@@ -61,7 +67,7 @@ public class AccountHistoryFormatter {
 			return listingConf.layout()
 					.replaceText("%TARGET%", target)
 					.replaceText("%USERNAME%", knownAccount.latestUsername().orElseGet(
-							() -> configs.getMessagesConfig().formatting().victimDisplay().playerNameUnknown()
+							() -> configs.getMessagesConfig(viewerId).formatting().victimDisplay().playerNameUnknown()
 					))
 					.replaceText("%ADDRESS%", knownAccount.address().toString())
 					.replaceText("%DATE_RECORDED%", formatter.formatAbsoluteDate(recorded))

@@ -26,11 +26,13 @@ import net.kyori.adventure.text.Component;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.jooq.DSLContext;
 import space.arim.libertybans.api.NetworkAddress;
+import space.arim.libertybans.core.config.Configs;
 import space.arim.libertybans.core.database.execute.QueryExecutor;
 import space.arim.libertybans.core.selector.EnforcementConfig;
 import space.arim.omnibus.util.concurrent.CentralisedFuture;
 
 import java.time.Instant;
+import java.util.UUID;
 
 import static space.arim.libertybans.core.schema.tables.Addresses.ADDRESSES;
 
@@ -38,14 +40,16 @@ import static space.arim.libertybans.core.schema.tables.Addresses.ADDRESSES;
 public final class AddressManagement {
 
     private final Provider<QueryExecutor> queryExecutor;
+    private final Configs configs;
 
     @Inject
-    public AddressManagement(Provider<QueryExecutor> queryExecutor) {
+    public AddressManagement(Provider<QueryExecutor> queryExecutor, Configs configs) {
         this.queryExecutor = queryExecutor;
+        this.configs = configs;
     }
 
     public @Nullable Component hasExceededLimit(DSLContext context, EnforcementConfig enforcementConfig,
-                                                NetworkAddress address, Instant currentTime) {
+                                                NetworkAddress address, Instant currentTime, UUID viewerId) {
         var config = enforcementConfig.connectionLimiter();
         if (config.enable()) {
             Instant timeBeforeDuration = currentTime.minusSeconds(config.durationSeconds());
@@ -57,7 +61,7 @@ public final class AddressManagement {
                     .fetchSingle()
                     .value1();
             if (count > config.limit()) {
-                return config.message();
+                return configs.getMessagesConfig(viewerId).misc().connectionLimitDenial();
             }
         }
         return null;

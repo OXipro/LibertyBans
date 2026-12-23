@@ -80,8 +80,7 @@ public final class PluginInfoMessage {
 	}
 
 	public void send(CmdSender sender) {
-		String message =
-				"&9----------------------------------------------------------\n" +
+		send(sender, "&9----------------------------------------------------------\n" +
 				"&d&l" + PluginInfo.NAME + " &r&e&l" +  PluginInfo.VERSION +
 				" &7on " + platformId.name() + ' ' + platformId.version() + "&r\n" +
 				"&7" + PluginInfo.DESCRIPTION + "\n" +
@@ -90,7 +89,20 @@ public final class PluginInfoMessage {
 				"&7Maintainers: " + maintainers + "\n" +
 				"&7Collaborators: " + collaborators + "\n" +
 				"&7Commended Users: " + commendedUsers + "\n" +
-				"&9----------------------------------------------------------\n";
+				"&9----------------------------------------------------------\n");
+	}
+
+	public void send(CmdSender sender, String template) {
+		String message = template
+				.replace("%NAME%", PluginInfo.NAME)
+				.replace("%VERSION%", PluginInfo.VERSION)
+				.replace("%PLATFORM%", platformId.name())
+				.replace("%PLATFORM_VERSION%", platformId.version())
+				.replace("%DESCRIPTION%", PluginInfo.DESCRIPTION)
+				.replace("%URL%", PluginInfo.URL)
+				.replace("%MAINTAINERS%", maintainers.toString())
+				.replace("%COLLABORATORS%", collaborators.toString())
+				.replace("%COMMENDED%", commendedUsers.toString());
 		sender.sendLiteralMessageNoPrefix(message);
 	}
 

@@ -19,34 +19,30 @@
 
 package space.arim.libertybans.core.commands.usage;
 
+import com.oxipro.cmu.configlang.api.language.ILanguage;
+import com.oxipro.cmu.platformsupport.text.MixedTextParser;
 import jakarta.inject.Inject;
-import net.kyori.adventure.text.Component;
-import space.arim.api.jsonchat.adventure.util.Adventure5Compat;
+import space.arim.libertybans.api.language.LanguagePaths;
 import space.arim.libertybans.core.commands.CommandPackage;
 import space.arim.libertybans.core.config.Configs;
+import space.arim.libertybans.core.configlang.language.LanguageService;
 import space.arim.libertybans.core.env.CmdSender;
-
-import java.util.EnumMap;
 
 public class StandardUsageGlossary implements UsageGlossary {
 
 	private final Configs configs;
-	private final EnumMap<UsageSection, Component> allContents;
+	private final LanguageService languageService;
 
 	@Inject
-	public StandardUsageGlossary(Configs configs, Adventure5Compat adventure5Compat) {
+	public StandardUsageGlossary(Configs configs, LanguageService languageService) {
 		this.configs = configs;
-		EnumMap<UsageSection, Component> allContents = new EnumMap<>(UsageSection.class);
-		for (UsageSection section : UsageSection.values()) {
-			allContents.put(section, section.loadContent(adventure5Compat));
-		}
-		this.allContents = allContents;
+		this.languageService = languageService;
 	}
 
 	@Override
 	public void sendUsage(CmdSender sender, CommandPackage command, boolean explicit) {
 		if (!explicit) {
-			sender.sendMessage(configs.getMessagesConfig().all().usage());
+			sender.sendMessage(configs.getMessagesConfig(sender).all().usage());
 		}
 		UsageSection[] sections = UsageSection.values();
 		int page = 1;
@@ -58,9 +54,13 @@ public class StandardUsageGlossary implements UsageGlossary {
 				page = 1;
 			}
 		}
+		ILanguage language = languageService.getPlayerLanguage(sender.viewerId());
 		UsageSection section = sections[page - 1];
-		sender.sendMessageNoPrefix(allContents.get(section));
-		sender.sendLiteralMessage("&ePage " + page + "/4. &7Use /libertybans usage <page> to navigate");
+		sender.sendMessageNoPrefix(section.loadContent(language));
+		String navigation = language.getMessage(LanguagePaths.USAGE_PAGE_NAVIGATION)
+				.replace("%PAGE%", Integer.toString(page))
+				.replace("%PAGES%", Integer.toString(sections.length));
+		sender.sendMessageNoPrefix(MixedTextParser.INSTANCE.parse(navigation));
 	}
 
 }

@@ -42,6 +42,7 @@ public class CommandsCore implements Commands {
 	private final FuturePoster futurePoster;
 	private final UsageGlossary usage;
 	private final PluginInfoMessage infoMessage;
+	private final space.arim.libertybans.core.configlang.language.LanguageService languageService;
 
 	private final Set<SubCommandGroup> subCommandGroups;
 
@@ -50,11 +51,13 @@ public class CommandsCore implements Commands {
 	@Inject
 	public CommandsCore(Configs configs, FuturePoster futurePoster,
 						UsageGlossary usage, PluginInfoMessage infoMessage,
+						space.arim.libertybans.core.configlang.language.LanguageService languageService,
 						@MultiBinding Set<SubCommandGroup> subCommandGroups) {
 		this.configs = configs;
 		this.futurePoster = futurePoster;
 		this.usage = usage;
 		this.infoMessage = infoMessage;
+		this.languageService = languageService;
 		this.subCommandGroups = subCommandGroups;
 	}
 
@@ -75,17 +78,18 @@ public class CommandsCore implements Commands {
 	public void execute(CmdSender sender, CommandSource source) {
 		CommandPackage args = new CommandPackage(source);
 		if (!sender.hasPermission(BASE_COMMAND_PERMISSION)) {
-			sender.sendMessage(configs.getMessagesConfig().all().basePermissionMessage());
+			sender.sendMessage(configs.getMessagesConfig(sender).all().basePermissionMessage());
 			return;
 		}
 		if (!args.hasNext()) {
 			infoMessage.send(sender);
-			sender.sendLiteralMessage("&7Use '/libertybans usage' for help");
+			sender.sendMessage(configs.getMessagesConfig(sender).all().usage());
 			return;
 		}
 		String firstArg = args.next().toLowerCase(Locale.ROOT);
 		if (firstArg.equals("version") || firstArg.equals("about")) {
-			infoMessage.send(sender);
+			infoMessage.send(sender, languageService.getPlayerLanguage(sender.viewerId())
+					.getMessage(space.arim.libertybans.api.language.LanguagePaths.USAGE_ABOUT));
 			return;
 		}
 		SubCommandGroup subCommand = getMatchingSubCommand(firstArg);

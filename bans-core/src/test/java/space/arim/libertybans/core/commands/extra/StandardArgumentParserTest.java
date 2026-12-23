@@ -37,7 +37,6 @@ import space.arim.libertybans.api.Operator;
 import space.arim.libertybans.api.PlayerOperator;
 import space.arim.libertybans.api.PlayerVictim;
 import space.arim.libertybans.api.Victim;
-import space.arim.libertybans.api.formatter.PunishmentFormatter;
 import space.arim.libertybans.api.scope.ServerScope;
 import space.arim.libertybans.core.commands.CommandPackage;
 import space.arim.libertybans.core.commands.ComponentMatcher;
@@ -89,7 +88,7 @@ public class StandardArgumentParserTest {
 	private final Component notFoundMessage = Component.text("Not found", NamedTextColor.RED);
 
 	public StandardArgumentParserTest(
-			@Mock Configs configs, @Mock InternalScopeManager scopeManager, @Mock PunishmentFormatter formatter,
+			@Mock Configs configs, @Mock InternalScopeManager scopeManager, @Mock space.arim.libertybans.core.config.InternalFormatter formatter,
 			@Mock UUIDManager uuidManager, @Mock CmdSender sender, @Mock MessagesConfig messagesConfig,
 			@Mock MessagesConfig.All allConfig, @Mock MessagesConfig.All.NotFound notFoundConfig) {
 		this.configs = configs;
@@ -106,6 +105,7 @@ public class StandardArgumentParserTest {
 	@BeforeEach
 	public void setupMocks() {
 		lenient().when(configs.getMessagesConfig()).thenReturn(messagesConfig).getMock();
+		lenient().when(configs.getMessagesConfig(any(space.arim.libertybans.core.env.CmdSender.class))).thenReturn(messagesConfig);
 		lenient().when(messagesConfig.all()).thenReturn(allConfig);
 		lenient().when(allConfig.notFound()).thenReturn(notFoundConfig);
 	}

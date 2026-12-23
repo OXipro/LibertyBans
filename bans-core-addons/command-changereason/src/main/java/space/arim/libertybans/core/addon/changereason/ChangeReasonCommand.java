@@ -117,7 +117,7 @@ public final class ChangeReasonCommand extends AbstractSubCommandGroup {
 						return futuresFactory().completedFuture(config.notFound().replaceText("%ID%", idString).asComponent());
 					}
 					return formatter.formatWithPunishment(
-							config.success().replaceText("%OLD_REASON%", oldReason), newPunishment.get()
+							config.success().replaceText("%OLD_REASON%", oldReason), newPunishment.get(), sender().viewerId()
 					);
 				}).thenAccept(sender()::sendMessage);
 			});

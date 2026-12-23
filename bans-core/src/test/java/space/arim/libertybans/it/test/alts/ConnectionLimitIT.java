@@ -55,35 +55,46 @@ public class ConnectionLimitIT {
 	private final Provider<QueryExecutor> queryExecutor;
 	private final SettableTime time;
 	private final ConnectionLimitConfig conf;
+	private final space.arim.libertybans.core.config.Configs configs;
 
 	private AddressManagement limiter;
 
 	@Inject
 	public ConnectionLimitIT(Provider<QueryExecutor> queryExecutor, SettableTime time,
-							 @Mock @DontInject ConnectionLimitConfig conf) {
+							 @Mock @DontInject ConnectionLimitConfig conf,
+							 @Mock @DontInject space.arim.libertybans.core.config.Configs configs) {
 		this.queryExecutor = queryExecutor;
 		this.time = time;
 		this.conf = conf;
+		this.configs = configs;
 	}
 
 	@BeforeEach
 	public void setupConfiguration() {
 		when(conf.enable()).thenReturn(true);
-		limiter = new AddressManagement(queryExecutor);
+		limiter = new AddressManagement(queryExecutor, configs);
 	}
 
 	private Component exceededLimit(NetworkAddress address) {
 		EnforcementConfig enforcementConfig = mock(EnforcementConfig.class);
 		when(enforcementConfig.connectionLimiter()).thenReturn(conf);
 		return queryExecutor.get().query((context) ->
-				limiter.hasExceededLimit(context, enforcementConfig, address, time.currentTimestamp())
+				limiter.hasExceededLimit(context, enforcementConfig, address, time.currentTimestamp(), UUID.randomUUID())
 		).join();
+	}
+
+	private void stubDenial(Component denialMessage) {
+		space.arim.libertybans.core.config.MessagesConfig messagesConfig = mock(space.arim.libertybans.core.config.MessagesConfig.class);
+		space.arim.libertybans.core.config.MessagesConfig.Misc misc = mock(space.arim.libertybans.core.config.MessagesConfig.Misc.class);
+		when(configs.getMessagesConfig(org.mockito.ArgumentMatchers.<java.util.UUID>any())).thenReturn(messagesConfig);
+		when(messagesConfig.misc()).thenReturn(misc);
+		when(misc.connectionLimitDenial()).thenReturn(denialMessage);
 	}
 
 	@TestTemplate
 	public void exceededLimit(Guardian guardian) {
 		Component denialMessage = Component.text("Denied due to limit");
-		when(conf.message()).thenReturn(denialMessage);
+		stubDenial(denialMessage);
 		when(conf.durationSeconds()).thenReturn(Duration.ofHours(4L).toSeconds());
 		when(conf.limit()).thenReturn(2);
 
@@ -102,7 +113,7 @@ public class ConnectionLimitIT {
 	@TestTemplate
 	public void sufficientTimePassed(Guardian guardian) {
 		Component denialMessage = Component.text("Denied due to limit");
-		when(conf.message()).thenReturn(denialMessage);
+		stubDenial(denialMessage);
 		when(conf.durationSeconds()).thenReturn(Duration.ofHours(2L).toSeconds());
 		when(conf.limit()).thenReturn(2);
 

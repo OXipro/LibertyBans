@@ -28,6 +28,14 @@ public interface Configs extends Part {
 	MainConfig getMainConfig();
 	
 	MessagesConfig getMessagesConfig();
+
+	default MessagesConfig getMessagesConfig(java.util.UUID playerId) {
+		return getMessagesConfig();
+	}
+
+	default MessagesConfig getMessagesConfig(space.arim.libertybans.core.env.CmdSender sender) {
+		return getMessagesConfig(sender.viewerId());
+	}
 	
 	SqlConfig getSqlConfig();
 

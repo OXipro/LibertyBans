@@ -20,29 +20,28 @@
 package space.arim.libertybans.core.config;
 
 import jakarta.inject.Inject;
+import space.arim.api.jsonchat.adventure.ChatMessageComponentSerializer;
+import space.arim.api.jsonchat.adventure.JsonSkFormattingSerializer;
 import space.arim.api.jsonchat.adventure.util.Adventure5Compat;
-import space.arim.dazzleconf.ConfigurationOptions;
+import space.arim.libertybans.core.configlang.ViewOptions;
 
 public final class ConfigOptionsProvider {
 
     private final Adventure5Compat adventure5Compat;
-    private ConfigurationOptions options;
+    private ViewOptions options;
 
     @Inject
     public ConfigOptionsProvider(Adventure5Compat adventure5Compat) {
         this.adventure5Compat = adventure5Compat;
     }
 
-    @SuppressWarnings("deprecation")
-    public ConfigurationOptions getOptions() {
-        ConfigurationOptions options = this.options;
-        // Racy read fine; creation is idempotent
+    public ViewOptions getOptions() {
+        ViewOptions options = this.options;
         if (options == null) {
-            ConfigurationOptions.Builder optionsBuilder = new ConfigurationOptions.Builder()
-                    .setDottedPathInConfKey(true)
-                    .setCreateSingleElementCollections(true);
-            ConfigSerialisers.addTo(adventure5Compat, optionsBuilder);
-            options = optionsBuilder.build();
+            options = new ViewOptions(
+                    adventure5Compat,
+                    new ChatMessageComponentSerializer(new JsonSkFormattingSerializer(), adventure5Compat)
+            );
             this.options = options;
         }
         return options;

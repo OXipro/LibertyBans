@@ -19,14 +19,24 @@
 
 package space.arim.libertybans.core.env;
 
+import java.util.UUID;
 import java.util.stream.Stream;
 
 import net.kyori.adventure.text.ComponentLike;
 import space.arim.libertybans.api.Operator;
+import space.arim.libertybans.api.PlayerOperator;
 
 public interface CmdSender {
 
 	Operator getOperator();
+
+	/**
+	 * Player UUID used for per-player language resolution, or {@code null} for console.
+	 */
+	default UUID viewerId() {
+		Operator operator = getOperator();
+		return operator instanceof PlayerOperator playerOperator ? playerOperator.getUUID() : null;
+	}
 
 	boolean hasPermission(String permission);
 

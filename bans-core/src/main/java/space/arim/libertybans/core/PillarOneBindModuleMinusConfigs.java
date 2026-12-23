@@ -34,6 +34,8 @@ import space.arim.libertybans.core.punish.StandardGlobalEnforcement;
 import space.arim.libertybans.core.punish.StandardLocalEnforcer;
 import space.arim.libertybans.core.scope.InternalScopeManager;
 import space.arim.libertybans.core.scope.StandardScopeManager;
+import space.arim.libertybans.core.configlang.language.ConnectingPlayersLocaleProbe;
+import space.arim.libertybans.core.configlang.language.PlatformLocaleProbe;
 import space.arim.libertybans.core.selector.InternalSelector;
 import space.arim.libertybans.core.selector.SelectorImpl;
 
@@ -73,5 +75,9 @@ public abstract class PillarOneBindModuleMinusConfigs {
 
 	public AddonCenter addonCenter(StandardAddonCenter addonCenter) {
 		return addonCenter;
+	}
+
+	public PlatformLocaleProbe platformLocaleProbe(ConnectingPlayersLocaleProbe probe) {
+		return probe;
 	}
 }

@@ -18,56 +18,37 @@
  */
 package space.arim.libertybans.core.commands.usage;
 
+import com.oxipro.cmu.configlang.api.language.ILanguage;
+import com.oxipro.cmu.platformsupport.text.MixedTextParser;
+import net.kyori.adventure.text.Component;
+import space.arim.libertybans.api.language.LanguagePaths;
+
 import java.util.List;
 import java.util.Locale;
 
-import net.kyori.adventure.text.Component;
-import space.arim.api.jsonchat.adventure.ChatMessageComponentSerializer;
-import space.arim.api.jsonchat.adventure.JsonSkFormattingSerializer;
-import space.arim.api.jsonchat.adventure.util.Adventure5Compat;
-
 enum UsageSection {
 
-	PUNISH("&e/ban, /ipban &7- ban players",
-			"&e/mute, /ipmute &7- mute players",
-			"&e/warn, /ipwarn &7- warn players",
-			"&e/kick, /ipkick &7- kick players"),
-	UNPUNISH("&e/unban, /unbanip &7- undo a ban",
-			"&e/unmute, /unmuteip &7- undo a mute",
-			"&e/unwarn, /unwarnip &7- undo a warn"),
-	LIST("&e/banlist &7- view active bans",
-			"&e/mutelist &7- view active mutes",
-			"&e/history &7- view a player's history",
-			"&e/warns &7- view a player's warns",
-			"&e/blame &7- view another staff member's punishments"),
-	ALT_MANAGEMENT("&e/alts &7- detect alt accounts",
-			"&e/accounthistory &7- list and modify stored join history"),
-	OTHER("&e/libertybans &7usage - shows this",
-			"&e/libertybans &7about - shows version and plugin information",
-			"&e/libertybans &7debug - outputs debug information"),
-	ADMIN("&e/libertybans &7reload - reload config.yml and language configuration",
-			"&e/libertybans &7restart - perform a full restart; reloads everything including database connections",
-			"&e/libertybans &7addon - manage installed addons",
-			"&e/libertybans &7import - imports from another plugin");
-	
-	private final String[] lines;
-	
-	UsageSection(String...lines) {
-		this.lines = lines;
+	PUNISH,
+	UNPUNISH,
+	LIST,
+	ALT_MANAGEMENT,
+	OTHER,
+	ADMIN;
+
+	String pathKey() {
+		return name().toLowerCase(Locale.ROOT).replace('_', '-');
 	}
 
-	Component loadContent(Adventure5Compat adventure5Compat) {
-		String name = name().replace("_", " ");
-		String formattedName = name.charAt(0) + name.substring(1).toLowerCase(Locale.ROOT);
-		String headerString = "&b" + formattedName + " commands:";
-
-		ChatMessageComponentSerializer serializer = new ChatMessageComponentSerializer(new JsonSkFormattingSerializer(), adventure5Compat);
-		Component[] components = new Component[1 + (2 * lines.length)];
-		components[0] = serializer.deserialize(headerString);
+	Component loadContent(ILanguage language) {
+		MixedTextParser parser = MixedTextParser.INSTANCE;
+		String header = language.getMessage(LanguagePaths.usageHeader(pathKey()));
+		List<String> lines = language.getMessageAsList(LanguagePaths.usageLines(pathKey()));
+		Component[] components = new Component[1 + (2 * lines.size())];
+		components[0] = parser.parse(header);
 		int n = 1;
 		for (String command : lines) {
 			components[n] = Component.newline();
-			components[n + 1] = serializer.deserialize(command);
+			components[n + 1] = parser.parse(command);
 			n += 2;
 		}
 		return Component.empty().children(List.of(components));

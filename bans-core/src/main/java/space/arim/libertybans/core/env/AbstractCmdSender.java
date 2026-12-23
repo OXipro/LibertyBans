@@ -58,7 +58,9 @@ public abstract class AbstractCmdSender<@PlatformCommandSender C> implements Cmd
 
 	@Override
 	public void sendMessage(ComponentLike message) {
-		sendMessageNoPrefix(formatter.prefix(message));
+		sendMessageNoPrefix(formatter instanceof space.arim.libertybans.core.config.Formatter concrete
+				? concrete.prefix(message, viewerId())
+				: formatter.prefix(message));
 	}
 
 	@Override

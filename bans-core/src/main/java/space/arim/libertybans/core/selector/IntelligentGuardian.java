@@ -50,11 +50,13 @@ public final class IntelligentGuardian implements Guardian {
 	private final InternalSelector selector;
 	private final UUIDManager uuidManager;
 	private final MuteCache muteCache;
+	private final space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier;
 
 	@Inject
 	public IntelligentGuardian(Configs configs, FuturePoster futurePoster, FactoryOfTheFuture futuresFactory,
 							   ScopeManager scopeManager, InternalSelector selector,
-							   UUIDManager uuidManager, MuteCache muteCache) {
+							   UUIDManager uuidManager, MuteCache muteCache,
+							   space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier) {
 		this.configs = configs;
         this.futurePoster = futurePoster;
         this.futuresFactory = futuresFactory;
@@ -62,6 +64,7 @@ public final class IntelligentGuardian implements Guardian {
 		this.selector = selector;
 		this.uuidManager = uuidManager;
 		this.muteCache = muteCache;
+		this.punishmentNotifier = punishmentNotifier;
 	}
 
 	private static <R> Function<Throwable, R> timeoutHandler(String where) {
@@ -114,7 +117,12 @@ public final class IntelligentGuardian implements Guardian {
 		if (command != null && !blockForMuted(command)) {
 			return futuresFactory.completedFuture(null);
 		}
-		return muteCache.getCachedMuteMessage(uuid, address).thenApply((opt) -> opt.orElse(null));
+		return muteCache.getCachedMuteMessage(uuid, address).thenApply((opt) -> {
+			if (opt.isPresent()) {
+				punishmentNotifier.notifyEnforcement(uuid, space.arim.libertybans.core.event.PunishmentNotifyKeys.enforceMute());
+			}
+			return opt.orElse(null);
+		});
 	}
 
 	private boolean blockForMuted(String command) {

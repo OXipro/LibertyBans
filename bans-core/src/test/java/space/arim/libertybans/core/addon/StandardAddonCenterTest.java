@@ -58,6 +58,7 @@ public class StandardAddonCenterTest {
 		Set<Addon<?>> addons = new HashSet<>();
 		addonCenter = new StandardAddonCenter(
 				new IndifferentFactoryOfTheFuture(), folder, new ConfigOptionsProvider(Adventure5Compat.DEFAULT),
+				new space.arim.libertybans.core.configlang.StandaloneConfigFileFactory(folder),
 				() -> Collections.unmodifiableSet(addons)
 		);
 		simpleAddon = new SimpleAddon(addonCenter);

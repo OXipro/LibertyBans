@@ -24,6 +24,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.mockito.Mockito.lenient;
 import space.arim.libertybans.core.commands.usage.PluginInfoMessage;
 import space.arim.libertybans.core.commands.usage.UsageGlossary;
 import space.arim.libertybans.core.config.Configs;
@@ -59,7 +61,8 @@ public class CommandsCoreTest {
 	}
 
 	private CommandsCore newCommandsCore(Set<SubCommandGroup> subCommands) {
-		return new CommandsCore(configs, futurePoster, usage, new PluginInfoMessage(), subCommands);
+		return new CommandsCore(configs, futurePoster, usage, new PluginInfoMessage(),
+				mock(space.arim.libertybans.core.configlang.language.LanguageService.class), subCommands);
 	}
 
 	@Test
@@ -69,6 +72,7 @@ public class CommandsCoreTest {
 		MessagesConfig messagesConfig = mock(MessagesConfig.class);
 		MessagesConfig.All all = mock(MessagesConfig.All.class);
 		when(configs.getMessagesConfig()).thenReturn(messagesConfig);
+		lenient().when(configs.getMessagesConfig(sender)).thenReturn(messagesConfig);
 		when(messagesConfig.all()).thenReturn(all);
 		when(all.basePermissionMessage()).thenReturn(noPermMessage);
 

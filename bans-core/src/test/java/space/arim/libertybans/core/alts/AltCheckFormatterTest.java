@@ -44,6 +44,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -63,7 +64,9 @@ public class AltCheckFormatterTest {
 	@BeforeEach
 	public void setAltCheckFormatter(@Mock Configs configs, @Mock MessagesConfig messagesConfig,
 									 @Mock AltsSection altsSection) {
-		when(configs.getMessagesConfig()).thenReturn(messagesConfig);
+		lenient().when(configs.getMessagesConfig()).thenReturn(messagesConfig);
+		lenient().when(configs.getMessagesConfig(org.mockito.ArgumentMatchers.<java.util.UUID>any())).thenReturn(messagesConfig);
+		lenient().when(configs.getMessagesConfig((java.util.UUID) null)).thenReturn(messagesConfig);
 		when(messagesConfig.alts()).thenReturn(altsSection);
 		when(altsSection.formatting()).thenReturn(conf);
 		altCheckFormatter = new AltCheckFormatter(configs, formatter, Adventure5Compat.DEFAULT);

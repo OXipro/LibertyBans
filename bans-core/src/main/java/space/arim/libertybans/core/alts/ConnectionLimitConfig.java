@@ -19,7 +19,6 @@
 
 package space.arim.libertybans.core.alts;
 
-import net.kyori.adventure.text.Component;
 import space.arim.dazzleconf.annote.ConfComments;
 import space.arim.dazzleconf.annote.ConfDefault;
 import space.arim.dazzleconf.annote.ConfHeader;
@@ -45,13 +44,9 @@ public interface ConnectionLimitConfig {
 
 	@ConfKey("duration-seconds")
 	@ConfComments({"What is the duration within which recent joins are counted against the limit?",
-			"The default is 30 minutes and the value is specified in seconds."})
+			"The default is 30 minutes and the value is specified in seconds.",
+			"The denial message is taken from the connecting player's language file."})
 	@ConfDefault.DefaultInteger(1800)
 	@NumericRange(min = 1)
 	long durationSeconds();
-
-	@ConfKey("denial-message")
-	@ConfComments("The message when a player is denied from joining due to the limit")
-	@ConfDefault.DefaultString("There have been too many connections from your IP address recently")
-	Component message();
 }

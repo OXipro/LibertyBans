@@ -1,0 +1,12 @@
+# CSSDB Custom Stats and Settings DataBase
+# Player languages are stored here (key lang_iso), not in LibertyBans SQL.
+# LibertyBans punishments stay in sql.yml (PostgreSQL recommended for Velocity + backends).
+enabled: false
+database:
+  provider: postgresql
+  host: "localhost"
+  port: 5432
+  database: "cssdb"
+  username: "cssdb"
+  password: "password"
+  jdbcUrl: "jdbc:postgresql://{host}:{port}/{database}"

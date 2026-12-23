@@ -103,7 +103,7 @@ public final class ExtendCommand extends AbstractSubCommandGroup {
 				return null;
 			}
 			String durationArg = command().next();
-			Duration extension = new DurationParser(messages().formatting().permanentArguments()).parse(durationArg);
+			Duration extension = new DurationParser(messages(sender()).formatting().permanentArguments()).parse(durationArg);
 			if (extension.isNegative()) {
 				sender().sendMessage(config.invalidDuration().replaceText("%DURATION_ARG%", durationArg));
 				return null;
@@ -128,7 +128,7 @@ public final class ExtendCommand extends AbstractSubCommandGroup {
 					if (newPunishment.isEmpty()) {
 						return futuresFactory().completedFuture(config.notFound().replaceText("%ID%", idString).asComponent());
 					}
-					return formatter.formatWithPunishment(config.success(), newPunishment.get());
+					return formatter.formatWithPunishment(config.success(), newPunishment.get(), sender().viewerId());
 				}).thenAccept(sender()::sendMessage);
 			});
 		}

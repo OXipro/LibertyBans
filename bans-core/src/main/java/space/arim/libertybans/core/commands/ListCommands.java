@@ -110,7 +110,7 @@ public class ListCommands extends AbstractSubCommandGroup {
 		Execution(CmdSender sender, CommandPackage command, ListType listType) {
 			super(sender, command);
 			this.listType = listType;
-			section = messages().lists().forType(listType);
+			section = messages(sender).lists().forType(listType);
 		}
 
 		@Override
@@ -253,7 +253,7 @@ public class ListCommands extends AbstractSubCommandGroup {
 			ComponentText body = section.layoutBody();
 			Map<Punishment, CentralisedFuture<Component>> entries = new HashMap<>(punishments.size());
 			for (Punishment punishment : punishments) {
-				entries.put(punishment, formatter.formatWithPunishment(body, punishment));
+				entries.put(punishment, formatter.formatWithPunishment(body, punishment, sender().viewerId()));
 			}
 
 			int page = pageAnchor.page();

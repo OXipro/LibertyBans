@@ -21,7 +21,7 @@ package space.arim.libertybans.core.punish.permission;
 
 import space.arim.libertybans.api.PunishmentType;
 import space.arim.libertybans.api.Victim;
-import space.arim.libertybans.api.formatter.PunishmentFormatter;
+import space.arim.libertybans.core.config.InternalFormatter;
 import space.arim.libertybans.core.config.ParsedDuration;
 import space.arim.libertybans.core.config.PunishmentAdditionSection;
 import space.arim.libertybans.core.config.PunishmentSection;
@@ -29,14 +29,14 @@ import space.arim.libertybans.core.env.CmdSender;
 
 import java.time.Duration;
 
-public record DurationPermissionCheck(CmdSender sender, DurationPermissionsConfig config, PunishmentFormatter formatter,
+public record DurationPermissionCheck(CmdSender sender, DurationPermissionsConfig config, InternalFormatter formatter,
 									  PunishmentType type, Duration attemptedDuration) implements VictimPermissionCheck {
 
 	@Override
 	public boolean checkPermission(Victim victim, PunishmentSection section) {
 		if (!isDurationPermitted()) {
 			// Sender does not have enough duration permissions
-			String durationFormatted = formatter.formatDuration(attemptedDuration);
+			String durationFormatted = formatter.formatDuration(attemptedDuration, sender.viewerId());
 			PunishmentAdditionSection.WithDurationPerm sectionWithDurationPerm = ((PunishmentAdditionSection.WithDurationPerm) section);
 			sender.sendMessage(sectionWithDurationPerm.permission().duration().replaceText("%DURATION%", durationFormatted));
 			return false;

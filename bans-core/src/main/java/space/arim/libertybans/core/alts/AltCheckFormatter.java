@@ -46,12 +46,18 @@ public class AltCheckFormatter {
 	public Component formatMessage(AccountListFormatting formatting,
 								   KeysetPage<DetectedAlt, InstantThenUUID> response,
 								   String target, int page) {
+		return formatMessage(formatting, response, target, page, null);
+	}
+
+	public Component formatMessage(AccountListFormatting formatting,
+								   KeysetPage<DetectedAlt, InstantThenUUID> response,
+								   String target, int page, java.util.UUID viewerId) {
 		return new FormatAccounts<>(adventure5Compat, formatting, response).format(
-				target, page, new DetectedAltFormat(configs, formatter)
+				target, page, new DetectedAltFormat(configs, formatter, viewerId)
 		);
 	}
 
-	private record DetectedAltFormat(Configs configs, InternalFormatter formatter)
+	private record DetectedAltFormat(Configs configs, InternalFormatter formatter, java.util.UUID viewerId)
 			implements FormatAccounts.ElementFormat<DetectedAlt> {
 
 		private ComponentLike formatUsername(DetectedAlt detectedAlt) {
@@ -64,7 +70,7 @@ public class AltCheckFormatter {
 				type = null;
 			}
 			ComponentText usernameFormat;
-			var nameDisplay = configs.getMessagesConfig().alts().formatting().nameDisplay();
+			var nameDisplay = configs.getMessagesConfig(viewerId).alts().formatting().nameDisplay();
 			if (type == null) {
 				usernameFormat = nameDisplay.notPunished();
 			} else {
@@ -75,13 +81,13 @@ public class AltCheckFormatter {
 				};
 			}
 			return usernameFormat.replaceText("%USERNAME%", detectedAlt.latestUsername().orElseGet(
-					() -> configs.getMessagesConfig().formatting().victimDisplay().playerNameUnknown()
+					() -> configs.getMessagesConfig(viewerId).formatting().victimDisplay().playerNameUnknown()
 			));
 		}
 
 		@Override
 		public ComponentLike format(String target, DetectedAlt detectedAlt) {
-			var formatting = configs.getMessagesConfig().alts().formatting();
+			var formatting = configs.getMessagesConfig(viewerId).alts().formatting();
 			return formatting.layout()
 					.replaceText("%ADDRESS%", detectedAlt.address().toString())
 					.replaceText("%RELEVANT_USERID%", detectedAlt.uuid().toString())
