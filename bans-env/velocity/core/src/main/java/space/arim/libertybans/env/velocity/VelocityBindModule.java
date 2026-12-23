@@ -24,6 +24,8 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import jakarta.inject.Singleton;
 import space.arim.api.env.PlatformHandle;
 import space.arim.api.env.velocity.VelocityPlatformHandle;
+import space.arim.libertybans.core.configlang.ConfigFileFactory;
+import space.arim.libertybans.core.configlang.StandaloneConfigFileFactory;
 import space.arim.libertybans.core.env.EnvEnforcer;
 import space.arim.libertybans.core.env.EnvMessageChannel;
 import space.arim.libertybans.core.env.EnvServerNameDetection;
@@ -66,5 +68,13 @@ public class VelocityBindModule {
 
 	public PlatformImportSource platformImportSource() {
 		throw new UnsupportedOperationException("It is impossible to import from vanilla on Velocity");
+	}
+
+	public ConfigFileFactory configFileFactory(StandaloneConfigFileFactory factory) {
+		return factory;
+	}
+
+	public space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier(VelocityEventNotifier notifier) {
+		return notifier;
 	}
 }

@@ -59,17 +59,23 @@ public class ConnectionListenerTest {
 	private final PluginContainer plugin;
 	private final ProxyServer server;
 	private final Guardian guardian;
+	private final space.arim.libertybans.core.cssdb.CssdbService cssdbService;
+	private final space.arim.libertybans.core.configlang.language.ConnectingPlayers connectingPlayers;
 
 	public ConnectionListenerTest(@Mock PluginContainer plugin, @Mock ProxyServer server,
-								  @Mock Guardian guardian) {
+								  @Mock Guardian guardian,
+								  @Mock space.arim.libertybans.core.cssdb.CssdbService cssdbService,
+								  @Mock space.arim.libertybans.core.configlang.language.ConnectingPlayers connectingPlayers) {
 		this.plugin = plugin;
 		this.server = server;
 		this.guardian = guardian;
+		this.cssdbService = cssdbService;
+		this.connectingPlayers = connectingPlayers;
 	}
 
 	@BeforeEach
 	public void setup() {
-		listener = new ConnectionListener(plugin, server, guardian);
+		listener = new ConnectionListener(plugin, server, guardian, cssdbService, connectingPlayers);
 	}
 
 	private Player mockPlayer() {

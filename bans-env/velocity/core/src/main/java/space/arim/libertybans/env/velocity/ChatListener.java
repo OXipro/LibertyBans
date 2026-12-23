@@ -79,7 +79,9 @@ public final class ChatListener implements PlatformListener {
 		).thenAccept((message) -> {
 			if (message != null) {
 				event.setResult(deniedResult);
-				player.sendMessage(message);
+				player.sendMessage(com.oxipro.cmu.platformsupport.text.MixedTextParser.INSTANCE.parse(
+						net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().serialize(message)
+				));
 			}
 		}));
 	}

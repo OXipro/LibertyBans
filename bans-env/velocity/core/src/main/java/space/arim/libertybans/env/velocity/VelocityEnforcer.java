@@ -64,7 +64,9 @@ public class VelocityEnforcer extends AbstractEnvEnforcer<Player> {
 
 	@Override
 	public void kickPlayer(Player player, Component message) {
-		player.disconnect(message);
+		player.disconnect(com.oxipro.cmu.platformsupport.text.MixedTextParser.INSTANCE.parse(
+				net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().serialize(message)
+		));
 	}
 
 	@Override
