@@ -20,6 +20,8 @@
 package space.arim.libertybans.env.fabric;
 
 import space.arim.api.env.PlatformHandle;
+import space.arim.libertybans.core.configlang.ConfigFileFactory;
+import space.arim.libertybans.core.configlang.StandaloneConfigFileFactory;
 import space.arim.libertybans.core.env.EnvEnforcer;
 import space.arim.libertybans.core.env.EnvMessageChannel;
 import space.arim.libertybans.core.env.EnvServerNameDetection;
@@ -67,4 +69,12 @@ public class FabricBindModule {
     public PlatformImportSource platformImportSource() {
         throw new UnsupportedOperationException("Importing from vanilla is currently not supported on Fabric.");
     }
+
+	public ConfigFileFactory configFileFactory(StandaloneConfigFileFactory factory) {
+		return factory;
+	}
+
+	public space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier() {
+		return new space.arim.libertybans.core.event.PunishmentNotifier.NoOp();
+	}
 }
