@@ -9,4 +9,5 @@ module space.arim.libertybans.api {
 	exports space.arim.libertybans.api.scope;
 	exports space.arim.libertybans.api.select;
 	exports space.arim.libertybans.api.user;
+	exports space.arim.libertybans.api.language;
 }
