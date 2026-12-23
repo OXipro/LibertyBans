@@ -19,10 +19,7 @@
 
 package space.arim.libertybans.bootstrap;
 
-import space.arim.libertybans.bootstrap.classload.*;
-import space.arim.libertybans.bootstrap.depend.BootstrapLauncher;
-import space.arim.libertybans.bootstrap.depend.DependencyLoaderBuilder;
-import space.arim.libertybans.bootstrap.depend.ExistingDependency;
+import space.arim.libertybans.bootstrap.classload.AttachableClassLoader;
 import space.arim.libertybans.bootstrap.logger.BootstrapLogger;
 import space.arim.libertybans.bootstrap.plugin.PluginInfo;
 
@@ -34,7 +31,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.stream.Collectors;
@@ -45,19 +45,12 @@ public final class LibertyBansLauncher {
 	private final Path folder;
 	private final BootstrapLogger logger;
 	private final Platform platform;
-	private final Executor executor;
-	private final CulpritFinder culpritFinder;
-	private final DistributionMode distributionMode;
 	private final ClassLoader parentLoader;
 
-	private LibertyBansLauncher(Path folder, BootstrapLogger logger, Platform platform, Executor executor,
-								CulpritFinder culpritFinder, DistributionMode distributionMode, ClassLoader parentLoader) {
+	private LibertyBansLauncher(Path folder, BootstrapLogger logger, Platform platform, ClassLoader parentLoader) {
 		this.folder = Objects.requireNonNull(folder, "folder");
 		this.logger = Objects.requireNonNull(logger, "logger");
 		this.platform = Objects.requireNonNull(platform, "platform");
-		this.executor = Objects.requireNonNull(executor, "executor");
-		this.culpritFinder = Objects.requireNonNull(culpritFinder, "culpritFinder");
-		this.distributionMode = Objects.requireNonNull(distributionMode, "distributionMode");
 		this.parentLoader = Objects.requireNonNull(parentLoader, "parentLoader");
 	}
 
@@ -67,67 +60,6 @@ public final class LibertyBansLauncher {
 
 	public <P> Payload<P> getPayloadWith(P plugin, List<Object> attachments) {
 		return new Payload<>(plugin, platform.platformId, folder, attachments);
-	}
-
-	private void filterLibrariesAndWarnRelocation(Set<ProtectedLibrary> librariesRequiringProtection) {
-
-		StringJoiner collectedDetails = new StringJoiner("\n");
-		// Check all libraries; keep those which still require protection
-		for (Iterator<ProtectedLibrary> iterator = librariesRequiringProtection.iterator(); iterator.hasNext(); ) {
-			ProtectedLibrary library = iterator.next();
-			Class<?> libClass;
-			try {
-				libClass = Class.forName(library.sampleClass());
-			} catch (ClassNotFoundException ignored) {
-				iterator.remove();
-				continue;
-			}
-			if (library == ProtectedLibrary.HIKARICP && platform.hasHiddenHikariCP()) {
-				continue;
-			}
-			if (library == ProtectedLibrary.JAKARTA_INJECT) {
-				logger.info("Library " + library.libraryName() + " already provided by another plugin");
-				continue;
-			}
-			String pluginName = culpritFinder.findCulprit(libClass)
-					.map((name) -> "Plugin '" + name + '\'')
-					.orElse("<Unknown>");
-			collectedDetails.add(
-					pluginName + " | " + library.libraryName() + " | " + libClass.getName()
-			);
-		}
-		if (collectedDetails.length() == 0) {
-			return;
-		}
-		if (Boolean.getBoolean("libertybans.relocationbug.disablecheck")) {
-			logger.info("Discovered unrelocated classes: \n" + collectedDetails);
-			return;
-		}
-		String line = "*******************************************";
-		logger.warn(line + '\n'
-				+ "We detected bugs on your server which threaten its stability.\n"
-				+ "LibertyBans will continue to operate unaffected, but we strongly suggest you fix these bugs."
-				+ "\n\n"
-				+ "We detected the following plugins with unrelocated library classes."
-				+ "\n\n"
-				+ "Plugin Name | Library Name | Class Detected\n"
-				+ "----------------------------------------------\n"
-				+ collectedDetails
-				+ "\n\n"
-				+ "For advanced users, you can minimize this warning by setting the system property libertybans.relocationbug.disablecheck to 'true'"
-				+ '\n' + line);
-	}
-
-	private Set<DependencyBundle> determineNeededDependencies(Set<ProtectedLibrary> librariesRequiringProtection) {
-		Set<DependencyBundle> bundles = EnumSet.noneOf(DependencyBundle.class);
-		for (DependencyBundle bundle: DependencyBundle.values()) {
-			if (platform.isBundleProvided(bundle)) {
-				librariesRequiringProtection.removeAll(bundle.protectedLibraries());
-			} else {
-				bundles.add(bundle);
-			}
-		}
-		return bundles;
 	}
 
 	private void migrateLegacyDirectory(Path oldPath, Path newPath) throws IOException {
@@ -150,58 +82,15 @@ public final class LibertyBansLauncher {
 	}
 
 	public CompletableFuture<ClassLoader> attemptLaunch() {
-
 		Path internalFolder = folder.resolve("internal");
-		// Migrate legacy directories from LibertyBans 1.0.x
 		migrateLegacyDirectories(internalFolder);
 
-		// Start with all libraries, then narrow down as necessary
-		Set<ProtectedLibrary> librariesRequiringProtection = EnumSet.allOf(ProtectedLibrary.class);
-
-		Set<ExistingDependency> existingDependencies = new HashSet<>();
-		DependencyLoaderBuilder loader = new DependencyLoaderBuilder()
-				.executor(executor)
-				.outputDirectory(internalFolder.resolve("libraries"));
-
-		for (DependencyBundle bundle : determineNeededDependencies(librariesRequiringProtection)) {
-			switch (distributionMode) {
-			case TESTING -> {
-				if (bundle == DependencyBundle.SELF_IMPLEMENTATION) {
-					continue;
-				}
-				bundle.prepareToDownload(loader);
-			}
-			case DEPLOY_AND_DOWNLOAD -> bundle.prepareToDownload(loader);
-			case JAR_OF_JARS -> existingDependencies.add(bundle.existingDependency());
-			default -> throw new IllegalArgumentException("Unknown distributionMode " + distributionMode);
-			}
-		}
-		filterLibrariesAndWarnRelocation(librariesRequiringProtection);
-		// Begin to download dependencies
-		CompletableFuture<AttachableClassLoader> futureClassLoader;
-		{
-			ClassLoadGuard guard = ClassLoadGuard.passThrough();
-			if (!librariesRequiringProtection.isEmpty()) {
-				guard = new LibraryProtection(librariesRequiringProtection, guard);
-			}
-			if (platform.category == Platform.Category.BUKKIT) {
-				guard = new RuntimeExceptionCatcher(logger, internalFolder, guard);
-			}
-			BootstrapLauncher<AttachableClassLoader> launcher = new BootstrapLauncher<>(
-					guard.makeClassLoader("LibertyBans-ClassLoader", parentLoader),
-					loader.build(),
-					existingDependencies
-			);
-			futureClassLoader = launcher.load();
-		}
-		// Detect addons and attachments in the meantime
+		AttachableClassLoader classLoader = new AttachableClassLoader("LibertyBans-ClassLoader", parentLoader);
 		Set<Path> additionalLibraries;
 		try {
 			boolean versionChanged;
 			{
-				// Keep track of the version of the last LibertyBans instance
 				Path storeVersionAt = internalFolder.resolve("last_known_version");
-
 				String currentVersion = PluginInfo.VERSION;
 				String lastVersion = null;
 				if (Files.exists(storeVersionAt)) {
@@ -213,14 +102,12 @@ public final class LibertyBansLauncher {
 					logger.info("Updated recorded version at " + storeVersionAt);
 				}
 			}
-			// Addons
 			Path addonsFolder = folder.resolve("addons");
 			Files.createDirectories(addonsFolder);
 			try (Stream<Path> addonStream = Files.list(addonsFolder)) {
 				Set<Path> addonJars = addonStream
 						.filter((library) -> library.getFileName().toString().endsWith(".jar"))
 						.collect(Collectors.toCollection(HashSet::new));
-				// Update addons
 				if (versionChanged || PluginInfo.VERSION.contains("SNAPSHOT")) {
 					for (Path addonJar : addonJars) {
 						String addonName = addonJar.getFileName().toString();
@@ -237,7 +124,6 @@ public final class LibertyBansLauncher {
 				);
 				additionalLibraries = addonJars;
 			}
-			// Attachments
 			Path attachmentsFolder = internalFolder.resolve("attachments");
 			Files.createDirectories(attachmentsFolder);
 			try (Stream<Path> attachments = Files.list(attachmentsFolder)) {
@@ -246,11 +132,8 @@ public final class LibertyBansLauncher {
 		} catch (IOException ex) {
 			throw new UncheckedIOException(ex);
 		}
-		return futureClassLoader.thenApply((classLoader) -> {
-			// Attach additional libraries here
-			additionalLibraries.forEach(classLoader::addJarPath);
-			return classLoader;
-		});
+		additionalLibraries.forEach(classLoader::addJarPath);
+		return CompletableFuture.completedFuture(classLoader);
 	}
 
 	public static final class Builder {
@@ -272,6 +155,7 @@ public final class LibertyBansLauncher {
 			return new Step1(folder, logger);
 		}
 	}
+
 	public static final class Step1 {
 
 		private final Path folder;
@@ -298,31 +182,24 @@ public final class LibertyBansLauncher {
 		}
 
 		public FinalStep executor(Executor executor) {
-			return new FinalStep(this, executor);
+			return new FinalStep(this);
 		}
 	}
 
 	public static final class FinalStep {
 
 		private final Step2 step2;
-		private final Executor executor;
-
-		private CulpritFinder culpritFinder;
-		private DistributionMode distributionMode;
 		private ClassLoader parentLoader;
 
-		private FinalStep(Step2 step2, Executor executor) {
+		private FinalStep(Step2 step2) {
 			this.step2 = step2;
-			this.executor = executor;
 		}
 
 		public FinalStep culpritFinder(CulpritFinder culpritFinder) {
-			this.culpritFinder = culpritFinder;
 			return this;
 		}
 
 		public FinalStep distributionMode(DistributionMode distributionMode) {
-			this.distributionMode = distributionMode;
 			return this;
 		}
 
@@ -332,22 +209,12 @@ public final class LibertyBansLauncher {
 		}
 
 		public LibertyBansLauncher build() {
-			CulpritFinder culpritFinder = Objects.requireNonNullElse(this.culpritFinder, (clazz) -> Optional.empty());
-			DistributionMode distributionMode = Objects.requireNonNullElseGet(this.distributionMode, () -> {
-				if (getClass().getResource("/bans-executable_identifier") != null) {
-					return DistributionMode.JAR_OF_JARS;
-				}
-				return DistributionMode.DEPLOY_AND_DOWNLOAD;
-			});
 			ClassLoader parentLoader = Objects.requireNonNullElse(this.parentLoader, getClass().getClassLoader());
 			Step1 step1 = step2.step1;
 			return new LibertyBansLauncher(
 					step1.folder,
 					step1.logger,
 					step2.platform.build(step1.logger),
-					executor,
-					culpritFinder,
-					distributionMode,
 					parentLoader
 			);
 		}

@@ -46,6 +46,7 @@
 
 	<properties>
 		<dep.enforce-phase>none</dep.enforce-phase>
+		<!-- Checksums are no longer enforced; keep properties for historical POMs. -->
 		<dep.file-name/>
 		<dep.jar-sig/>
 		<dep.pom-sig/>

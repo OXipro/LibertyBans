@@ -19,15 +19,23 @@
 
 package space.arim.libertybans.env.spigot.plugin;
 
+import net.byteflux.libby.BukkitLibraryManager;
 import org.bukkit.Server;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-import space.arim.libertybans.bootstrap.*;
+import space.arim.libertybans.bootstrap.BaseFoundation;
+import space.arim.libertybans.bootstrap.Instantiator;
+import space.arim.libertybans.bootstrap.LibertyBansLauncher;
+import space.arim.libertybans.bootstrap.LibraryDetection;
+import space.arim.libertybans.bootstrap.Payload;
+import space.arim.libertybans.bootstrap.Platform;
+import space.arim.libertybans.bootstrap.ProtectedLibrary;
 import space.arim.libertybans.bootstrap.logger.BootstrapLogger;
+import space.arim.libertybans.bootstrap.library.LibraryBootstrap;
+import space.arim.libertybans.bootstrap.library.MavenRepositoryPolicy;
+import space.arim.libertybans.bootstrap.library.PlatformLibraries;
 import space.arim.libertybans.bootstrap.logger.JulBootstrapLogger;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.logging.Level;
 
 public final class SpigotPlugin extends JavaPlugin {
@@ -54,9 +62,7 @@ public final class SpigotPlugin extends JavaPlugin {
 	}
 
 	static Platform.Builder detectPlatform(JavaPlugin plugin) {
-		// Dynamically detect adventure based on whether it's implemented
 		class AdventureLibraryDetection implements LibraryDetection {
-
 			@Override
 			public boolean evaluatePresence(BootstrapLogger logger) {
 				try {
@@ -68,41 +74,72 @@ public final class SpigotPlugin extends JavaPlugin {
 			}
 		}
 		Server server = plugin.getServer();
-        ClassLoader platformClassLoader = JavaPlugin.class.getClassLoader();
-
+		ClassLoader platformClassLoader = JavaPlugin.class.getClassLoader();
 		return Platform
 				.builder(Platform.Category.BUKKIT)
 				.nameAndVersion(server.getName(), server.getVersion())
-				// On Spigot slf4j is an internal dependency
 				.slf4jSupport(LibraryDetection.eitherOf(
 						new LibraryDetection.Slf4jPluginLoggerMethod(plugin),
 						new LibraryDetection.ByClassLoaderScan(ProtectedLibrary.SLF4J_API, platformClassLoader)
 				))
 				.kyoriAdventureSupport(new AdventureLibraryDetection())
-                // Caffeine is an internal dependency on LeafMC, a Paper fork
-                .caffeineProvided(new LibraryDetection.ByClassLoaderScan(ProtectedLibrary.CAFFEINE, platformClassLoader))
+				.caffeineProvided(new LibraryDetection.ByClassLoaderScan(ProtectedLibrary.CAFFEINE, platformClassLoader))
 				.snakeYamlProvided(LibraryDetection.enabled());
 	}
 
-	private BaseFoundation initialize() {
-		ExecutorService executor = Executors.newCachedThreadPool();
-
-		Payload<JavaPlugin> payload;
-		ClassLoader launchLoader;
+	static boolean slf4jProvided(JavaPlugin plugin) {
 		try {
-			LibertyBansLauncher launcher = new LibertyBansLauncher.Builder()
-					.folder(getDataFolder().toPath())
-					.logger(new JulBootstrapLogger(getLogger()))
-					.platform(detectPlatform(this))
-					.executor(executor)
-					.culpritFinder(new SpigotCulpritFinder())
-					.build();
-			payload = launcher.getPayload(this);
-			launchLoader = launcher.attemptLaunch().join();
-		} finally {
-			executor.shutdown();
-			assert executor.isTerminated();
+			plugin.getLogger();
+			JavaPlugin.class.getMethod("getSLF4JLogger");
+			return true;
+		} catch (NoSuchMethodException ex) {
+			return classPresent(ProtectedLibrary.SLF4J_API.sampleClass(), JavaPlugin.class.getClassLoader());
 		}
+	}
+
+	static boolean adventureProvided() {
+		try {
+			Class<?> audienceClass = Class.forName("net.kyori.adventure.audience.Audience");
+			return audienceClass.isAssignableFrom(Player.class);
+		} catch (ClassNotFoundException ex) {
+			return false;
+		}
+	}
+
+	static boolean caffeineProvided() {
+		return classPresent(ProtectedLibrary.CAFFEINE.sampleClass(), JavaPlugin.class.getClassLoader());
+	}
+
+	static boolean snakeYamlProvided() {
+		return classPresent(ProtectedLibrary.SNAKEYAML.sampleClass(), JavaPlugin.class.getClassLoader());
+	}
+
+	private static boolean classPresent(String className, ClassLoader classLoader) {
+		try {
+			Class.forName(className, false, classLoader);
+			return true;
+		} catch (ClassNotFoundException ex) {
+			return false;
+		}
+	}
+
+	private BaseFoundation initialize() {
+		JulBootstrapLogger bootstrapLogger = new JulBootstrapLogger(getLogger());
+		BukkitLibraryManager libraryManager = new BukkitLibraryManager(this);
+		new LibraryBootstrap(libraryManager, MavenRepositoryPolicy.fromEnvironment(), bootstrapLogger)
+				.load(PlatformLibraries.forBukkit(slf4jProvided(this), adventureProvided()));
+
+		LibertyBansLauncher launcher = new LibertyBansLauncher.Builder()
+				.folder(getDataFolder().toPath())
+				.logger(bootstrapLogger)
+				.platform(Platform
+						.builder(Platform.Category.BUKKIT)
+						.nameAndVersion(getServer().getName(), getServer().getVersion()))
+				.executor(Runnable::run)
+				.parentLoader(getClass().getClassLoader())
+				.build();
+		Payload<JavaPlugin> payload = launcher.getPayload(this);
+		ClassLoader launchLoader = launcher.attemptLaunch().join();
 		BaseFoundation base;
 		try {
 			base = new Instantiator(

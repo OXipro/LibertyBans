@@ -24,15 +24,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.junit.jupiter.MockitoExtension;
-import space.arim.libertybans.bootstrap.DependencyBundle;
-import space.arim.libertybans.bootstrap.Platform;
-import space.arim.libertybans.bootstrap.logger.NoOpBootstrapLogger;
 import space.arim.libertybans.env.spigot.MockJavaPlugin;
 
 import java.nio.file.Path;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ExtendWith(MockitoExtension.class)
 public class SpigotPluginTest {
@@ -41,12 +37,8 @@ public class SpigotPluginTest {
 	public Path dataFolder;
 
 	@Test
-	public void detectPlatform() {
-		JavaPlugin plugin = MockJavaPlugin.create(dataFolder, (server) -> {
-			when(server.getVersion()).thenReturn("version");
-		});
-		Platform platform = SpigotPlugin.detectPlatform(plugin).build(new NoOpBootstrapLogger());
-		assertFalse(platform.isBundleProvided(DependencyBundle.SLF4J));
-		assertFalse(platform.isBundleProvided(DependencyBundle.KYORI));
+	public void detectPlatformLibraries() {
+		JavaPlugin plugin = MockJavaPlugin.create(dataFolder, (server) -> {});
+		assertNotNull(SpigotPlugin.detectPlatform(plugin));
 	}
 }

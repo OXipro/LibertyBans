@@ -30,6 +30,7 @@
 
 	<artifactId>bans-env-spigotplugin</artifactId>
 	<build>
+		<finalName>LibertyBans-Bukkit</finalName>
 		<resources>
 			<resource>
 				<directory>src/main/resources</directory>
@@ -46,6 +47,153 @@
 							<Automatic-Module-Name>space.arim.libertybans.env.spigot.plugin</Automatic-Module-Name>
 						</manifestEntries>
 					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<filters>
+						<filter>
+							<artifact>*:*</artifact>
+							<excludes>
+								<exclude>module-info.class</exclude>
+								<exclude>META-INF/*.SF</exclude>
+								<exclude>META-INF/*.DSA</exclude>
+								<exclude>META-INF/*.RSA</exclude>
+							</excludes>
+						</filter>
+					</filters>
+					<artifactSet>
+						<excludes>
+							<exclude>org.spigotmc:*</exclude>
+							<exclude>org.bukkit:*</exclude>
+							<exclude>org.libertybans.dep:*</exclude>
+							<exclude>org.slf4j:*</exclude>
+							<exclude>org.yaml:snakeyaml</exclude>
+							<exclude>com.zaxxer:HikariCP</exclude>
+							<exclude>org.hsqldb:hsqldb</exclude>
+							<exclude>org.mariadb.jdbc:mariadb-java-client</exclude>
+							<exclude>org.postgresql:postgresql</exclude>
+							<exclude>org.flywaydb:flyway-core</exclude>
+							<exclude>org.jooq:jooq</exclude>
+							<exclude>io.r2dbc:r2dbc-spi</exclude>
+							<exclude>org.reactivestreams:reactive-streams</exclude>
+							<exclude>jakarta.persistence:jakarta.persistence-api</exclude>
+							<exclude>com.github.ben-manes.caffeine:caffeine</exclude>
+							<exclude>org.jspecify:jspecify</exclude>
+							<exclude>jakarta.inject:jakarta.inject-api</exclude>
+							<exclude>space.arim.injector:injector</exclude>
+							<exclude>space.arim.dazzleconf:*</exclude>
+							<exclude>com.github.seancfoley:ipaddress</exclude>
+							<exclude>space.arim.api:*</exclude>
+							<exclude>space.arim.managedwaits:managedwaits</exclude>
+							<exclude>space.arim.morepaperlib:morepaperlib</exclude>
+							<exclude>net.kyori:*</exclude>
+							<exclude>com.google.code.gson:gson</exclude>
+							<exclude>org.checkerframework:checker-qual</exclude>
+							<exclude>com.google.errorprone:error_prone_annotations</exclude>
+							<exclude>org.jetbrains:annotations</exclude>
+						</excludes>
+					</artifactSet>
+					<relocations>
+						<relocation>
+							<pattern>net.byteflux.libby</pattern>
+							<shadedPattern>space.arim.libertybans.libs.libby</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>com.oxipro.cmu</pattern>
+							<shadedPattern>space.arim.libertybans.libs.cmu</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>com.oxipro.cssdb</pattern>
+							<shadedPattern>space.arim.libertybans.libs.cssdb</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.yaml.snakeyaml</pattern>
+							<shadedPattern>space.arim.libertybans.libs.snakeyaml</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>com.zaxxer.hikari</pattern>
+							<shadedPattern>space.arim.libertybans.libs.hikari</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.hsqldb</pattern>
+							<shadedPattern>space.arim.libertybans.libs.hsqldb</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.mariadb.jdbc</pattern>
+							<shadedPattern>space.arim.libertybans.libs.mariadb</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.postgresql</pattern>
+							<shadedPattern>space.arim.libertybans.libs.postgresql</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.flywaydb</pattern>
+							<shadedPattern>space.arim.libertybans.libs.flyway</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.jooq</pattern>
+							<shadedPattern>space.arim.libertybans.libs.jooq</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>io.r2dbc.spi</pattern>
+							<shadedPattern>space.arim.libertybans.libs.r2dbc</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.reactivestreams</pattern>
+							<shadedPattern>space.arim.libertybans.libs.reactivestreams</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>jakarta.persistence</pattern>
+							<shadedPattern>space.arim.libertybans.libs.jakarta.persistence</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>com.github.benmanes.caffeine</pattern>
+							<shadedPattern>space.arim.libertybans.libs.caffeine</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>org.jspecify</pattern>
+							<shadedPattern>space.arim.libertybans.libs.jspecify</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>jakarta.inject</pattern>
+							<shadedPattern>space.arim.libertybans.libs.jakarta.inject</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>space.arim.injector</pattern>
+							<shadedPattern>space.arim.libertybans.libs.injector</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>space.arim.dazzleconf</pattern>
+							<shadedPattern>space.arim.libertybans.libs.dazzleconf</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>inet.ipaddr</pattern>
+							<shadedPattern>space.arim.libertybans.libs.ipaddr</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>space.arim.api</pattern>
+							<shadedPattern>space.arim.libertybans.libs.arimapi</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>space.arim.managedwaits</pattern>
+							<shadedPattern>space.arim.libertybans.libs.managedwaits</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>space.arim.morepaperlib</pattern>
+							<shadedPattern>space.arim.libertybans.libs.morepaperlib</shadedPattern>
+						</relocation>
+					</relocations>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -72,6 +220,23 @@
 		<dependency>
 			<groupId>org.libertybans</groupId>
 			<artifactId>bans-bootstrap</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.libertybans</groupId>
+			<artifactId>bans-env-spigot</artifactId>
+			<version>${project.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.libertybans</groupId>
+			<artifactId>flyway-patch</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.libertybans.addon</groupId>
+			<artifactId>addon-integration</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>net.byteflux</groupId>
+			<artifactId>libby-bukkit</artifactId>
 		</dependency>
 
 		<dependency>
