@@ -31,7 +31,10 @@ public final class LibraryVersions {
 	public static final String JSPECIFY = "${jspecify.version}";
 	public static final String SLF4J = "${slf4j.version}";
 	public static final String ADVENTURE = "${adventure.version}";
+	public static final String ADVENTURE_PLATFORM = "${adventure-platform.version}";
+	public static final String ADVENTURE_PLATFORM_LEGACY = "${adventure-platform-legacy.version}";
 	public static final String EXAMINATION = "${examination.version}";
+	public static final String KYORI_OPTION = "1.1.0";
 	public static final String SNAKEYAML = "2.4";
 	public static final String JAKARTA_INJECT = "${jakarta-inject.version}";
 	public static final String JAKARTA_PERSISTENCE = "${jakarta-persistence.version}";

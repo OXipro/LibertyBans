@@ -97,6 +97,15 @@ public final class SpigotPlugin extends JavaPlugin {
 		}
 	}
 
+	static boolean adventureProvided() {
+		try {
+			Class<?> audienceClass = Class.forName("net.kyori.adventure.audience.Audience");
+			return audienceClass.isAssignableFrom(Player.class);
+		} catch (ClassNotFoundException ex) {
+			return false;
+		}
+	}
+
 	static boolean caffeineProvided() {
 		return classPresent(ProtectedLibrary.CAFFEINE.sampleClass(), JavaPlugin.class.getClassLoader());
 	}
@@ -118,12 +127,7 @@ public final class SpigotPlugin extends JavaPlugin {
 		JulBootstrapLogger bootstrapLogger = new JulBootstrapLogger(getLogger());
 		BukkitLibraryManager libraryManager = new BukkitLibraryManager(this);
 		new LibraryBootstrap(libraryManager, MavenRepositoryPolicy.fromEnvironment(), bootstrapLogger)
-				.load(PlatformLibraries.bukkit(
-						slf4jProvided(this),
-						false,
-						false,
-						false
-				));
+				.load(PlatformLibraries.forBukkit(slf4jProvided(this), adventureProvided()));
 
 		LibertyBansLauncher launcher = new LibertyBansLauncher.Builder()
 				.folder(getDataFolder().toPath())

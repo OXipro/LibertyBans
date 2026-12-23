@@ -95,7 +95,7 @@ public final class VelocityPlugin {
 				logger, folder, server.getPluginManager(), this
 		);
 		new LibraryBootstrap(libraryManager, MavenRepositoryPolicy.fromEnvironment(), bootstrapLogger)
-				.load(PlatformLibraries.velocity(false, false));
+				.load(PlatformLibraries.forVelocity());
 
 		ProxyVersion velocityVersion = server.getVersion();
 		LibertyBansLauncher launcher = new LibertyBansLauncher.Builder()

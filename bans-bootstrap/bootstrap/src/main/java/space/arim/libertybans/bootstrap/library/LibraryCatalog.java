@@ -35,32 +35,38 @@ public final class LibraryCatalog {
 			libraries.add(RuntimeLibrary.unrelocated("org.slf4j", "slf4j-jdk14", LibraryVersions.SLF4J));
 		}
 		if (!platform.adventureProvided()) {
-			libraries.add(relocatedKyori("net.kyori", "adventure-api", LibraryVersions.ADVENTURE, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "adventure-key", LibraryVersions.ADVENTURE, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "examination-api", LibraryVersions.EXAMINATION, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "examination-string", LibraryVersions.EXAMINATION, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "adventure-text-serializer-commons", LibraryVersions.ADVENTURE, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "adventure-text-serializer-gson", LibraryVersions.ADVENTURE, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "adventure-text-serializer-legacy", LibraryVersions.ADVENTURE, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "adventure-text-serializer-plain", LibraryVersions.ADVENTURE, "net.kyori"));
-			libraries.add(relocatedKyori("net.kyori", "adventure-text-minimessage", LibraryVersions.ADVENTURE, "net.kyori"));
-			libraries.add(RuntimeLibrary.relocated("com.google.code.gson", "gson", "2.8.6",
-					"com.google.gson", LIBS + ".gson"));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-api", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-key", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "examination-api", LibraryVersions.EXAMINATION));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "examination-string", LibraryVersions.EXAMINATION));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-commons", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-json", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-gson", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-legacy", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-plain", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-minimessage", LibraryVersions.ADVENTURE));
+			libraries.add(RuntimeLibrary.unrelocated("net.kyori", "option", LibraryVersions.KYORI_OPTION));
+			if (platform.bukkit()) {
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-platform-bukkit", LibraryVersions.ADVENTURE_PLATFORM));
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-platform-api", LibraryVersions.ADVENTURE_PLATFORM));
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-platform-facet", LibraryVersions.ADVENTURE_PLATFORM));
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-platform-viaversion", LibraryVersions.ADVENTURE_PLATFORM));
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-bungeecord", LibraryVersions.ADVENTURE_PLATFORM));
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-nbt", LibraryVersions.ADVENTURE_PLATFORM_LEGACY));
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-gson-legacy-impl", LibraryVersions.ADVENTURE_PLATFORM_LEGACY));
+				libraries.add(RuntimeLibrary.unrelocated("net.kyori", "adventure-text-serializer-json-legacy-impl", LibraryVersions.ADVENTURE_PLATFORM_LEGACY));
+			}
 		}
-		if (!platform.snakeYamlProvided()) {
+		if (platform.bukkit()) {
 			libraries.add(RuntimeLibrary.relocated("org.yaml", "snakeyaml", LibraryVersions.SNAKEYAML,
 					"org.yaml.snakeyaml", LIBS + ".snakeyaml"));
 		}
-		if (!platform.caffeineProvided()) {
-			libraries.add(RuntimeLibrary.relocated("com.github.ben-manes.caffeine", "caffeine", LibraryVersions.CAFFEINE,
-					"com.github.benmanes.caffeine", LIBS + ".caffeine"));
-			libraries.add(RuntimeLibrary.relocated("org.jspecify", "jspecify", LibraryVersions.JSPECIFY,
-					"org.jspecify", LIBS + ".jspecify"));
-		}
-		if (!platform.jakartaProvided()) {
-			libraries.add(RuntimeLibrary.relocated("jakarta.inject", "jakarta.inject-api", LibraryVersions.JAKARTA_INJECT,
-					"jakarta.inject", LIBS + ".jakarta.inject"));
-		}
+		libraries.add(RuntimeLibrary.relocated("com.github.ben-manes.caffeine", "caffeine", LibraryVersions.CAFFEINE,
+				"com.github.benmanes.caffeine", LIBS + ".caffeine"));
+		libraries.add(RuntimeLibrary.relocated("org.jspecify", "jspecify", LibraryVersions.JSPECIFY,
+				"org.jspecify", LIBS + ".jspecify"));
+		libraries.add(RuntimeLibrary.relocated("jakarta.inject", "jakarta.inject-api", LibraryVersions.JAKARTA_INJECT,
+				"jakarta.inject", LIBS + ".jakarta.inject"));
 
 		libraries.add(RuntimeLibrary.relocated("com.zaxxer", "HikariCP", LibraryVersions.HIKARI,
 				"com.zaxxer.hikari", LIBS + ".hikari"));
@@ -109,9 +115,5 @@ public final class LibraryCatalog {
 					"space.arim.api", LIBS + ".arimapi"));
 		}
 		return List.copyOf(libraries);
-	}
-
-	private static RuntimeLibrary relocatedKyori(String groupId, String artifactId, String version, String fromPackage) {
-		return RuntimeLibrary.relocated(groupId, artifactId, version, fromPackage, LIBS + ".kyori");
 	}
 }

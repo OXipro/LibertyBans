@@ -118,14 +118,6 @@
 							<shadedPattern>space.arim.libertybans.libs.cssdb</shadedPattern>
 						</relocation>
 						<relocation>
-							<pattern>net.kyori</pattern>
-							<shadedPattern>space.arim.libertybans.libs.kyori</shadedPattern>
-						</relocation>
-						<relocation>
-							<pattern>com.google.gson</pattern>
-							<shadedPattern>space.arim.libertybans.libs.gson</shadedPattern>
-						</relocation>
-						<relocation>
 							<pattern>org.yaml.snakeyaml</pattern>
 							<shadedPattern>space.arim.libertybans.libs.snakeyaml</shadedPattern>
 						</relocation>

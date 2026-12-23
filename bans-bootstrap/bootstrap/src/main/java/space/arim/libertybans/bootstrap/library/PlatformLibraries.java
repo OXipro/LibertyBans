@@ -23,18 +23,14 @@ public record PlatformLibraries(
 		boolean bukkit,
 		boolean velocity,
 		boolean slf4jProvided,
-		boolean adventureProvided,
-		boolean snakeYamlProvided,
-		boolean caffeineProvided,
-		boolean jakartaProvided
+		boolean adventureProvided
 ) {
 
-	public static PlatformLibraries bukkit(boolean slf4jProvided, boolean adventureProvided,
-										   boolean snakeYamlProvided, boolean caffeineProvided) {
-		return new PlatformLibraries(true, false, slf4jProvided, adventureProvided, snakeYamlProvided, caffeineProvided, false);
+	public static PlatformLibraries forBukkit(boolean slf4jProvided, boolean adventureProvided) {
+		return new PlatformLibraries(true, false, slf4jProvided, adventureProvided);
 	}
 
-	public static PlatformLibraries velocity(boolean caffeineProvided, boolean jakartaProvided) {
-		return new PlatformLibraries(false, true, true, true, true, caffeineProvided, jakartaProvided);
+	public static PlatformLibraries forVelocity() {
+		return new PlatformLibraries(false, true, true, true);
 	}
 }
