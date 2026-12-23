@@ -29,8 +29,17 @@ import com.velocitypowered.api.plugin.PluginContainer;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.util.ProxyVersion;
+import net.byteflux.libby.VelocityLibraryManager;
 import org.slf4j.Logger;
-import space.arim.libertybans.bootstrap.*;
+import space.arim.libertybans.bootstrap.BaseFoundation;
+import space.arim.libertybans.bootstrap.Instantiator;
+import space.arim.libertybans.bootstrap.LibertyBansLauncher;
+import space.arim.libertybans.bootstrap.Payload;
+import space.arim.libertybans.bootstrap.Platform;
+import space.arim.libertybans.bootstrap.library.LibraryBootstrap;
+import space.arim.libertybans.bootstrap.library.MavenRepositoryPolicy;
+import space.arim.libertybans.bootstrap.library.PlatformLibraries;
+import space.arim.libertybans.bootstrap.logger.BootstrapLogger;
 import space.arim.libertybans.bootstrap.plugin.PluginInfo;
 
 import java.nio.file.Path;
@@ -81,24 +90,22 @@ public final class VelocityPlugin {
 	}
 
 	private BaseFoundation initialize() {
+		BootstrapLogger bootstrapLogger = new Slf4jBootstrapLogger(logger);
+		VelocityLibraryManager<VelocityPlugin> libraryManager = new VelocityLibraryManager<>(
+				logger, folder, server.getPluginManager(), this
+		);
+		new LibraryBootstrap(libraryManager, MavenRepositoryPolicy.fromEnvironment(), bootstrapLogger)
+				.load(PlatformLibraries.velocity(false, false));
 
 		ProxyVersion velocityVersion = server.getVersion();
-		ClassLoader platformClassLoader = PluginContainer.class.getClassLoader();
-
 		LibertyBansLauncher launcher = new LibertyBansLauncher.Builder()
 				.folder(folder)
-				.logger(new Slf4jBootstrapLogger(logger))
+				.logger(bootstrapLogger)
 				.platform(Platform
 						.builder(Platform.Category.VELOCITY)
-						.nameAndVersion(velocityVersion.getName(), velocityVersion.getVersion())
-						.slf4jSupport(LibraryDetection.enabled())
-						.kyoriAdventureSupport(LibraryDetection.enabled())
-						.snakeYamlProvided(LibraryDetection.enabled())
-						// Caffeine is an internal dependency; possibly Jakarta too
-						.caffeineProvided(new LibraryDetection.ByClassLoaderScan(ProtectedLibrary.CAFFEINE, platformClassLoader))
-						.jakartaProvided(new LibraryDetection.ByClassLoaderScan(ProtectedLibrary.JAKARTA_INJECT, platformClassLoader)))
+						.nameAndVersion(velocityVersion.getName(), velocityVersion.getVersion()))
 				.executor((cmd) -> server.getScheduler().buildTask(plugin, cmd).schedule())
-				.culpritFinder(new VelocityCulpritFinder(server))
+				.parentLoader(getClass().getClassLoader())
 				.build();
 		Payload<PluginContainer> payload = launcher.getPayload(plugin);
 		ClassLoader launchLoader = launcher.attemptLaunch().join();
