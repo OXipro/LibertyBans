@@ -30,13 +30,6 @@
 
 	<artifactId>dep-geyser-common</artifactId>
 
-	<properties>
-		<dep.enforce-phase>initialize</dep.enforce-phase>
-		<dep.file-name>org.geysermc.geyser.common</dep.file-name>
-		<dep.jar-sig>f5127a2854056feddf404e41e4fd55fd938592cd0097277cc147c272e7add27772a2214712b2f041bba7b44d15ba585f1c94489b46e9a0a154c410bf81273155</dep.jar-sig>
-		<dep.pom-sig>6764bfb361eef1a6d31d29a499192aafc214e6718df045c3753b65cefd66457b97a86e00237513a26a7d9ad8ce412558db283f929086cc07abc5434fa87ae2c3</dep.pom-sig>
-	</properties>
-
 	<dependencies>
 		<dependency>
 			<groupId>org.geysermc.geyser</groupId>

@@ -30,13 +30,6 @@
 
 	<artifactId>dep-</artifactId>
 
-	<properties>
-		<dep.enforce-phase>initialize</dep.enforce-phase>
-		<dep.file-name></dep.file-name>
-		<dep.jar-sig></dep.jar-sig>
-		<dep.pom-sig></dep.pom-sig>
-	</properties>
-
 	<dependencies>
 
 	</dependencies>
