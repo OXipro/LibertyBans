@@ -78,7 +78,6 @@
 		<module>download</module>
 		<module>distributable</module>
 		<module>executable</module>
-		<module>release-integrator</module>
 	</modules>
 
 	<dependencyManagement>

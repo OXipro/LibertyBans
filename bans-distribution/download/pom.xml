@@ -97,36 +97,6 @@
 				</plugins>
 			</build>
 		</profile>
-		<profile>
-			<id>build-release</id>
-			<build>
-				<plugins>
-					<!-- Check hash of own jar -->
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-enforcer-plugin</artifactId>
-						<executions>
-							<execution>
-								<id>verify-hash</id>
-								<phase>verify</phase>
-								<goals>
-									<goal>enforce</goal>
-								</goals>
-								<configuration>
-									<rules>
-										<requireFileChecksum>
-											<file>${project.build.directory}/${project.build.finalName}.jar</file>
-											<checksum>${deployment.self-impl-hash}</checksum>
-											<type>sha512</type>
-										</requireFileChecksum>
-									</rules>
-								</configuration>
-							</execution>
-						</executions>
-					</plugin>
-				</plugins>
-			</build>
-		</profile>
 	</profiles>
 	
 	<dependencies>
