@@ -45,12 +45,15 @@ public final class LibertyBansLauncher {
 	private final Path folder;
 	private final BootstrapLogger logger;
 	private final Platform platform;
+	private final DistributionMode distributionMode;
 	private final ClassLoader parentLoader;
 
-	private LibertyBansLauncher(Path folder, BootstrapLogger logger, Platform platform, ClassLoader parentLoader) {
+	private LibertyBansLauncher(Path folder, BootstrapLogger logger, Platform platform,
+								DistributionMode distributionMode, ClassLoader parentLoader) {
 		this.folder = Objects.requireNonNull(folder, "folder");
 		this.logger = Objects.requireNonNull(logger, "logger");
 		this.platform = Objects.requireNonNull(platform, "platform");
+		this.distributionMode = Objects.requireNonNull(distributionMode, "distributionMode");
 		this.parentLoader = Objects.requireNonNull(parentLoader, "parentLoader");
 	}
 
@@ -88,6 +91,13 @@ public final class LibertyBansLauncher {
 		AttachableClassLoader classLoader = new AttachableClassLoader("LibertyBans-ClassLoader", parentLoader);
 		Set<Path> additionalLibraries;
 		try {
+			if (distributionMode == DistributionMode.JAR_OF_JARS) {
+				Path librariesFolder = internalFolder.resolve("libraries");
+				Files.createDirectories(librariesFolder);
+				for (DependencyBundle bundle : DependencyBundle.values()) {
+					attachNestedBundle(bundle, librariesFolder, classLoader);
+				}
+			}
 			boolean versionChanged;
 			{
 				Path storeVersionAt = internalFolder.resolve("last_known_version");
@@ -134,6 +144,15 @@ public final class LibertyBansLauncher {
 		}
 		additionalLibraries.forEach(classLoader::addJarPath);
 		return CompletableFuture.completedFuture(classLoader);
+	}
+
+	private void attachNestedBundle(DependencyBundle bundle, Path librariesFolder,
+									AttachableClassLoader classLoader) throws IOException {
+		bundle.nestedBundle().extractTo(librariesFolder).stream()
+				.sorted((left, right) -> Boolean.compare(
+						!left.getFileName().toString().contains("flyway-patch"),
+						!right.getFileName().toString().contains("flyway-patch")))
+				.forEach(classLoader::addJarPath);
 	}
 
 	public static final class Builder {
@@ -189,6 +208,7 @@ public final class LibertyBansLauncher {
 	public static final class FinalStep {
 
 		private final Step2 step2;
+		private DistributionMode distributionMode;
 		private ClassLoader parentLoader;
 
 		private FinalStep(Step2 step2) {
@@ -200,6 +220,7 @@ public final class LibertyBansLauncher {
 		}
 
 		public FinalStep distributionMode(DistributionMode distributionMode) {
+			this.distributionMode = distributionMode;
 			return this;
 		}
 
@@ -209,12 +230,19 @@ public final class LibertyBansLauncher {
 		}
 
 		public LibertyBansLauncher build() {
+			DistributionMode distributionMode = Objects.requireNonNullElseGet(this.distributionMode, () -> {
+				if (getClass().getResource("/bans-executable_identifier") != null) {
+					return DistributionMode.JAR_OF_JARS;
+				}
+				return DistributionMode.DEPLOY_AND_DOWNLOAD;
+			});
 			ClassLoader parentLoader = Objects.requireNonNullElse(this.parentLoader, getClass().getClassLoader());
 			Step1 step1 = step2.step1;
 			return new LibertyBansLauncher(
 					step1.folder,
 					step1.logger,
 					step2.platform.build(step1.logger),
+					distributionMode,
 					parentLoader
 			);
 		}

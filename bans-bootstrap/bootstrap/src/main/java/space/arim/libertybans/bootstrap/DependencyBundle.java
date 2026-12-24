@@ -19,6 +19,7 @@
 
 package space.arim.libertybans.bootstrap;
 
+import java.net.URL;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
@@ -46,5 +47,14 @@ public enum DependencyBundle {
 	@Override
 	public String toString() {
 		return name().toLowerCase(Locale.ROOT).replace("_", "-");
+	}
+
+	ExtractNestedJars nestedBundle() {
+		String jarResourceName = this + "-bundle.jar";
+		URL jarResource = getClass().getResource("/dependencies/jars/" + jarResourceName);
+		if (jarResource == null) {
+			throw new IllegalStateException("Cannot find nested jar resource for " + this);
+		}
+		return new ExtractNestedJars(jarResource, jarResourceName);
 	}
 }
