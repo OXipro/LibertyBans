@@ -31,6 +31,7 @@
             <useProjectArtifact>false</useProjectArtifact>
             <unpack>false</unpack>
             <useStrictFiltering>true</useStrictFiltering>
+            <outputFileNameMapping>${artifact.groupId}-${artifact.artifactId}-${artifact.version}${dashClassifier?}.${artifact.extension}</outputFileNameMapping>
             <excludes>
                 <!-- caffeine.xml -->
                 <exclude>com.github.ben-manes.caffeine:caffeine</exclude>
@@ -58,8 +59,7 @@
                 <exclude>org.checkerframework:checker-qual</exclude>
                 <exclude>com.google.errorprone:error_prone_annotations</exclude>
                 <exclude>org.jetbrains:annotations</exclude>
-                <!-- replaced -->
-                <exclude>org.flywaydb:flyway-core</exclude>
+                <!-- flyway-patch only replaces Database; keep flyway-core itself -->
             </excludes>
             <unpackOptions>
                 <excludes>
