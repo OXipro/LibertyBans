@@ -4,7 +4,7 @@
 ### Maven ###
 
 target/
-.mvn/local-repo/
+vendor/
 dependency-reduced-pom.xml
 pom.xml.versionsBackup
 
@@ -93,3 +93,4 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 package-lock.json
+.mvn/

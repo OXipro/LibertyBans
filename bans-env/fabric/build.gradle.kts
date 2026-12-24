@@ -64,13 +64,7 @@ subprojects {
                 mavenPom()
             }
         }
-        maven {
-            name = "local-maven-repo"
-            url = uri("${project.rootDir}/../../.mvn/local-repo")
-            metadataSources {
-                mavenPom()
-            }
-        }
+        mavenLocal()
         maven {
             name = "central"
             url = uri("https://repo.maven.org/maven2")
