@@ -125,7 +125,7 @@ LibertyBans is distributed in two ways. Snapshot builds are created automaticall
 
 ### The release distribution (full releases)
 
-The release distribution is a lightweight jar which downloads its dependencies at runtime, with SHA-512 hash verification. This jar is published to SpigotMC and Github Releases. It is what most users download.
+The release distribution is the shaded `LibertyBans_Release` jar. Bukkit and Velocity load remaining runtime libraries through Libby. This jar is published to SpigotMC and Github Releases. It is what most users download.
 
 ### The development distribution (snapshot builds)
 
