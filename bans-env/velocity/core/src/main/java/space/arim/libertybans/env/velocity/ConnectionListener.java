@@ -23,6 +23,7 @@ import com.velocitypowered.api.event.EventTask;
 import com.velocitypowered.api.event.PostOrder;
 import com.velocitypowered.api.event.ResultedEvent.ComponentResult;
 import com.velocitypowered.api.event.Subscribe;
+import com.velocitypowered.api.event.connection.DisconnectEvent;
 import com.velocitypowered.api.event.connection.LoginEvent;
 import com.velocitypowered.api.event.player.ServerPreConnectEvent;
 import com.velocitypowered.api.plugin.PluginContainer;
@@ -32,6 +33,8 @@ import com.velocitypowered.api.proxy.server.RegisteredServer;
 import jakarta.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import space.arim.libertybans.core.configlang.language.ConnectingPlayers;
+import space.arim.libertybans.core.cssdb.CssdbService;
 import space.arim.libertybans.core.env.PlatformListener;
 import space.arim.libertybans.core.selector.Guardian;
 import space.arim.omnibus.util.ThisClass;
@@ -41,14 +44,19 @@ public final class ConnectionListener implements PlatformListener {
 	private final PluginContainer plugin;
 	private final ProxyServer server;
 	private final Guardian guardian;
+	private final CssdbService cssdbService;
+	private final ConnectingPlayers connectingPlayers;
 
 	private static final Logger logger = LoggerFactory.getLogger(ThisClass.get());
 
 	@Inject
-	public ConnectionListener(PluginContainer plugin, ProxyServer server, Guardian guardian) {
+	public ConnectionListener(PluginContainer plugin, ProxyServer server, Guardian guardian, CssdbService cssdbService,
+							  ConnectingPlayers connectingPlayers) {
 		this.plugin = plugin;
 		this.server = server;
 		this.guardian = guardian;
+		this.cssdbService = cssdbService;
+		this.connectingPlayers = connectingPlayers;
 	}
 
 	@Override
@@ -68,6 +76,8 @@ public final class ConnectionListener implements PlatformListener {
 			return null;
 		}
 		Player player = event.getPlayer();
+		cssdbService.loadPlayer(player.getUniqueId());
+		connectingPlayers.remember(player.getUniqueId(), player.getRemoteAddress().getAddress(), VelocityLocales.of(player));
 
 		return EventTask.resumeWhenComplete(guardian.executeAndCheckConnection(
 				player.getUniqueId(), player.getUsername(), player.getRemoteAddress().getAddress()
@@ -75,9 +85,21 @@ public final class ConnectionListener implements PlatformListener {
 			if (message == null) {
 				logger.trace("Event {} will be permitted", event);
 			} else {
-				event.setResult(ComponentResult.denied(message));
+				cssdbService.unloadPlayer(player.getUniqueId());
+				connectingPlayers.forget(player.getUniqueId());
+				event.setResult(ComponentResult.denied(
+						com.oxipro.cmu.platformsupport.text.MixedTextParser.INSTANCE.parse(
+								net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().serialize(message)
+						)
+				));
 			}
 		}));
+	}
+
+	@Subscribe
+	public void onDisconnect(DisconnectEvent event) {
+		cssdbService.unloadPlayer(event.getPlayer().getUniqueId());
+		connectingPlayers.forget(event.getPlayer().getUniqueId());
 	}
 
 	@Subscribe(order = PostOrder.EARLY)

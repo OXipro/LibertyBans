@@ -44,12 +44,6 @@ import java.util.List;
 		""})
 public interface MainConfig {
 
-	@ConfKey("lang-file")
-	@ConfComments({"What language file should be used for messages?",
-			"For example, 'en' means LibertyBans will look for a file called 'messages_en.yml'"})
-	@DefaultString("en")
-	String langFile();
-	
 	@ConfKey("date-formatting")
 	@SubSection
 	DateFormatting dateFormatting();

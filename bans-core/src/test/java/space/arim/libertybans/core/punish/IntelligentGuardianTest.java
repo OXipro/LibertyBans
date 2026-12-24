@@ -75,7 +75,8 @@ public class IntelligentGuardianTest {
 
 		FuturePoster futurePoster = completionStage -> completionStage.toCompletableFuture().join();
 		guardian = new IntelligentGuardian(
-				configs, futurePoster, futuresFactory, scopeManager, selector, uuidManager, muteCache
+				configs, futurePoster, futuresFactory, scopeManager, selector, uuidManager, muteCache,
+				new space.arim.libertybans.core.event.PunishmentNotifier.NoOp()
 		);
 		MainConfig mainConfig = mock(MainConfig.class);
 		EnforcementConfig enforcementConfig = mock(EnforcementConfig.class);

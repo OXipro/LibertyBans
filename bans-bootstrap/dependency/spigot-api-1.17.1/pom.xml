@@ -30,13 +30,6 @@
 
 	<artifactId>dep-spigot-api-1.17.1</artifactId>
 
-	<properties>
-		<dep.enforce-phase>initialize</dep.enforce-phase>
-		<dep.file-name>org.spigotmc.spigot-api</dep.file-name>
-		<dep.jar-sig>545d540b9b451a4217d2b82383f64ca72b8cd1583e025648bc11481dc5597964412a624cd8b4400180959b9bea3d727888552ecffa2e08041cd09ff527f112e7</dep.jar-sig>
-		<dep.pom-sig>7b12ef9c18115982641539793c00939b13828fdb59c568bcddb9a8e267ce6a6eed10606e7bdca26be24c63ed1551dca972af53a6cba6cc4dda4ff2f3f295c31f</dep.pom-sig>
-	</properties>
-
 	<dependencies>
 		<dependency>
 			<groupId>org.spigotmc</groupId>

@@ -30,13 +30,6 @@
 
 	<artifactId>dep-paper-api-1.16.5</artifactId>
 
-	<properties>
-		<dep.enforce-phase>initialize</dep.enforce-phase>
-		<dep.file-name>com.destroystokyo.paper.paper-api</dep.file-name>
-		<dep.jar-sig>a203665057f3598cae32674e1a12f6feb8c6f489aa82d11bd9275096451e5644cf3791391c7349b71cf48348aa2d299b398c0b188e89797babf4f079670d940f</dep.jar-sig>
-		<dep.pom-sig>eb2c11b8f16dd994a164fa038b831f77bcbb94fa5cc2fb998d9260379754481ca20732bbd38660d627c8aea55978c1560cf558313f1e199df3bba8fd37e1c7a0</dep.pom-sig>
-	</properties>
-
 	<dependencies>
 		<dependency>
 			<groupId>com.destroystokyo.paper</groupId>

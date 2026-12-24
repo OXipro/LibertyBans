@@ -67,7 +67,7 @@ abstract class PunishCommands extends AbstractSubCommandGroup implements PunishU
 	@Override
 	public final CommandExecution execute(CmdSender sender, CommandPackage command, String arg) {
 		PunishmentType type = parseType(arg.toUpperCase(Locale.ROOT));
-		PunishmentAdditionSection section = messages().additions().forType(type);
+		PunishmentAdditionSection section = messages(sender).additions().forType(type);
 		var client = new AdditionAssistant.Client<DraftPunishment, Duration>() {
 
 			@Override
@@ -82,7 +82,7 @@ abstract class PunishCommands extends AbstractSubCommandGroup implements PunishU
 				}
 				if (command.hasNext()) {
 					String time = command.peek();
-					Duration parsed = new DurationParser(messages().formatting().permanentArguments()).parse(time);
+					Duration parsed = new DurationParser(messages(sender).formatting().permanentArguments()).parse(time);
 					if (!parsed.isNegative()) {
 						// Successful parse; consume this argument
 						command.next();

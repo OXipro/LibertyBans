@@ -1,0 +1,371 @@
+fancy-name: 繁體中文
+all:
+  prefix:
+    enable: true
+    value: "&6&lLibertyBans &8»&7 "
+  base-permission-message: "&c你不能使用這個."
+  not-found:
+    player: "&c&o%TARGET%&7 並未找到在線上或離線."
+    uuid: "&c&o%TARGET%&7 並不是有效的 uuid 字串."
+    player-or-address: "&c&o%TARGET%&7 並未被找到在線上或離線, 且並不是一個有效的 IP 位置."
+  usage: "&c未知的子指令. 顯示使用方法:"
+  scopes:
+    invalid: "&cInvalid scope specified: &e%SCOPE_ARG%&c."
+    no-permission: "&cYou may not use scope &e%SCOPE%&c."
+    no-permission-for-default: "&cYou may not use this command without specifying a scope."
+admin:
+  no-permission: "&c對不起, 但你不能使用這個."
+  ellipses: "&a..."
+  reloaded: "&a已重新加載"
+  reload-failed: "&cAn error occurred reloading the configuration. Please check the server console."
+  restarted: "&a已重新啟動"
+  importing:
+    in-progress: "&c已經有導入正在進行中."
+    started: "&7導入開始. 查看伺服器後台以了解詳細訊息及進度."
+    usage: "&c用法: /libertybans import <advancedban|litebans|vanilla>"
+    complete: "&7導入完成."
+    failure: "&c導入失敗. 請查看伺服器後台了解更多詳細訊息."
+  addons:
+    usage: "&cUsage: /libertybans addon <install|list|reload>"
+    listing:
+      message: "&b&lAddons Installed"
+      layout: "&7- %ADDON%"
+    install:
+      usage: "&cUsage: /libertybans addon install <addon>"
+      already-installed: "&aAddon &e%ADDON%&a is already installed or on the file system."
+      does-not-exist: "&cCannot find &e%ADDON%&c among the standard addon packages. &7If you want to use an external or custom addon, please install the jar directly to plugins/LibertyBans/addons."
+      installed: "&aInstalled addon &e%ADDON%&a. It will be loaded after the next server restart."
+    reload-addon:
+      usage: "&cUsage: /libertybans addon reload <addon>. To reload all addons, /libertybans reload will suffice."
+      does-not-exist: "&cThat addon does not exist."
+      success: "&aReloaded addon &e%ADDON%&a."
+      failed: "&cAn error occurred reloading addon configuration. Please check the server console."
+formatting:
+  id-display:
+    scrambling-algorithm: NONE
+    number-of-algorithm-runs: 2
+    base: 10
+    capitalize-letters-in-display: false
+  permanent-arguments:
+    - perm
+    - permanent
+    - permanently
+  permanent-display:
+    duration: 無限
+    relative: 永久
+    absolute: 永不
+  no-time-remaining-display: 無
+  victim-display:
+    censor-ip-addresses: false
+    censored-ip-address: "<censored IP address>"
+    player-name-unknown: -NameUnknown-
+  console-arguments:
+    - console
+  console-display: 後台
+  global-scope-display: 所有伺服器
+  punishment-type-display:
+    ban: Ban
+    mute: Mute
+    warn: Warn
+    kick: Kick
+    WARN: 警告
+    MUTE: 禁言
+    KICK: 踢出
+    BAN: 封鎖
+  punishment-type-verb-display:
+    ban: Banned
+    mute: Muted
+    warn: Warned
+    kick: Kicked
+    WARN: 警告
+    MUTE: 禁言
+    KICK: 已踢出
+    BAN: 已封鎖
+  punishment-expired-display:
+    not-expired: 未過時
+    expired: 已過時
+  silence:
+    silent: "&7 [&f&oSilent&r&7]"
+    not-silent: ""
+  track-display:
+    no-track: No track
+    no-track-id: No track ID
+    no-track-namespace: (none)
+    track-display-names:
+      hacking: Hacking
+      spam: Spamming
+additions:
+  bans:
+    permission:
+      uuid: "&c你不能對玩家執行此操作."
+      ip-address: "&c你不能對 IP 位置執行此操作."
+      both: "&c你不能對玩家與它們的 IP 位置執行此操作."
+      duration: "&c你不能設置持續時間為 &e%DURATION%&c."
+    usage: "&c用法: /ban &e<player> [time] <reason>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be banned."
+    conflicting: "&c&o%TARGET%&7 已經被封鎖."
+    success:
+      message: "&a已封鎖 &c&o%VICTIM%&a 因為 &e&o%REASON%&a, 懲罰時間為 &o%DURATION%&r&a."
+      notification: "&c&o%OPERATOR%&7 已封鎖 &c&o%VICTIM%&7 因為 &e&o%REASON%&7, 懲罰時間為 &a&o%DURATION%&7."
+    layout:
+      - "&7&l已封鎖&f"
+      - "&c持續時間: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&l原因&f"
+      - "&7%REASON%&f"
+      - ""
+      - "&3&l上訴你的懲罰&f"
+      - "&c網站: &7website&f"
+      - "&cDiscord: &7discord"
+  mutes:
+    permission:
+      uuid: "&c你不能對玩家執行此操作."
+      ip-address: "&c你不能對 IP 位置執行此操作."
+      both: "&c你不能對玩家與它們的 IP 位置執行此操作."
+      duration: "&c你不能設置持續時間為 &e%DURATION%&c."
+    usage: "&c用法: /mute &e<player> [time] <reason>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be muted."
+    conflicting: "&c&o%TARGET%&7 已經被禁言."
+    success:
+      message: "&a已禁言 &c&o%VICTIM%&a 因為 &e&o%REASON%&a, 懲罰時間為 &o%DURATION%&r&a."
+      notification: "&c&o%OPERATOR%&7 已禁言 &c&o%VICTIM%&7 因為 &e&o%REASON%&7, 懲罰時間為 &a&o%DURATION%&7."
+    layout:
+      - "&7&l已禁言&f"
+      - "&c持續時間: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&l原因&f"
+      - "&7%REASON%"
+  warns:
+    permission:
+      uuid: "&c你不能對玩家執行此操作."
+      ip-address: "&c你不能對 IP 位置執行此操作."
+      both: "&c你不能對玩家與它們的 IP 位置執行此操作."
+      duration: "&c你不能設置持續時間為 &e%DURATION%&c."
+    usage: "&c用法: /warn &e<player> [time] <reason>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be warned."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&a已警告 &c&o%VICTIM%&a 因為 &e&o%REASON%&a, 懲罰時間為 &o%DURATION%&r&a."
+      notification: "&c&o%OPERATOR%&7 已警告 &c&o%VICTIM%&7 因為 &e&o%REASON%&7, 懲罰時間為 &a&o%DURATION%&7."
+    layout:
+      - "&7&l已警告&f"
+      - "&c持續時間: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&l原因&f"
+      - "&7%REASON%"
+  kicks:
+    permission:
+      uuid: "&c你不能對玩家執行此操作."
+      ip-address: "&c你不能對 IP 位置執行此操作."
+      both: "&c你不能對玩家與它們的 IP 位置執行此操作."
+    usage: "&c用法: /kick &e<player> <reason>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be kicked."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&a已踢出 &c&o%VICTIM%&a 因為 &e&o%REASON%&a."
+      notification: "&c&o%OPERATOR%&7 已被踢出 &c&o%VICTIM%&7 因為 &e&o%REASON%&7."
+    layout:
+      - "&7&l已踢出&f"
+      - ""
+      - "&c&l原因&f"
+      - "&7%REASON%"
+    must-be-online: "&c&o%TARGET%&7 必須在線上."
+removals:
+  bans:
+    permission:
+      uuid: "&c你不能對玩家執行此操作."
+      ip-address: "&c你不能對 IP 位置執行此操作."
+      both: "&c你不能對玩家與它們的 IP 位置執行此操作."
+    usage: "&c用法: /unban &e<player>&c."
+    not-found: "&c&o%TARGET%&7 並未被封鎖."
+    success:
+      message: "&7解除封鎖 &c&o%VICTIM%&7."
+      notification: "&c&o%UNOPERATOR%&7 解除封鎖 &c&o%VICTIM%&7."
+  mutes:
+    permission:
+      uuid: "&c你不能對玩家執行此操作."
+      ip-address: "&c你不能對 IP 位置執行此操作."
+      both: "&c你不能對玩家與它們的 IP 位置執行此操作."
+    usage: "&c用法: /unmute &e<player>&c."
+    not-found: "&c&o%TARGET%&7 並未被禁言."
+    success:
+      message: "&7解除禁言 &c&o%VICTIM%&7."
+      notification: "&c&o%UNOPERATOR%&7 解除禁言 &c&o%VICTIM%&7."
+  warns:
+    permission:
+      uuid: "&c你不能對玩家執行此操作."
+      ip-address: "&c你不能對 IP 位置執行此操作."
+      both: "&c你不能對玩家與它們的 IP 位置執行此操作."
+    usage: "&c用法: /unwarn &e<player> <id>&c."
+    not-found: "&c&o%TARGET%&7 沒有 &c&o%ID% &7的警告."
+    success:
+      message: "&7取消警告 &c&o%VICTIM%&7."
+      notification: "&c&o%UNOPERATOR%&7 取消警告 &c&o%VICTIM%&7."
+    not-a-number: "&c&o%ID_ARG%&7 並不是數字."
+lists:
+  ban-list:
+    usage: "&c用法: /banlist &e[page]"
+    per-page: 10
+    no-pages: "&7沒有啟用的封鎖."
+    max-pages: "&7頁面 &e%PAGE%&7 並不存在."
+    permission:
+      command: "&7你可能無法查看封鎖列表."
+    layout:
+      header:
+        - "&7[&eID&7] &e&o受罰者&f"
+        - "&7執行者 &8/ &7原因 &8/ &7剩餘時間&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7頁面 &e%PAGE%&7.||ttp:點擊到下一頁||cmd:/libertybans banlist %NEXTPAGE_KEY%"
+  mute-list:
+    usage: "&c用法: /mutelist &e[page]"
+    per-page: 10
+    no-pages: "&7沒有啟用的禁言."
+    max-pages: "&7頁面 &e%PAGE%&7 並不存在."
+    permission:
+      command: "&7你可能無法查看禁言列表."
+    layout:
+      header:
+        - "&7[&eID&7] &e&o受罰者&f"
+        - "&7執行者 &8/ &7原因 &8/ &7剩餘時間&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7頁面 &e%PAGE%&7.||ttp:點擊到下一頁||cmd:/libertybans mutelist %NEXTPAGE_KEY%"
+  history:
+    usage: "&c用法: /history &e<player> [page]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 沒有歷史記錄."
+    max-pages: "&7頁面 &e%PAGE%&7 並不存在."
+    permission:
+      command: "&7你可能沒有權限查看歷史記錄."
+    layout:
+      header:
+        - "&7[&eID&7] &8/ &7懲罰類型&f"
+        - "&7執行者 &8/ &7原因 &8/ &7懲罰日期&f"
+      body:
+        - "&7[&e%ID%&7] / %TYPE%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7頁面 &e%PAGE%&7.||ttp:點擊到下一頁||cmd:/libertybans history %TARGET% %NEXTPAGE_KEY%"
+  warns:
+    usage: "&c用法: /warns &e<player> [page]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 沒有警告."
+    max-pages: "&7頁面 &e%PAGE%&7 並不存在."
+    permission:
+      command: "&7你可能沒有權限查看警告."
+    layout:
+      header: "&7[&eID&7] 執行者 &8/ &7原因 &8/ &7剩餘時間&f"
+      body: "&7[&e%ID%&7] %OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7頁面 &e%PAGE%&7.||ttp:點擊到下一頁||cmd:/libertybans warns %TARGET% %NEXTPAGE_KEY%"
+  blame:
+    usage: "&c用法: /blame &e<player> [page]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 沒有懲罰過任何玩家."
+    max-pages: "&7頁面 &e%PAGE%&7 並不存在."
+    permission:
+      command: "&7你不能使用責備."
+    layout:
+      header:
+        - "&7[&eID&7] &e&o受罰者 &8/ &7懲罰類型&f"
+        - "&7原因 &8/ &7懲罰日期&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM% &8 / &7%TYPE%&f"
+        - "&7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7頁面 &e%PAGE%&7.||ttp:點擊到下一頁||cmd:/libertybans blame %TARGET% %NEXTPAGE_KEY%"
+misc:
+  unknown-error: "&c發生了未知的錯誤."
+  sync-chat-denial-message: "&c同步聊天已被拒絕. &7請在嘗試一次."
+  time:
+    fragments:
+      YEARS: "%VALUE% 年"
+      MONTHS: "%VALUE% 月"
+      WEEKS: "%VALUE% 周"
+      DAYS: "%VALUE% 天"
+      HOURS: "%VALUE% 小時"
+      MINUTES: "%VALUE% 分"
+    fallback-seconds: "%VALUE% 秒"
+    grammar:
+      comma: true
+      and: "和 "
+alts:
+  command:
+    header:
+      - "&c&o%TARGET%&7 的分帳報告如下.&f"
+      - "&7可能性很高 - 與被封鎖的玩家 IP 位置相同.&f"
+      - "&7可能性很低 - 與過去被封鎖的玩家 IP 位置相似"
+    separator: ""
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans alts %TARGET% %NEXTPAGE_KEY%"
+    usage: "&c用法: /alts &e<player>&c."
+    permission: "&c你不能檢查分帳."
+    none-found: "&7未找到任何分帳"
+    oldest-first: true
+    per-page: 10
+  auto-show:
+    header:
+      - "&c&o%TARGET%&7 可能是分帳. 報告如下.&f"
+      - "&7可能性很高 - 與被封鎖的玩家 IP 位置相同.&f"
+      - "&7可能性很低 - 與過去被封鎖的玩家 IP 位置相似"
+    separator: ", "
+    footer: ""
+    oldest-first: true
+    limit: 4
+  formatting:
+    layout: "%RELEVANT_USER% &7( %ADDRESS% 每個) 在 %DATE_RECORDED% - %DETECTION_KIND%"
+    normal: "&c可能性很高"
+    strict: "&e可能性很低"
+    name-display:
+      banned: "&c&o%USERNAME%"
+      muted: "&e&o%USERNAME%"
+      not-punished: "&o%USERNAME%"
+account-history:
+  usage: "&c用法: /accounthistory <delete|list>"
+  delete:
+    usage:
+      - "&c用法: /accounthistory delete <user> <timestamp>.&f"
+      - "&7時間戳是以 unix 秒為單位, 通常從 /accounthistory list 中獲取"
+    permission: "&c你可能不行刪除已記錄的帳號."
+    no-such-account: "&c%TARGET% 沒有在該指定時間戳所記錄的帳號."
+    success: "&7已成功從帳號 &e%TARGET% &7刪除記錄"
+  listing:
+    header: "&c&o%TARGET%&7 的已知帳號報告如下."
+    separator: "
+"
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans accounthistory %TARGET% %NEXTPAGE_KEY%"
+    usage: "&c用法: /accounthistory list <user|ip>"
+    permission: "&c你可能不能查看已記錄的帳號."
+    none-found: "&7沒有找到該帳號記錄"
+    layout: "%USERNAME% &7(在 %ADDRESS%) 在 %DATE_RECORDED% (%DATE_RECORDED_RAW%)||ttp:&7點擊以刪除此儲存的帳號||cmd:/accounthistory delete %TARGET% %DATE_RECORDED_RAW%"
+    per-page: 10
+ip-records:
+  usage: "&cUsage: /libertybans ip-records <purge|whitelist>."
+  not-an-address: "&cArgument '%TARGET%' is not an IP address."
+  purge:
+    permission: "&cYou may not use this command."
+    success: "&aDeleted &e%COUNT%&a records relating to &7%ADDRESS&a."
+  whitelist:
+    not-enabled: "&cThis command is disabled (IP whitelisting is disabled in the configuration)."
+    usage: "&cUsage: /libertybans ip-records whitelist <add|remove|list>"
+    add:
+      success: "&aThe IP address &e%ADDRESS%&a was whitelisted."
+      failed: "&cThe IP address &e%ADDRESS%&c is already whitelisted."
+      permission: "&cYou may not add IPs to the whitelist."
+    remove:
+      success: "&aThe IP address &e%ADDRESS%&a was removed from the whitelist."
+      failed: "&cThe IP address &e%ADDRESS%&c is not on the whitelist."
+      permission: "&cYou may not remove IPs from the whitelist."
+    list:
+      usage: "&cUsage: /libertybans ip-records whitelist list [page]."
+      permission: "&cYou may not view the list of IPs on the whitelist."
+      no-pages: "&7There are no IP addresses on the whitelist."
+      max-pages: "&7Page &e%PAGE%&7 does not exist."
+      per-page: 10
+      layout:
+        header:
+          - "&e&oIP address &r&7at <date whitelisted> (by <staff member>)"
+        separator: "
+"
+        footer:
+          - "&7Page &e%PAGE%&7.||ttp:Click for next page||cmd:/libertybans ip-records whitelist list %NEXTPAGE_KEY%"
+        layout: "%ADDRESS% &r&7at %DATE_ADDED% (by %OPERATOR%)||ttp:&7Click to remove this IP address.||cmd:/libertybans ip-records whitelist remove %ADDRESS%"

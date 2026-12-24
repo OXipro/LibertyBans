@@ -1,0 +1,369 @@
+fancy-name: Magyar
+all:
+  prefix:
+    enable: true
+    value: "&6&lLibertyBans &8»&7 "
+  base-permission-message: "&cNincs jogod ezt a parancsot használni."
+  not-found:
+    player: "&c&oA(z) &c&o%TARGET%&7 nevű játékost nem találtuk online se offline."
+    uuid: "&c&oA(z) &c&o%TARGET%&7 nem egy valós uuid."
+    player-or-address: "&c&oA(z) &c&o%TARGET%&7 nevű játékost nem találtuk online se offline, és/vagy a megadott IP cím ismeretlen."
+  usage: "&cIsmeretlen alparancs. Használati módok:"
+  scopes:
+    invalid: "&cInvalid scope specified: &e%SCOPE_ARG%&c."
+    no-permission: "&cYou may not use scope &e%SCOPE%&c."
+    no-permission-for-default: "&cYou may not use this command without specifying a scope."
+admin:
+  no-permission: "&cSajnos nem használhatod ezt a parancsot."
+  ellipses: "&a..."
+  reloaded: "&aÚjratöltve"
+  reload-failed: "&cAn error occurred reloading the configuration. Please check the server console."
+  restarted: "&aÚjraindítva"
+  importing:
+    in-progress: "&cEgy importálás már folyamatban van."
+    started: "&7Az importálás elkezdődött. Kérlek nézd meg a szerver konzolt a részletekért, és a haladásért."
+    usage: "&cHasználat: /libertybans import <advancedban|litebans|vanilla>"
+    complete: "&7Az import befejeződött."
+    failure: "&cAz importálás hibába ütközött. Kérlek nézd meg a szerver konzolt a részletekért."
+  addons:
+    usage: "&cUsage: /libertybans addon <install|list|reload>"
+    listing:
+      message: "&b&lAddons Installed"
+      layout: "&7- %ADDON%"
+    install:
+      usage: "&cUsage: /libertybans addon install <addon>"
+      already-installed: "&aAddon &e%ADDON%&a is already installed or on the file system."
+      does-not-exist: "&cCannot find &e%ADDON%&c among the standard addon packages. &7If you want to use an external or custom addon, please install the jar directly to plugins/LibertyBans/addons."
+      installed: "&aInstalled addon &e%ADDON%&a. It will be loaded after the next server restart."
+    reload-addon:
+      usage: "&cUsage: /libertybans addon reload <addon>. To reload all addons, /libertybans reload will suffice."
+      does-not-exist: "&cThat addon does not exist."
+      success: "&aReloaded addon &e%ADDON%&a."
+      failed: "&cAn error occurred reloading addon configuration. Please check the server console."
+formatting:
+  id-display:
+    scrambling-algorithm: NONE
+    number-of-algorithm-runs: 2
+    base: 10
+    capitalize-letters-in-display: false
+  permanent-arguments:
+    - örökre
+    - örök
+    - végtelen
+  permanent-display:
+    duration: Végtelen
+    relative: Örök
+    absolute: Soha
+  no-time-remaining-display: N/A
+  victim-display:
+    censor-ip-addresses: false
+    censored-ip-address: "<censored IP address>"
+    player-name-unknown: -NameUnknown-
+  console-arguments:
+    - konzol
+  console-display: Konzol
+  global-scope-display: Azt összes szerver
+  punishment-type-display:
+    ban: Ban
+    mute: Mute
+    warn: Warn
+    kick: Kick
+    MUTE: Némítás
+    KICK: Kirugás
+    BAN: Kitiltás
+    WARN: Figyelmeztetés
+  punishment-type-verb-display:
+    ban: Banned
+    mute: Muted
+    warn: Warned
+    kick: Kicked
+  punishment-expired-display:
+    not-expired: "&7Not expired"
+    expired: "&cExpired"
+  silence:
+    silent: "&7 [&f&oSilent&r&7]"
+    not-silent: ""
+  track-display:
+    no-track: No track
+    no-track-id: No track ID
+    no-track-namespace: (none)
+    track-display-names:
+      hacking: Hacking
+      spam: Spamming
+additions:
+  bans:
+    permission:
+      uuid: "&cNincs jogod hogy kitílts más játékosokat."
+      ip-address: "&cNincs jogod hogy IP cím alapján kitílts más játékosokat."
+      both: "&cYou may not do this to players and their IP addresses."
+      duration: "&cNincs jogod hogy kitílts más játékosokat &e%DURATION%&c ideig."
+    usage: "&cHasználat: /ban &e<játékos> [idő] <ok>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be banned."
+    conflicting: "&c&o%TARGET%&7 már ki van kitíltva."
+    success:
+      message: "&c&o%VICTIM%&a ki lett kitíltva &o%DURATION%&r&a ideig, &e&o%REASON%&a okkal."
+      notification: "&c&o%OPERATOR%&7 kitíltotta &c&o%VICTIM%&7 -t &a&o%DURATION%&7 ideig, &e&o%REASON%&7 okkal."
+    layout:
+      - "&7&lKititás&f"
+      - "&cIdőtartam: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lOk&f"
+      - "&7%REASON%&f"
+      - ""
+      - "&3&lItt fellebbezheted a büntetésed:&f"
+      - "&cWeboldal: &7website&f"
+      - "&cDiscord: &7discord"
+  mutes:
+    permission:
+      uuid: "&cYou may not mute other players."
+      ip-address: "&cYou may not mute by IP address."
+      both: "&cYou may not do this to players and their IP addresses."
+      duration: "&cYou may not mute other players for &e%DURATION%&c."
+    usage: "&cHasználat: /mute &e<játékos> [idő] <ok>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be muted."
+    conflicting: "&c&o%TARGET%&7 is already muted."
+    success:
+      message: "&aMuted &c&o%VICTIM%&a for &o%DURATION%&r&a because of &e&o%REASON%&a."
+      notification: "&c&o%OPERATOR%&7 muted &c&o%VICTIM%&7 for &a&o%DURATION%&7 because of &e&o%REASON%&7."
+    layout:
+      - "&7&lNémítás&f"
+      - "&cIdőtartam: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lOk&f"
+      - "&7%REASON%"
+  warns:
+    permission:
+      uuid: "&cYou may not warn other players."
+      ip-address: "&cYou may not warn by IP address."
+      both: "&cYou may not do this to players and their IP addresses."
+      duration: "&cYou may not warn other players for &e%DURATION%&c."
+    usage: "&cHasználat: /warn &e<játékos> [idő] <ok>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be warned."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&aWarned &c&o%VICTIM%&a for &o%DURATION%&r&a because of &e&o%REASON%&a."
+      notification: "&c&o%OPERATOR%&7 warned &c&o%VICTIM%&7 for &a&o%DURATION%&7 because of &e&o%REASON%&7."
+    layout:
+      - "&7&lFigyelmeztetés&f"
+      - "&cIdőtartam: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lOk&f"
+      - "&7%REASON%"
+  kicks:
+    permission:
+      uuid: "&cNincs jogod hogy kirúgj más játékosokat."
+      ip-address: "&cNincs jogod hogy kirúgj más játéksokat IP cím szerint."
+      both: "&cYou may not do this to players and their IP addresses."
+    usage: "&cHasználat: /kick &e<játékos> <ok>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be kicked."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&aA &c&o%VICTIM%&a newú játékos ki lett rugva &e&o%REASON%&a. &aokkal."
+      notification: "&c&o%OPERATOR%&7 kirúgta &c&o%VICTIM%&7 nevű játékost &e&o%REASON%&7 &aokkal."
+    layout:
+      - "&7&lKirúgás&f"
+      - ""
+      - "&c&lOk&f"
+      - "&7%REASON%"
+    must-be-online: "&c&o%TARGET%&r&7 must be online."
+removals:
+  bans:
+    permission:
+      uuid: "&cNem szedhetsz le kitiltás(okat) más játékosokról."
+      ip-address: "&cNem szedhetsz le IP kitiltásokat más játékosokról."
+      both: "&cYou may not do this to players and their IP addresses."
+    usage: "&cUsage: /unban &e<player>&c."
+    not-found: "&c&oA(z) &c&o%TARGET%&7 nincs kitiltva."
+    success:
+      message: "&7A kitliltás leszedve a(z) &c&o%VICTIM%&7 nevű játékosról."
+      notification: "&c&o%UNOPERATOR%&7 leszedte a kitliltást a &c&o%VICTIM%&7 nevű játékosról."
+    Használat: "&cHasználat: /unban &e<player>&c."
+  mutes:
+    permission:
+      uuid: "&cNincs jogod hogy leszedd a némítást más játékosokról."
+      ip-address: "&cNincs jogod hogy lenémíts játékosokat IP cím alapján."
+      both: "&cYou may not do this to players and their IP addresses."
+    usage: "&cHasználat: /unmute &e<játékos>&c."
+    not-found: "&c&o%TARGET%&7 nincs némítva."
+    success:
+      message: "&7A némítás le lett szedve a &c&o%VICTIM%&7 nevű játékosról."
+      notification: "&c&o%UNOPERATOR%&7 levette a némítást a &c&o%VICTIM%&7 nevű játékosról."
+  warns:
+    permission:
+      uuid: "&cNincs jogod hogy leszedj figyelmeztetéseket más játékosokról."
+      ip-address: "&cNincs jogod hogy leszedj  figyelmeztetéseket IP címekről."
+      both: "&cYou may not do this to players and their IP addresses."
+    usage: "&cUsage: /unwarn &e<player> <id>&c."
+    not-found: "&7 A &c&o%TARGET%&7 nevű játékosnak nincs &c&o%ID%&7 -ú figyelmeztetése."
+    success:
+      message: "&7A figyelmeztetés le lett szedve a &c&o%VICTIM%&7 nevű játékosról."
+      notification: "&c&o%UNOPERATOR%&7 levette a figyelmeztetést a &c&o%VICTIM%&7 nevű játékosról."
+    not-a-number: "&7 A &c&o%ID_ARG%&7 karakter nem egy szám."
+    usage:'&cHasználat: "/unwarn &e<játékos> <id>&c.'"
+lists:
+  ban-list:
+    usage: "&cHasználat: /banlist &e[oldal]"
+    per-page: 10
+    no-pages: "&7Jelenleg nincs aktív kitiltás."
+    max-pages: "&7A(z) &e%PAGE%&7. oldal nem létezik."
+    permission:
+      command: "&7Nincs jogod hogy megnézd a tiltólistát."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oTárgy&f"
+        - "&7Kiosztó &8/ &7Ok &8/ &7Hátralévő Idő&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Oldal &e%PAGE%&7.||ttp:Nyomj ide a követekző oldalért||cmd:/libertybans banlist %NEXTPAGE_KEY%"
+  mute-list:
+    usage: "&cHasználat: /mutelist &e[oldal]"
+    per-page: 10
+    no-pages: "&7Jelenleg nincs aktív némítás."
+    max-pages: "&7A(z) &e%PAGE%&7. oldal nem létezik."
+    permission:
+      command: "&7Nincs jogod, hogy megnéz a némításokat."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oTárgy&f"
+        - "&7Kiosztó &8/ &7Ok &8/ &7Hátralévő Idő&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Oldal &e%PAGE%&7.||ttp:Nyomj ide a követekző oldalért||cmd:/libertybans mutelist %NEXTPAGE_KEY%"
+  history:
+    usage: "&cHasználat: /history &e<játékos> [oldal]"
+    per-page: 10
+    no-pages: "A &c&o%TARGET%&7 nevű játékosnak nincs előzménye."
+    max-pages: "&7A(z) &e%PAGE%&7. oldal nem létezik."
+    permission:
+      command: "&7Nincs jogod, hogy megnézt az előzményeket."
+    layout:
+      header:
+        - "&7[&eID&7] &8/ &7Büntetés típusa&f"
+        - "&7Kiosztó &8/ &7Ok &8/ &7Kiosztás napja&f"
+      body:
+        - "&7[&e%ID%&7] / %TYPE%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7Oldal: &e%PAGE%&7.||ttp:Nyomj ide a követekző oldalért||cmd:/libertybans history %TARGET% %NEXTPAGE_KEY%"
+  warns:
+    usage: "&cHasználat: /warns &e<játékos> [oldal]"
+    per-page: 10
+    no-pages: "&c&oA(z) &c&o%TARGET%&7 nevű felhasználónak nincs aktív figyelmeztetése."
+    max-pages: "&7A(z) &e%PAGE%&7. oldal nem létezik."
+    permission:
+      command: "&7Nincs jogod megnézni a figyelmezetéseket."
+    layout:
+      header: "&7[&eID&7] Kiosztó &8/ &7Ok &8/ &7Hátralévő Idő&f"
+      body: "&7[&e%ID%&7] %OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "Oldal &e%PAGE%&7.||ttp:Nyomj ide a követekző oldalért||cmd:/libertybans warns %TARGET% %NEXTPAGE_KEY%"
+  blame:
+    usage: "&cHasználat: /blame &e<játékos> [oldal]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 nem oszott kis még büntetést."
+    max-pages: "&7A(z) &e%PAGE%&7. oldal nem létezik."
+    permission:
+      command: "&7Nincs jogod megnézni a büntetések kiosztóit."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oTéma &8/ &7Kioszás Fajtája&f"
+        - "&7Ok &8/ &7Hatályba Lépés Dátuma&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM% &8 / &7%TYPE%&f"
+        - "&7%REASON% &8/ &7%START_DATE%&f"
+      footer: "Oldal &e%PAGE%&7.||ttp:Nyomj ide a követekző oldalért||cmd:/libertybans blame %TARGET% %NEXTPAGE_KEY%"
+misc:
+  unknown-error: "&cEgy ismeretlen hiba történt."
+  sync-chat-denial-message: "&cA(z) sync chat ki van kapcsolva. &7Kérlek próbáld újra."
+  time:
+    fragments:
+      YEARS: "%VALUE% év"
+      MONTHS: "%VALUE% hónap"
+      WEEKS: "%VALUE% hét"
+      DAYS: "%VALUE% nap"
+      HOURS: "%VALUE% óra"
+      MINUTES: "%VALUE% perc"
+    fallback-seconds: "%VALUE% másodperc"
+    grammar:
+      comma: true
+      and: "és "
+alts:
+  command:
+    header:
+      - "&7ALT profil jelentés a(z) &c&o%TARGET%&7 nevű játékosra.&f"
+      - "&7Puszta lehetőség - Ugyan az a cím mint egy kitiltott játékos.&f"
+      - "&7Erős lehetőség - Tiltott játékoshoz kapcsolódik egy közös múltbeli cím alapján."
+    separator: ""
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans alts %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cHasználat: /alts &e<player>&c."
+    permission: "&cNincs jogod megnézni az ALT-okat."
+    none-found: "&7Nem találtunk ALT profilt."
+    oldest-first: true
+    per-page: 10
+  auto-show:
+    header:
+      - "&c&o%TARGET%&7 lehetséges hogy egy ALT profil. A jelentés következik.&f"
+      - "&7Erős lehetőség - Ugyan az a cím mint egy kitiltott játékos.&f"
+      - "&7Puszta lehetpség - Tiltott játékoshoz kapcsolódik egy közös múltbeli cím alapján."
+    separator: ", "
+    footer: ""
+    oldest-first: true
+    limit: 4
+  formatting:
+    layout: "%RELEVANT_USER% &7(%ADDRESS% által) %DATE_RECORDED% kor - %DETECTION_KIND%"
+    normal: "&cErős lehetőség"
+    strict: "&ePuszta lehetőség"
+    name-display:
+      banned: "&c&o%USERNAME%"
+      muted: "&e&o%USERNAME%"
+      not-punished: "&o%USERNAME%"
+account-history:
+  usage: "&cUsage: /accounthistory <delete|list>"
+  delete:
+    usage:
+      - "&cUsage: /accounthistory delete <user> <timestamp>."
+      - "&7The timestamp is in unix seconds and is usually obtained from /accounthistory list"
+    permission: "&cYou may not delete recorded accounts."
+    no-such-account: "&c%TARGET% has no recorded account for the specified timestamp."
+    success: "&7Successfully deleted the recorded account of &e%TARGET%"
+  listing:
+    header: "&7Known accounts report for &c&o%TARGET%&7 follows."
+    separator: "
+"
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans accounthistory %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cUsage: /accounthistory list <user|ip> [page]"
+    permission: "&cYou may not list recorded accounts."
+    none-found: "&7Page %PAGE% does not exist."
+    layout: "%USERNAME% &r&7(on %ADDRESS%) at %DATE_RECORDED% (%DATE_RECORDED_RAW%)||ttp:&7Click to delete this stored account||cmd:/accounthistory delete %TARGET% %DATE_RECORDED_RAW%"
+    per-page: 10
+ip-records:
+  usage: "&cUsage: /libertybans ip-records <purge|whitelist>."
+  not-an-address: "&cArgument '%TARGET%' is not an IP address."
+  purge:
+    permission: "&cYou may not use this command."
+    success: "&aDeleted &e%COUNT%&a records relating to &7%ADDRESS&a."
+  whitelist:
+    not-enabled: "&cThis command is disabled (IP whitelisting is disabled in the configuration)."
+    usage: "&cUsage: /libertybans ip-records whitelist <add|remove|list>"
+    add:
+      success: "&aThe IP address &e%ADDRESS%&a was whitelisted."
+      failed: "&cThe IP address &e%ADDRESS%&c is already whitelisted."
+      permission: "&cYou may not add IPs to the whitelist."
+    remove:
+      success: "&aThe IP address &e%ADDRESS%&a was removed from the whitelist."
+      failed: "&cThe IP address &e%ADDRESS%&c is not on the whitelist."
+      permission: "&cYou may not remove IPs from the whitelist."
+    list:
+      usage: "&cUsage: /libertybans ip-records whitelist list [page]."
+      permission: "&cYou may not view the list of IPs on the whitelist."
+      no-pages: "&7There are no IP addresses on the whitelist."
+      max-pages: "&7Page &e%PAGE%&7 does not exist."
+      per-page: 10
+      layout:
+        header:
+          - "&e&oIP address &r&7at <date whitelisted> (by <staff member>)"
+        separator: "
+"
+        footer:
+          - "&7Page &e%PAGE%&7.||ttp:Click for next page||cmd:/libertybans ip-records whitelist list %NEXTPAGE_KEY%"
+        layout: "%ADDRESS% &r&7at %DATE_ADDED% (by %OPERATOR%)||ttp:&7Click to remove this IP address.||cmd:/libertybans ip-records whitelist remove %ADDRESS%"

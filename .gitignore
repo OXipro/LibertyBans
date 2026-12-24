@@ -4,7 +4,7 @@
 ### Maven ###
 
 target/
-.mvn/local-repo/
+vendor/
 dependency-reduced-pom.xml
 pom.xml.versionsBackup
 

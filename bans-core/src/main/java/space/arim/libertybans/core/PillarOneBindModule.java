@@ -19,13 +19,13 @@
 package space.arim.libertybans.core;
 
 import space.arim.libertybans.core.config.Configs;
-import space.arim.libertybans.core.config.StandardConfigs;
+import space.arim.libertybans.core.configlang.ConfigManager;
 import space.arim.libertybans.core.service.LiveTime;
 import space.arim.libertybans.core.service.Time;
 
 public class PillarOneBindModule extends PillarOneBindModuleMinusConfigs {
 
-	public Configs configs(StandardConfigs configs) {
+	public Configs configs(ConfigManager configs) {
 		return configs;
 	}
 

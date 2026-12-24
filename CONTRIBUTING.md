@@ -21,19 +21,6 @@ This will clone the source repository and start a quick Maven build in the clone
 
 When the build is complete, the jar at `bans-distribution/executable/target/LibertyBans_version.jar` can run as a plugin on any supported platform.
 
-### Build errors (if code modified)
-
-1. A new dependency was declared, and its checksum data needs to be updated. Resolution: Run build/update-checksums.sh and refer to "Adding new dependencies and repositories" below.
-```
-Missing from sparseDirectory trusted checksum(s) [SHA-512] for artifact
-```
-
-2. A new repository was declared, and it needs to be filtered and whitelisted. Resolution: See "Adding new dependencies and repositories" below.
-```
-Rule 1: org.apache.maven.enforcer.rules.BannedRepositories failed with message:
-Current maven session contains banned repository urls, please double check your pom or settings.xml:
-```
-
 # Maintenance of the Codebase
 
 ## Working on the source code
@@ -76,13 +63,9 @@ return selector.getApplicablePunishment(
 
 ### Adding new dependencies and repositories
 
-For security reasons, the LibertyBans build requires you to include checksum metadata when declaring new dependencies. The maintainers will review your PR, inspect the dependency, and make sure it matches the expected checksum. Similarly, repositories need to declare which artifact prefixes they will serve.
+Declare the dependency in the module that uses it, and add any extra Maven repository in that module or the parent POM. CMU libraries resolve as ordinary Maven dependencies from the default local repository after they are installed with `mvn install`.
 
-During the development process, here are ways to make building and testing on your machine easier:
-* Run with the unlocked-build profile to allow SNAPSHOT dependency versions and new repository declarations.
-  * E.g. `mvn package -Punlocked-build`
-  * This will allow you to use SNAPSHOT dependencies and new repositories for now, and you can add metadata later.
-* Run the `build/update-checksums.sh` script after adding new stable dependencies.
+Snapshot platform APIs used by the plugin are wrapped by the modules under `bans-bootstrap/dependency`. Depend on those wrapper modules instead of the original snapshot coordinates.
 
 ## Architecture
 
@@ -142,7 +125,7 @@ LibertyBans is distributed in two ways. Snapshot builds are created automaticall
 
 ### The release distribution (full releases)
 
-The release distribution is a lightweight jar which downloads its dependencies at runtime, with SHA-512 hash verification. This jar is published to SpigotMC and Github Releases. It is what most users download.
+The release distribution is the shaded `LibertyBans_Release` jar. Bukkit and Velocity load remaining runtime libraries through Libby. This jar is published to SpigotMC and Github Releases. It is what most users download.
 
 ### The development distribution (snapshot builds)
 
@@ -213,60 +196,3 @@ Using a debugger is possible. You will need to add your debugger's command line 
 See the section "Cloning and building" for how to obtain a plugin jar.
 
 You can run `mvn package` to run unit tests and jar packaging in a single build.
-
-# Build integrity and security
-
-The Minecraft-related ecosystem makes frequent use of private Maven repositories. Many dependencies, including those provided by server platforms, can only be fetched through these repositories. Additionally, many dependencies are `SNAPSHOT` versions, which means that dependency changes can easily slip by unnoticed.
-
-This presents a security vulnerability, especially for big, complicated builds. A compromised repository could easily spread malicious artifacts to builds that depend on it, and even compromise other developers' machines in a chain reaction. We don't want this to happen here, so the LibertyBans build takes steps to protect itself.
-
-## Artifact checksums
-
-SHA-512 checksums are used to guarantee artifact immutability. While this cannot prevent new compromised dependencies from being introduced, it does ensure that the existing build (if unchanged) cannot be compromised.
-
-## Releases
-
-For release dependencies, Maven's [Trusted Checksums](https://maven.apache.org/resolver/expected-checksums.html) prevent dependencies from being used except where their hashes are explicitly written out. See the `.mvn/maven.config` file for these arguments. Developers can use the `build/update-checksums.sh` script to update the checksums when adding new dependencies.
-
-The checksums are stored in the repository under `.mvn/artifact-checksums`. This directory cannot be modified. It can have new files added to it, but if existing files are modified, the Github Action "Artifact checksum preservation" will fail. This Github Action helps prevent maintainers from accidentally merging PRs with checksums of corrupted or malicious artifacts, whether intentional or unintentional.
-
-### Snapshots
-
-For snapshot versions, we enforce checksums manually by placing every snapshot dependency into its own module, under `bans-bootstrap/dependencies`.
-
-This module should be referred to, instead of the original dependency, in code that wants to use the dependency.
-
-### Gradle
-
-The build uses a child process that executes Gradle, to build the Fabric platform. This embedded Gradle build is similarly vulnerable, so Gradle's [dependency checksums feature](https://docs.gradle.org/current/userguide/dependency_verification.html).
-
-Checksums are stored in `gradle/verification-metadata.xml` relative to the Fabric project, and they are updated with `./gradlew --write-verification-metadata sha512`.
-
-Note: Snapshot versions are not checked by Gradle, so they are banned inside the Gradle build.
-
-## Locked snapshots
-
-To enforce snapshot consistency and checksums, snapshots must be listed and locked to a fixed version before their inclusion in the build. A locked snapshot looks like this: `org.spigotmc:spigot-api:1.8.8-R0.1-20160221.082514-43`.
-
-A snapshot dependency with only one used version is referenced in 4 places:
-1. In the parent pom's `<dependencyManagement>` section, under the comment "Locked snapshots". The version is defined here as a timestamped snapshot.
-2. In the parent pom's `enforce-locked-snapshots` execution of the maven-enforcer-plugin.
-3. Declared in the module that verifies its checksum, under `bans-boostrap/dependencies`.
-4. Referenced indirectly by the code that uses the dependency.
-
-A snapshot dependency with more than one version in use (for example, spigot-api 1.8.8 and spigot-api 1.16.5) is referenced in 3 logical places:
-1. In the parent pom's `enforce-locked-snapshots` execution of the maven-enforcer-plugin, per version.
-2. Declared in the module(s) that verifies its checksum, under `bans-boostrap/dependencies`.
-3. Referenced indirectly by the code that uses the dependency.
-
-The downstream consumer of a locked snapshot should refer to the module in `bans-boostrap/dependencies`, not the original dependency. The original dependency will be pulled in transitively.
-
-## Repository filtering and prefixes
-
-While not strictly necessary from a security perspective, repository filtering improves efficiency and prevents remote repositories from serving unexpected artifacts. For example, the SpigotMC repository shouldn't be responsible for serving an artifact like `slf4j-api`, which is found on Maven Central.
-
-Repositories are managed in two places:
-1. In the `.mvn/rrf` directory.
-2. In the parent pom's `enforce-restricted-repositories` execution of the maven-enforcer-plugin.
-
-To add a new such repository, follow the pattern in `.mvn/rrf`, then whitelist the repository in the parent pom.

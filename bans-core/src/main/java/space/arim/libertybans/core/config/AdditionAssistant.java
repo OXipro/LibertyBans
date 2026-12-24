@@ -192,7 +192,7 @@ public final class AdditionAssistant {
 					.enforcePunishment(enforcementOptions)
 					.toCompletableFuture();
 			CentralisedFuture<Component> futureMessage = formatter.formatWithPunishment(
-					section.successMessage().replaceText("%TARGET%", targetArg), punishment);
+					section.successMessage().replaceText("%TARGET%", targetArg), punishment, sender().viewerId());
 
 			return futuresFactory.allOf(enforcement, futureMessage).thenCompose((ignore) -> {
 				return fireEventWithTimeout.fire(new PostPunishEventImpl(punishment, targetArg, silent));

@@ -544,6 +544,10 @@ public interface MessagesConfig {
 		@ConfComments("Only applicable if synchronous enforcement strategy is DENY in the main config")
 		@DefaultString("&cSynchronous chat denied. &7Please try again.")
 		Component syncDenialMessage();
+
+		@ConfKey("connection-limit")
+		@DefaultString("There have been too many connections from your IP address recently")
+		Component connectionLimitDenial();
 		
 		@SubSection
 		@ConfComments("Concerns formatting of relative times and durations")

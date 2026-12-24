@@ -67,12 +67,14 @@ public final class Gatekeeper {
 	private final AltDetection altDetection;
 	private final AltNotification altNotification;
 	private final Time time;
+	private final space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier;
 
 	@Inject
 	public Gatekeeper(Configs configs, FuturePoster futurePoster, FactoryOfTheFuture futuresFactory,
                       Provider<QueryExecutor> queryExecutor, InternalFormatter formatter,
                       AddressManagement addressManagement, AddressWhitelist addressWhitelist, AltDetection altDetection, 
-					  AltNotification altNotification, Time time) {
+					  AltNotification altNotification, Time time,
+					  space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier) {
 		this.configs = configs;
         this.futurePoster = futurePoster;
         this.futuresFactory = futuresFactory;
@@ -83,6 +85,7 @@ public final class Gatekeeper {
         this.altDetection = altDetection;
 		this.altNotification = altNotification;
 		this.time = time;
+		this.punishmentNotifier = punishmentNotifier;
 	}
 
 	CentralisedFuture<Component> executeAndCheckConnection(UUID uuid, String name, NetworkAddress address,
@@ -133,7 +136,7 @@ public final class Gatekeeper {
 				addressWhitelisted = victimAddress.equals(address) || addressWhitelist.isWhitelisted(context, address);
 			}
 			if (!addressWhitelisted) {
-				Component connectionLimitMessage = addressManagement.hasExceededLimit(context, enforcementConfig, address, currentTime);
+				Component connectionLimitMessage = addressManagement.hasExceededLimit(context, enforcementConfig, address, currentTime, uuid);
 				if (connectionLimitMessage != null) {
 					return connectionLimitMessage;
 				}
@@ -141,7 +144,7 @@ public final class Gatekeeper {
 				// If using bypass permissions, auto-show must be delayed until the join event (below)
 				EnforcementConfig.AltsAutoShow altsAutoShow = enforcementConfig.altsAutoShow();
 				if (altsAutoShow.enable() && !altsAutoShow.enableBypassPermission()) {
-					var formatting = configs.getMessagesConfig().alts().autoShow();
+					var formatting = configs.getMessagesConfig(uuid).alts().autoShow();
 					return altDetection.detectAlts(context, new AltInfoRequest(
 							uuid, address, altsAutoShow.showWhichAlts(), formatting.oldestFirst(), formatting.limit()
 					));
@@ -150,9 +153,11 @@ public final class Gatekeeper {
 			return null;
 		}).thenCompose((banOrLimitMessageOrDetectedAltsOrNull) -> {
 			if (banOrLimitMessageOrDetectedAltsOrNull instanceof Punishment punishment) {
+				punishmentNotifier.notifyEnforcement(uuid, space.arim.libertybans.core.event.PunishmentNotifyKeys.enforceBan());
 				return formatter.getPunishmentMessage(punishment);
 			}
 			if (banOrLimitMessageOrDetectedAltsOrNull instanceof Component limitMsg) {
+				punishmentNotifier.notifyEnforcement(uuid, space.arim.libertybans.core.event.PunishmentNotifyKeys.enforceConnectionLimit());
 				return futuresFactory.completedFuture(limitMsg);
 			}
 			if (banOrLimitMessageOrDetectedAltsOrNull instanceof KeysetPage<?, ?> altResponse) {
@@ -207,6 +212,7 @@ public final class Gatekeeper {
 			return ban;
 		}).thenCompose((punishment) -> {
 			if (punishment != null) {
+				punishmentNotifier.notifyEnforcement(uuid, space.arim.libertybans.core.event.PunishmentNotifyKeys.enforceBan());
 				return formatter.getPunishmentMessage(punishment);
 			} else {
 				return futuresFactory.completedFuture(null);
@@ -238,7 +244,7 @@ public final class Gatekeeper {
 		NetworkAddress address = NetworkAddress.of(envEnforcer.getAddressFor(player));
 		String name = envEnforcer.getNameFor(player);
 
-		var formatting = configs.getMessagesConfig().alts().autoShow();
+		var formatting = configs.getMessagesConfig(uuid).alts().autoShow();
 		AltInfoRequest request = new AltInfoRequest(
 				uuid, address, whichAlts, formatting.oldestFirst(), formatting.limit()
 		);

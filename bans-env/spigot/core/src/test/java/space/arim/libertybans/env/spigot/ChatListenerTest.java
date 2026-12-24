@@ -53,6 +53,7 @@ public class ChatListenerTest {
 	public Path tempDir;
 
 	private ChatListener chatListener;
+	private RecordingPlatformSupport platformSupport;
 
 	public ChatListenerTest(@Mock Guardian guardian) {
 		this.guardian = guardian;
@@ -60,7 +61,8 @@ public class ChatListenerTest {
 
 	@BeforeEach
 	public void setChatListener() {
-		chatListener = new ChatListener(MockJavaPlugin.create(tempDir), guardian, Audience.class::cast);
+		platformSupport = new RecordingPlatformSupport();
+		chatListener = new ChatListener(MockJavaPlugin.create(tempDir), guardian, platformSupport);
 	}
 
 	private interface Player extends org.bukkit.entity.Player, Audience {
@@ -83,7 +85,7 @@ public class ChatListenerTest {
 		chatListener.onCommand(commandEvent);
 
 		assertTrue(commandEvent.isCancelled(), "Event should be cancelled");
-		verify(player).sendMessage(denyMessage);
+		assertTrue(platformSupport.sent);
 	}
 
 }

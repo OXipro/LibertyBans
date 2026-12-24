@@ -40,7 +40,7 @@ public class DateTimeFormatterWithPattern {
 	 * @param pattern the pattern string
 	 * @throws IllegalArgumentException if the pattern is not valid
 	 */
-	DateTimeFormatterWithPattern(String pattern) {
+	public DateTimeFormatterWithPattern(String pattern) {
 		this.pattern = pattern;
 		formatter = DateTimeFormatter.ofPattern(pattern);
 	}

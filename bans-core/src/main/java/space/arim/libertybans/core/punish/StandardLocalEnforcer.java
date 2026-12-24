@@ -106,26 +106,24 @@ public final class StandardLocalEnforcer<@PlatformPlayer P> implements LocalEnfo
 																 EnforcementOpts enforcementOptions) {
 		assert enforcementOptions.enforcement() != EnforcementOptions.Enforcement.NONE : "Handled elsewhere";
 
-		PunishmentAdditionSection section = configs.getMessagesConfig().additions().forType(punishment.getType());
-
 		var arrestsAndNotices = enforceArrestsAndNotices(punishment);
 		if (enforcementOptions.broadcasting() == Broadcasting.NONE) {
 			return arrestsAndNotices;
 		}
-		return arrestsAndNotices.thenCompose((ignore) -> {
-			return formatter.formatWithPunishment(
-					enforcementOptions.replaceTargetArgument(section.successNotification()),
-					punishment
-			);
-		}).thenCompose((notification) -> {
-			boolean silent = enforcementOptions.broadcasting() == Broadcasting.SILENT;
-			return envEnforcer.sendToThoseWithPermission(
-					new PunishmentPermission(
-							punishment.getType(), Mode.DO
-					).notifyPermission(silent),
-					notification
-			);
-		});
+		boolean silent = enforcementOptions.broadcasting() == Broadcasting.SILENT;
+		return arrestsAndNotices.thenCompose((ignore) -> envEnforcer.sendToThoseWithPermission(
+				new PunishmentPermission(
+						punishment.getType(), Mode.DO
+				).notifyPermission(silent),
+				(viewerId) -> {
+					PunishmentAdditionSection section = configs.getMessagesConfig(viewerId).additions().forType(punishment.getType());
+					return formatter.formatWithPunishment(
+							enforcementOptions.replaceTargetArgument(section.successNotification()),
+							punishment,
+							viewerId
+					);
+				}
+		));
 	}
 
 	@Override
@@ -140,26 +138,20 @@ public final class StandardLocalEnforcer<@PlatformPlayer P> implements LocalEnfo
 			return completedFuture(null);
 		}
 		boolean silent = enforcementOptions.broadcasting() == Broadcasting.SILENT;
-		CentralisedFuture<Component> futureNotify;
-		{
-			RemovalsSection.PunishmentRemoval section = configs.getMessagesConfig().removals().forType(punishment.getType());
-			ComponentText msg = enforcementOptions.replaceTargetArgument(section.successNotification());
-
-			Optional<Operator> unOperator = enforcementOptions.unOperator();
-			if (unOperator.isEmpty()) {
-				futureNotify = formatter.formatNotificationIssue(msg, punishment, silent);
-			} else {
-				futureNotify = formatter.formatNotificationRevoke(msg, punishment, unOperator.get(), silent);
-			}
-		}
-		return futureNotify.thenCompose((notification) -> {
-			return envEnforcer.sendToThoseWithPermission(
-					new PunishmentPermission(
-							punishment.getType(), Mode.UNDO
-					).notifyPermission(silent),
-					notification
-			);
-		});
+		Optional<Operator> unOperator = enforcementOptions.unOperator();
+		return envEnforcer.sendToThoseWithPermission(
+				new PunishmentPermission(
+						punishment.getType(), Mode.UNDO
+				).notifyPermission(silent),
+				(viewerId) -> {
+					RemovalsSection.PunishmentRemoval section = configs.getMessagesConfig(viewerId).removals().forType(punishment.getType());
+					ComponentText msg = enforcementOptions.replaceTargetArgument(section.successNotification());
+					if (unOperator.isEmpty()) {
+						return formatter.formatNotificationIssue(msg, punishment, silent, viewerId);
+					}
+					return formatter.formatNotificationRevoke(msg, punishment, unOperator.get(), silent, viewerId);
+				}
+		);
 	}
 
 	@Override

@@ -116,7 +116,7 @@ abstract class UnpunishCommands extends AbstractSubCommandGroup implements Punis
 			super(sender, command, type);
 			this.permissionCheck = permissionCheck;
 			this.notificationMessage = notificationMessage;
-			section = messages().removals().forType(type);
+			section = messages(sender).removals().forType(type);
 		}
 
 		@Override
@@ -218,7 +218,7 @@ abstract class UnpunishCommands extends AbstractSubCommandGroup implements Punis
 					.unenforcePunishment(enforcementOptions)
 					.toCompletableFuture();
 			CentralisedFuture<Component> futureMessage = formatter.formatWithPunishment(
-					section.successMessage().replaceText("%TARGET%", targetArg), punishment);
+					section.successMessage().replaceText("%TARGET%", targetArg), punishment, sender().viewerId());
 
 			return futuresFactory().allOf(unenforcement, futureMessage).thenCompose((ignore) -> {
 				return fireWithTimeout(new PostPardonEventImpl(sender().getOperator(), punishment, targetArg, silent));

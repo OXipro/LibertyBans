@@ -1,0 +1,369 @@
+fancy-name: Türkçe
+all:
+  prefix:
+    enable: true
+    value: "&6&lLibertyBans &8»&7 "
+  base-permission-message: "&cBunu yapamazsın."
+  not-found:
+    player: "&c&o%TARGET%&7 çevrimiçi veya çevrimdışı bulunamadı."
+    uuid: "&c&o%TARGET%&7 geçerli bir uuid değil."
+    player-or-address: "&c&o%TARGET%&7 çevrimiçi veya çevrimdışı bulunamadı ve geçerli bir IP adresi değil."
+  usage: "&cBilinmeyen alt komut. Kullanım gösteriliyor:"
+  scopes:
+    invalid: "&cGeçersiz kapsam belirtildi: &e%SCOPE_ARG%&c."
+    no-permission: "&c&e%SCOPE%&c kapsamını kullanamazsın."
+    no-permission-for-default: "&cBu komutu kapsam belirtmeden kullanamazsın."
+admin:
+  no-permission: "&cÜzgünüm, bunu kullanamazsın."
+  ellipses: "&a..."
+  reloaded: "&aYeniden yüklendi"
+  reload-failed: "&cKonfigürasyon yeniden yüklenirken bir hata oluştu. Lütfen sunucu konsolunu kontrol edin."
+  restarted: "&aYeniden başlatıldı"
+  importing:
+    in-progress: "&cZaten devam eden bir içe aktarma var."
+    started: "&7İçe aktarma başladı. Ayrıntılar ve ilerleme için sunucu konsolunu görüntüleyin."
+    usage: "&cKullanım: /libertybans import <advancedban|litebans|vanilla|self>"
+    complete: "&7İçe aktarma tamamlandı."
+    failure: "&cİçe aktarma başarısız. Ayrıntılar için sunucu konsolunu görüntüleyin."
+  addons:
+    usage: "&cKullanım: /libertybans addon <install|list|reload>"
+    listing:
+      message: "&b&lKurulu Eklentiler"
+      layout: "&7- %ADDON%"
+    install:
+      usage: "&cKullanım: /libertybans addon install <eklenti>"
+      already-installed: "&a&e%ADDON%&a eklentisi zaten kurulu veya dosya sisteminde mevcut."
+      does-not-exist: "&cStandart eklenti paketleri arasında &e%ADDON%&c bulunamadı. &7Harici veya özel bir eklenti kullanmak istiyorsanız, jar dosyasını doğrudan plugins/LibertyBans/addons klasörüne yükleyin."
+      installed: "&a&e%ADDON%&a eklentisi kuruldu. Sonraki sunucu yeniden başlatmasında yüklenecek."
+    reload-addon:
+      usage: "&cKullanım: /libertybans addon reload <eklenti>. Tüm eklentileri yeniden yüklemek için /libertybans reload yeterli olacaktır."
+      does-not-exist: "&cBu eklenti mevcut değil."
+      success: "&a&e%ADDON%&a eklentisi yeniden yüklendi."
+      failed: "&cEklenti konfigürasyonu yeniden yüklenirken bir hata oluştu. Lütfen sunucu konsolunu kontrol edin."
+formatting:
+  id-display:
+    scrambling-algorithm: NONE
+    number-of-algorithm-runs: 2
+    base: 10
+    capitalize-letters-in-display: false
+  permanent-arguments:
+    - perm
+    - permanent
+    - kalici
+    - sonsuz
+  permanent-display:
+    duration: Sonsuz
+    relative: Kalıcı
+    absolute: Asla
+  no-time-remaining-display: Yok
+  victim-display:
+    censor-ip-addresses: false
+    censored-ip-address: "<sansürlü IP adresi>"
+    player-name-unknown: -İsimBilinmiyor-
+  console-arguments:
+    - konsol
+  console-display: Konsol
+  global-scope-display: Tüm sunucular
+  punishment-type-display:
+    ban: Ban
+    mute: Mute
+    warn: Warn
+    kick: Kick
+    WARN: Uyarı
+    MUTE: Susturma
+    BAN: Yasaklama
+    KICK: Atma
+  punishment-type-verb-display:
+    ban: Banned
+    mute: Muted
+    warn: Warned
+    kick: Kicked
+    WARN: Uyarılmış
+    MUTE: Susturulmuş
+    BAN: Yasaklanmış
+    KICK: Atılmış
+  punishment-expired-display:
+    not-expired: Süresi Dolmamış
+    expired: Süresi Dolmuş
+  silence:
+    silent: "&7 [&f&oSilent&r&7]"
+    not-silent: ""
+  track-display:
+    no-track: Takip yok
+    no-track-id: Takip ID yok
+    no-track-namespace: (yok)
+    track-display-names:
+      hacking: Hile
+      spam: Spam
+additions:
+  bans:
+    permission:
+      uuid: "&cOyunculara bunu yapamazsın."
+      ip-address: "&cIP adreslerine bunu yapamazsın."
+      both: "&cOyunculara ve IP adreslerine bunu yapamazsın."
+      duration: "&c&e%DURATION%&c süresi için bunu yapamazsın."
+    usage: "&cKullanım: /ban &e<oyuncu> [süre] <sebep>&c."
+    exempted: "&c&o%TARGET%&7 yasaklanamaz."
+    conflicting: "&c&o%TARGET%&7 zaten yasaklanmış."
+    success:
+      message: "&a&c&o%VICTIM%&a kişisini &o%DURATION%&r&a süreliğine &e&o%REASON%&a nedeniyle yasakladım."
+      notification: "&c&o%OPERATOR%&7, &c&o%VICTIM%&7 kişisini &a&o%DURATION%&7 süreliğine &e&o%REASON%&7 nedeniyle yasakladı."
+    layout:
+      - "&7&lYasaklandı&f"
+      - "&cSüre: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lSebep&f"
+      - "&7%REASON%&f"
+      - ""
+      - "&3&lCezanızı İtiraz Edin&f"
+      - "&cWebsite: &7website&f"
+      - "&cDiscord: &7discord"
+  mutes:
+    permission:
+      uuid: "&cOyunculara bunu yapamazsın."
+      ip-address: "&cIP adreslerine bunu yapamazsın."
+      both: "&cOyunculara ve IP adreslerine bunu yapamazsın."
+      duration: "&c&e%DURATION%&c süresi için bunu yapamazsın."
+    usage: "&cKullanım: /mute &e<oyuncu> [süre] <sebep>&c."
+    exempted: "&c&o%TARGET%&7 susturulamaz."
+    conflicting: "&c&o%TARGET%&7 zaten susturulmuş."
+    success:
+      message: "&a&c&o%VICTIM%&a kişisini &o%DURATION%&r&a süreliğine &e&o%REASON%&a nedeniyle susturdum."
+      notification: "&c&o%OPERATOR%&7, &c&o%VICTIM%&7 kişisini &a&o%DURATION%&7 süreliğine &e&o%REASON%&7 nedeniyle susturdu."
+    layout:
+      - "&7&lSusturuldu&f"
+      - "&cSüre: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lSebep&f"
+      - "&7%REASON%"
+  warns:
+    permission:
+      uuid: "&cOyunculara bunu yapamazsın."
+      ip-address: "&cIP adreslerine bunu yapamazsın."
+      both: "&cOyunculara ve IP adreslerine bunu yapamazsın."
+      duration: "&c&e%DURATION%&c süresi için bunu yapamazsın."
+    usage: "&cKullanım: /warn &e<oyuncu> [süre] <sebep>&c."
+    exempted: "&c&o%TARGET%&7 uyarılama."
+    success:
+      message: "&a&c&o%VICTIM%&a kişisini &o%DURATION%&r&a süreliğine &e&o%REASON%&a nedeniyle uyardım."
+      notification: "&c&o%OPERATOR%&7, &c&o%VICTIM%&7 kişisini &a&o%DURATION%&7 süreliğine &e&o%REASON%&7 nedeniyle uyardı."
+    layout:
+      - "&7&lUyarılmış&f"
+      - "&cSüre: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lSebep&f"
+      - "&7%REASON%"
+  kicks:
+    permission:
+      uuid: "&cOyunculara bunu yapamazsın."
+      ip-address: "&cIP adreslerine bunu yapamazsın."
+      both: "&cOyunculara ve IP adreslerine bunu yapamazsın."
+    usage: "&cKullanım: /kick &e<oyuncu> <sebep>&c."
+    exempted: "&c&o%TARGET%&7 atılamaz."
+    success:
+      message: "&a&c&o%VICTIM%&a kişisini &e&o%REASON%&a nedeniyle attım."
+      notification: "&c&o%OPERATOR%&7, &c&o%VICTIM%&7 kişisini &e&o%REASON%&7 nedeniyle attı."
+    layout:
+      - "&7&lAtıldı&f"
+      - ""
+      - "&c&lSebep&f"
+      - "&7%REASON%"
+    must-be-online: "&c&o%TARGET%&7 çevrimiçi olmalı."
+removals:
+  bans:
+    permission:
+      uuid: "&cOyunculara bunu yapamazsın."
+      ip-address: "&cIP adreslerine bunu yapamazsın."
+      both: "&cOyunculara ve IP adreslerine bunu yapamazsın."
+    usage: "&cKullanım: /unban &e<oyuncu>&c."
+    not-found: "&c&o%TARGET%&7 yasaklanmamış."
+    success:
+      message: "&7&c&o%VICTIM%&7 kişisinin yasaklanmasını kaldırdım."
+      notification: "&c&o%UNOPERATOR%&7, &c&o%VICTIM%&7 kişisinin yasaklanmasını kaldırdı."
+  mutes:
+    permission:
+      uuid: "&cOyunculara bunu yapamazsın."
+      ip-address: "&cIP adreslerine bunu yapamazsın."
+      both: "&cOyunculara ve IP adreslerine bunu yapamazsın."
+    usage: "&cKullanım: /unmute &e<oyuncu>&c."
+    not-found: "&c&o%TARGET%&7 susturulmamış."
+    success:
+      message: "&7&c&o%VICTIM%&7 kişisinin susturulmasını kaldırdım."
+      notification: "&c&o%UNOPERATOR%&7, &c&o%VICTIM%&7 kişisinin susturulmasını kaldırdı."
+  warns:
+    permission:
+      uuid: "&cOyunculara bunu yapamazsın."
+      ip-address: "&cIP adreslerine bunu yapamazsın."
+      both: "&cOyunculara ve IP adreslerine bunu yapamazsın."
+    usage: "&cKullanım: /unwarn &e<oyuncu> <id>&c."
+    not-found: "&c&o%TARGET%&7 kişisinin &c&o%ID%&7 numaralı uyarısı yok."
+    success:
+      message: "&7&c&o%VICTIM%&7 kişisinin uyarısını kaldırdım."
+      notification: "&c&o%UNOPERATOR%&7, &c&o%VICTIM%&7 kişisinin uyarısını kaldırdı."
+    not-a-number: "&c&o%ID_ARG%&7 sayı değil."
+lists:
+  ban-list:
+    usage: "&cKullanım: /banlist &e[sayfa]"
+    per-page: 10
+    no-pages: "&7Aktif yasaklama yok."
+    max-pages: "&7Sayfa &e%PAGE%&7 mevcut değil."
+    permission:
+      command: "&7Yasaklama listesini görüntüleyemezsin."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oHedef&f"
+        - "&7Yetkili &8/ &7Sebep &8/ &7Kalan Süre&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Sayfa &e%PAGE%&7.||ttp:Sonraki sayfaya geçmek için tıkla||cmd:/libertybans banlist %NEXTPAGE_KEY%"
+  mute-list:
+    usage: "&cKullanım: /mutelist &e[sayfa]"
+    per-page: 10
+    no-pages: "&7Aktif susturma yok."
+    max-pages: "&7Sayfa &e%PAGE%&7 mevcut değil."
+    permission:
+      command: "&7Susturma listesini görüntüleyemezsin."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oHedef&f"
+        - "&7Yetkili &8/ &7Sebep &8/ &7Kalan Süre&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Sayfa &e%PAGE%&7.||ttp:Sonraki sayfaya geçmek için tıkla||cmd:/libertybans mutelist %NEXTPAGE_KEY%"
+  history:
+    usage: "&cKullanım: /history &e<oyuncu> [sayfa]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 geçmiş cezası yok."
+    max-pages: "&7Sayfa &e%PAGE%&7 mevcut değil."
+    permission:
+      command: "&7Geçmişi görüntüleyemezsin."
+    layout:
+      header:
+        - "&7[&eID&7] &8/ &7Ceza Türü&f"
+        - "&7Yetkili &8/ &7Sebep &8/ &7Uygulandığı Tarih&f"
+      body:
+        - "&7[&e%ID%&7] / %TYPE%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7Sayfa &e%PAGE%&7.||ttp:Sonraki sayfaya geçmek için tıkla||cmd:/libertybans history %TARGET% %NEXTPAGE_KEY%"
+  warns:
+    usage: "&cKullanım: /warns &e<oyuncu> [sayfa]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 uyarısı yok."
+    max-pages: "&7Sayfa &e%PAGE%&7 mevcut değil."
+    permission:
+      command: "&7Uyarıları görüntüleyemezsin."
+    layout:
+      header: "&7[&eID&7] Yetkili &8/ &7Sebep &8/ &7Kalan Süre&f"
+      body: "&7[&e%ID%&7] %OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Sayfa &e%PAGE%&7.||ttp:Sonraki sayfaya geçmek için tıkla||cmd:/libertybans warns %TARGET% %NEXTPAGE_KEY%"
+  blame:
+    usage: "&cKullanım: /blame &e<oyuncu> [sayfa]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 henüz hiç oyuncuya ceza vermemiş."
+    max-pages: "&7Sayfa &e%PAGE%&7 mevcut değil."
+    permission:
+      command: "&7Blame komutunu kullanamazsın."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oHedef &8/ &7Ceza Türü&f"
+        - "&7Sebep &8/ &7Uygulandığı Tarih&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM% &8 / &7%TYPE%&f"
+        - "&7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7Sayfa &e%PAGE%&7.||ttp:Sonraki sayfaya geçmek için tıkla||cmd:/libertybans blame %TARGET% %NEXTPAGE_KEY%"
+misc:
+  unknown-error: "&cBilinmeyen bir hata oluştu."
+  sync-chat-denial-message: "&cSenkronize sohbet reddedildi. &7Lütfen tekrar deneyin."
+  time:
+    fragments:
+      YEARS: "%VALUE% yıl"
+      MONTHS: "%VALUE% ay"
+      WEEKS: "%VALUE% hafta"
+      DAYS: "%VALUE% gün"
+      HOURS: "%VALUE% saat"
+      MINUTES: "%VALUE% dakika"
+    fallback-seconds: "%VALUE% saniye"
+    grammar:
+      comma: true
+      and: "ve "
+alts:
+  command:
+    header:
+      - "&7&c&o%TARGET%&7 için alt hesap raporu aşağıda.&f"
+      - "&7Güçlü olasılık - Yasaklanmış oyuncunun aynı adresi.&f"
+      - "&7Zayıf olasılık - Yasaklanmış oyuncuyla ortak geçmiş adres üzerinden bağlantılı"
+    separator:
+    footer: "&7<Sonraki Sayfa>||ttp:Sonraki sayfaya geçmek için tıkla||cmd:/libertybans alts %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cKullanım: /alts &e<oyuncu> [sayfa]&c."
+    permission: "&cAlt hesapları kontrol edemezsin."
+    none-found: "&7Sayfa mevcut değil."
+    oldest-first: true
+    per-page: 10
+  auto-show:
+    header:
+      - "&c&o%TARGET%&7 alt hesap olabilir. Bağlantılı olduğu hesapların bazıları aşağıda listelenmiştir.&f"
+      - "&7Güçlü olasılık - Başka oyuncunun aynı adresi.&f"
+      - "&7Zayıf olasılık - Başka oyuncuyla ortak geçmiş adres üzerinden bağlantılı"
+    separator: ", "
+    footer:
+    oldest-first: true
+    limit: 4
+  formatting:
+    layout: "%RELEVANT_USER% &7(%ADDRESS% üzerinden) %DATE_RECORDED% tarihinde - %DETECTION_KIND%"
+    normal: "&cGüçlü olasılık"
+    strict: "&eZayıf olasılık"
+    name-display:
+      banned: "&c&o%USERNAME%"
+      muted: "&e&o%USERNAME%"
+      not-punished: "&o%USERNAME%"
+account-history:
+  usage: "&cKullanım: /accounthistory <delete|list>"
+  delete:
+    usage:
+      - "&cKullanım: /accounthistory delete <kullanıcı> <zaman damgası>.&f"
+      - "&7Zaman damgası unix saniye cinsindendir ve genellikle /accounthistory list'ten elde edilir"
+    permission: "&cKaydedilmiş hesapları silemezsin."
+    no-such-account: "&c%TARGET% belirtilen zaman damgası için kaydedilmiş hesap sahibi değil."
+    success: "&7&e%TARGET%&7 kişisinin kaydedilmiş hesabı başarıyla silindi"
+  listing:
+    header: "&7&c&o%TARGET%&7 için bilinen hesaplar raporu aşağıda."
+    separator: ""
+    footer: "&7<Sonraki Sayfa>||ttp:Sonraki sayfaya geçmek için tıkla||cmd:/libertybans accounthistory %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cKullanım: /accounthistory list <kullanıcı|ip> [sayfa]"
+    permission: "&cKaydedilmiş hesapları listeleyemezsin."
+    none-found: "&7Sayfa mevcut değil."
+    layout: "%USERNAME% &7(%ADDRESS% üzerinde) %DATE_RECORDED% tarihinde (%DATE_RECORDED_RAW%)||ttp:&7Bu kaydedilmiş hesabı silmek için tıkla||cmd:/accounthistory delete %TARGET% %DATE_RECORDED_RAW%"
+    per-page: 10
+ip-records:
+  usage: "&cUsage: /libertybans ip-records <purge|whitelist>."
+  not-an-address: "&cArgument '%TARGET%' is not an IP address."
+  purge:
+    permission: "&cYou may not use this command."
+    success: "&aDeleted &e%COUNT%&a records relating to &7%ADDRESS&a."
+  whitelist:
+    not-enabled: "&cThis command is disabled (IP whitelisting is disabled in the configuration)."
+    usage: "&cUsage: /libertybans ip-records whitelist <add|remove|list>"
+    add:
+      success: "&aThe IP address &e%ADDRESS%&a was whitelisted."
+      failed: "&cThe IP address &e%ADDRESS%&c is already whitelisted."
+      permission: "&cYou may not add IPs to the whitelist."
+    remove:
+      success: "&aThe IP address &e%ADDRESS%&a was removed from the whitelist."
+      failed: "&cThe IP address &e%ADDRESS%&c is not on the whitelist."
+      permission: "&cYou may not remove IPs from the whitelist."
+    list:
+      usage: "&cUsage: /libertybans ip-records whitelist list [page]."
+      permission: "&cYou may not view the list of IPs on the whitelist."
+      no-pages: "&7There are no IP addresses on the whitelist."
+      max-pages: "&7Page &e%PAGE%&7 does not exist."
+      per-page: 10
+      layout:
+        header:
+          - "&e&oIP address &r&7at <date whitelisted> (by <staff member>)"
+        separator: "
+"
+        footer:
+          - "&7Page &e%PAGE%&7.||ttp:Click for next page||cmd:/libertybans ip-records whitelist list %NEXTPAGE_KEY%"
+        layout: "%ADDRESS% &r&7at %DATE_ADDED% (by %OPERATOR%)||ttp:&7Click to remove this IP address.||cmd:/libertybans ip-records whitelist remove %ADDRESS%"

@@ -1,0 +1,369 @@
+fancy-name: 日本語
+all:
+  prefix:
+    enable: true
+    value: "&6&lLibertyBans &8»&7 "
+  base-permission-message: "&c操作を拒否されました。"
+  not-found:
+    player: "&c&o%TARGET%&7は、オンラインやオフラインには見当たりません。"
+    uuid: "&c&o%TARGET%&7は、有効なUUIDではありません。"
+    player-or-address: "&c&o%TARGET%&7は、オンラインやオフラインには見当たらない上に、有効なIPアドレスでもありません。"
+  usage: "&c不明なサブコマンドです。使用方法:"
+  scopes:
+    invalid: "&c無効な指定スコープ: &e%SCOPE_ARG%"
+    no-permission: "スコープの&e%SCOPE%&cの使用を拒否されました。"
+    no-permission-for-default: "&cスコープを指定せずに、そのコマンドを使うことは許可されていません。"
+admin:
+  no-permission: "&c申し訳ありませんが、その操作はできません。"
+  ellipses: "&a..."
+  reloaded: "&a再読み込み完了"
+  reload-failed: "&c設定の再読み込み中にエラーが発生しました。サーバーコンソールを確認してください。"
+  restarted: "&a再起動完了"
+  importing:
+    in-progress: "&cインポートはすでに進行中です。"
+    started: "&7インポートを開始しました。詳細と進捗はサーバーコンソールを確認してください。"
+    usage: "&c使用方法: /libertybans import <advancedban|litebans|vanilla|self>"
+    complete: "&7インポートが完了しました。"
+    failure: "&cインポートに失敗しました。詳細はサーバーコンソールを確認してください。"
+  addons:
+    usage: "&c使用方法: /libertybans addon <list|reload>"
+    listing:
+      message: "&b&lインストール済み拡張機能"
+      layout: "&7- %ADDON%"
+    install:
+      usage: "&cUsage: /libertybans addon install <addon>"
+      already-installed: "&aAddon &e%ADDON%&a is already installed or on the file system."
+      does-not-exist: "&cCannot find &e%ADDON%&c among the standard addon packages. &7If you want to use an external or custom addon, please install the jar directly to plugins/LibertyBans/addons."
+      installed: "&aInstalled addon &e%ADDON%&a. It will be loaded after the next server restart."
+    reload-addon:
+      usage: "&c使用方法: /libertybans addon reload <addon>。すべての拡張機能を再読み込みするには/libertybans reloadを実行してください。"
+      does-not-exist: "&cその拡張機能は存在しません。"
+      success: "&a拡張機能の&e%ADDON%&aを再読み込みしました。"
+      failed: "&c拡張機能設定の再読み込み中にエラーが発生しました。サーバーコンソールを確認してください。"
+formatting:
+  id-display:
+    scrambling-algorithm: NONE
+    number-of-algorithm-runs: 2
+    base: 10
+    capitalize-letters-in-display: false
+  permanent-arguments:
+    - perm
+    - permanent
+    - permanently
+  permanent-display:
+    duration: 無期限
+    relative: 無期限
+    absolute: 無期限
+  no-time-remaining-display: 期限終了
+  victim-display:
+    censor-ip-addresses: false
+    censored-ip-address: "<IPアドレス非表示>"
+    player-name-unknown: -名無しのクラフター-
+  console-arguments:
+    - console
+  console-display: コンソール
+  global-scope-display: 全サーバー
+  punishment-type-display:
+    ban: Ban
+    mute: Mute
+    warn: Warn
+    kick: Kick
+    KICK: キック
+    MUTE: ミュート
+    BAN: BAN
+    WARN: 警告
+  punishment-type-verb-display:
+    ban: Banned
+    mute: Muted
+    warn: Warned
+    kick: Kicked
+    KICK: キック (通信切断)
+    MUTE: ミュート (チャット禁止)
+    BAN: BAN (アクセス禁止)
+    WARN: 警告
+  punishment-expired-display:
+    not-expired: 期間未了
+    expired: 期間満了
+  silence:
+    silent: "&7 [&f&oSilent&r&7]"
+    not-silent: ""
+  track-display:
+    no-track: トラックなし
+    no-track-id: トラックIDなし
+    no-track-namespace: " (なし) "
+    track-display-names:
+      hacking: 不正行為
+      spam: スパム行為
+additions:
+  bans:
+    permission:
+      uuid: "&cプレイヤーへのその操作を拒否されました。"
+      ip-address: "&cIPアドレスへのその操作を拒否されました。"
+      both: "&cプレイヤーやIPアドレスへのその操作を拒否されました。"
+      duration: "&e%DURATION%&cの期間でのその操作を拒否されました。"
+    usage: "&c使用方法: /ban &e<player> [time] <reason>"
+    exempted: "&c&o%TARGET%&7をBANできません。"
+    conflicting: "&c&o%TARGET%&7はすでにBANされています。"
+    success:
+      message: "&c&o%VICTIM%&を&o%DURATION%&r&aの期間でBANしました。違反内容: &e&o%REASON%&a"
+      notification: "&c&o%OPERATOR%&7は&c&o%VICTIM%&7を&a&o%DURATION%&7の期間でBAN (アクセス禁止) しました。違反内容: &e&o%REASON%&7"
+    layout:
+      - "&7&lBAN (アクセス禁止)&f"
+      - "&c期間: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&l違反内容&f"
+      - "&7%REASON%&f"
+      - ""
+      - "&3&l異議申し立てはこちら&f"
+      - "&cWebサイト: &7website&f"
+      - "&cDiscord: &7discord"
+  mutes:
+    permission:
+      uuid: "&cプレイヤーへのその操作を拒否されました。"
+      ip-address: "&cIPアドレスへのその操作を拒否されました。"
+      both: "&cプレイヤーやIPアドレスへのその操作を拒否されました。"
+      duration: "&c&e%DURATION%&cの期間でのその操作を拒否されました。"
+    usage: "&c使用方法: /mute &e<player> [time] <reason>"
+    exempted: "&c&o%TARGET%&7をミュートできません。"
+    conflicting: "&c&o%TARGET%&7はすでにミュートされています。"
+    success:
+      message: "&c&o%VICTIM%&aを&o%DURATION%&r&aの期間でミュートしました。違反内容: &e&o%REASON%&a"
+      notification: "&c&o%OPERATOR%&7は&c&o%VICTIM%&7を&a&o%DURATION%&7の期間でミュート (発言禁止) しました。違反内容: &e&o%REASON%&7"
+    layout:
+      - "&7&lミュート (発言禁止)&f"
+      - "&c期間: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&l違反内容&f"
+      - "&7%REASON%"
+  warns:
+    permission:
+      uuid: "&cプレイヤーへのその操作を拒否されました。"
+      ip-address: "&cIPアドレスへのその操作を拒否されました。"
+      both: "&cプレイヤーやIPアドレスへのその操作を拒否されました。"
+      duration: "&c&e%DURATION%&cの期間では罰則を与えられません。"
+    usage: "&c使用方法: /warn &e<player> [time] <reason>"
+    exempted: "&c&o%TARGET%&7には警告を与えられません。"
+    success:
+      message: "&c&o%VICTIM%&aに&o%DURATION%&r&aの期間で警告を与えました。違反内容: &e&o%REASON%&a"
+      notification: "&c&o%OPERATOR%&7は&c&o%VICTIM%&7を&a&o%DURATION%&7の期間で警告を与えました。違反内容: &e&o%REASON%&7"
+    layout:
+      - "&7&l警告&f"
+      - "&c期間: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&l内容&f"
+      - "&7%REASON%"
+  kicks:
+    permission:
+      uuid: "&cプレイヤーへのその操作を拒否されました。"
+      ip-address: "&cIPアドレスへのその操作を拒否されました。"
+      both: "&cプレイヤーやIPアドレスへのその操作を拒否されました。"
+    usage: "&c使用方法: /kick &e<player> <reason>"
+    exempted: "&c&o%TARGET%&7をキックできません。"
+    success:
+      message: "&c&o%VICTIM%&aをキックしました。違反内容: &e&o%REASON%&a"
+      notification: "&c&o%OPERATOR%&7は&c&o%VICTIM%&7をキック (通信切断) しました。違反内容: &e&o%REASON%&7"
+    layout:
+      - "&7&lキック (通信切断)&f"
+      - ""
+      - "&c&l違反内容&f"
+      - "&7%REASON%"
+    must-be-online: "&c&o%TARGET%&7がオンラインである必要があります。"
+removals:
+  bans:
+    permission:
+      uuid: "&cプレイヤーへのその操作を拒否されました。"
+      ip-address: "&cIPアドレスへのその操作を拒否されました。"
+      both: "&cプレイヤーやIPアドレスへのその操作を拒否されました。"
+    usage: "&c使用方法: /unban &e<player>&c"
+    not-found: "&7現在、&c&o%TARGET%&7はBANされていません。"
+    success:
+      message: "&c&o%VICTIM%&7へのBANを取り消しました。"
+      notification: "&c&o%UNOPERATOR%&7は&c&o%VICTIM%&7へのBAN (アクセス禁止) は取り消しました。"
+  mutes:
+    permission:
+      uuid: "&cプレイヤーへのその操作を拒否されました。"
+      ip-address: "&CIPアドレスへのその操作を拒否されました。"
+      both: "&cプレイヤーやIPアドレスへのその操作を拒否されました。"
+    usage: "&c使用方法: /unmute &e<player>"
+    not-found: "&7現在、&c&o%TARGET%&7はミュートされていません。"
+    success:
+      message: "&c&o%VICTIM%&7へのミュートを取り消しました。"
+      notification: "&c&o%UNOPERATOR%&7は&c&o%VICTIM%&7へのミュート (チャット禁止) を取り消しました。"
+  warns:
+    permission:
+      uuid: "&cプレイヤーへのその操作を拒否されました。"
+      ip-address: "&cIPアドレスへのその操作を拒否されました。"
+      both: "&cプレイヤーやIPアドレスへのその操作を拒否されました。"
+    usage: "&c使用方法: /unwarn &e<player> <id>"
+    not-found: "&7現在、&c&o%TARGET%&7は&c&o%ID%&7による警告を受けていません。"
+    success:
+      message: "&c&o%VICTIM%&7への警告を取り消しました。"
+      notification: "&c&o%UNOPERATOR%&7は&c&o%VICTIM%&7への警告を取り消しました。"
+    not-a-number: "&c&o%ID_ARG%&7は、数字ではありません。"
+lists:
+  ban-list:
+    usage: "&c使用方法: /banlist &e[page]"
+    per-page: 10
+    no-pages: "&7BANされているプレイヤーはいません。"
+    max-pages: "&e%PAGE%&7ページ目は存在しません。"
+    permission:
+      command: "&7BAN (アクセス禁止) のリスト表示を拒否されました。"
+    layout:
+      header:
+        - "&7[&e番号&7] &e&o違反者&f"
+        - "&7担当者 &8/ &7違反内容 &8/ &7施行日&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&e%PAGE%&7ページ目||ttp:クリックして次のページへ||cmd:/libertybans banlist %NEXTPAGE_KEY%"
+  mute-list:
+    usage: "&c使用方法: /mutelist &e[page]"
+    per-page: 10
+    no-pages: "&7ミュートされているプレイヤーはいません。"
+    max-pages: "&e%PAGE%&7ページ目は存在しません。"
+    permission:
+      command: "&7ミュート (チャット禁止) のリスト表示を拒否されました。"
+    layout:
+      header:
+        - "&7[&e番号&7] &e&o違反者&f"
+        - "&7担当者 &8/ &7違反内容 &8/ &7施行日&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&e%PAGE%&7ページ目||ttp:クリックして次のページへ||cmd:/libertybans mutelist %NEXTPAGE_KEY%"
+  history:
+    usage: "&c使用方法: /history &e<player> [page]"
+    per-page: 10
+    no-pages: "&7&c&o%TARGET%&7には履歴がありません。"
+    max-pages: "&e%PAGE%&7ページ目は存在しません。"
+    permission:
+      command: "&7履歴の表示を拒否されました。"
+    layout:
+      header:
+        - "&7[&e番号&7] &8/ &7罰則&f"
+        - "&7担当者 &8/ &7違反内容 &8/ &7施行日&f"
+      body:
+        - "&7[&e%ID%&7] / %TYPE%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&e%PAGE%&7ページ目||ttp:クリックして次のページへ||cmd:/libertybans history %TARGET% %NEXTPAGE_KEY%"
+  warns:
+    usage: "&c使用方法: /warns &e<player> [page]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7は警告を受けていません。"
+    max-pages: "&e%PAGE%&7ページ目は存在しません。"
+    permission:
+      command: "&7警告のリスト表示を拒否されました。"
+    layout:
+      header: "&7[&e番号&7] 担当者 &8/ &7違反内容 &8/ &7期間&f"
+      body: "&7[&e%ID%&7] %OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&e%PAGE%&7ページ目||ttp:クリックして次のページへ||cmd:/libertybans warns %TARGET% %NEXTPAGE_KEY%"
+  blame:
+    usage: "&c使用方法: /blame &e<player> [page]"
+    per-page: 10
+    no-pages: "&7&c&o%TARGET%は罰則を与えているプレイヤーがいません。"
+    max-pages: "&e%PAGE%&7ページ目は存在しません。"
+    permission:
+      command: "&7担当者のリスト表示を拒否されました。"
+    layout:
+      header:
+        - "&7[&e番号&7] &e&o違反者 &8/ &7罰則&f"
+        - "&7違反内容 &8/ &7施行日&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM% &8 / &7%TYPE%&f"
+        - "&7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&e%PAGE%&7ページ目||ttp:クリックして次のページへ||cmd:/libertybans blame %TARGET% %NEXTPAGE_KEY%"
+misc:
+  unknown-error: "&c不明なエラーが発生しました。"
+  sync-chat-denial-message: "&cチャット同期が拒否されました。&7もう一度お試しください。"
+  time:
+    fragments:
+      YEARS: "%VALUE%年"
+      MONTHS: "%VALUE%か月"
+      WEEKS: "%VALUE%週間"
+      DAYS: "%VALUE%日"
+      HOURS: "%VALUE%時間"
+      MINUTES: "%VALUE%分"
+    fallback-seconds: "%VALUE%秒"
+    grammar:
+      comma: false
+      and: ""
+alts:
+  command:
+    header:
+      - "&c&o%TARGET%&7と関連のある代替アカウントの報告は以下のとおりです。"
+      - "&7可能性 高 - BANされているプレイヤーと同一のアドレス"
+      - "&7可能性 低 - BANされているプレイヤーの過去のアドレスと一致"
+    separator: ""
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans alts %TARGET% %NEXTPAGE_KEY%"
+    usage: "&c使用方法: /alts &e<player>"
+    permission: "&c代替アカウントのリスト表示を拒否されました。"
+    none-found: "&7代替アカウントはまったくありません。"
+    oldest-first: true
+    per-page: 10
+  auto-show:
+    header:
+      - "&c&o%TARGET%&7は代替アカウントである可能性を否定できません。報告は以下のとおりです。"
+      - "&7可能性 高 - BANされているプレイヤーと同一のアドレス"
+      - "&7可能性 低 - BANされているプレイヤーの過去のアドレスと一致"
+    separator: ", "
+    footer: ""
+    oldest-first: true
+    limit: 4
+  formatting:
+    layout: "%RELEVANT_USER% &7(per %ADDRESS%) @ %DATE_RECORDED% - %DETECTION_KIND%"
+    normal: "&c可能性 高"
+    strict: "&e可能性 低"
+    name-display:
+      banned: "&c&o%USERNAME%"
+      muted: "&e&o%USERNAME%"
+      not-punished: "&o%USERNAME%"
+account-history:
+  usage: "&c使用方法: /accounthistory <delete|list>"
+  delete:
+    usage:
+      - "&c使用方法: /accounthistory delete <user> <timestamp>"
+      - "&7時刻印はunix秒単位であり、通常は「/accounthistory list」から取得します。"
+    permission: "&cアカウント記録の消去を拒否されました。"
+    no-such-account: "&c%TARGET%のアカウント記録は、指定した時刻印では残っていません。"
+    success: "&e%TARGET%&7と紐づくアカウント記録を消去しました。"
+  listing:
+    header: "&c&o%TARGET%&7と関連のあるアカウントは以下のとおりです。"
+    separator: "
+"
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans accounthistory %TARGET% %NEXTPAGE_KEY%"
+    usage: "&c使用方法: /accounthistory list <user|ip>"
+    permission: "&cアカウント記録の表示を拒否されました。"
+    none-found: "&7アカウントの記録はありません。"
+    layout: "%USERNAME% &7(on %ADDRESS%) @ %DATE_RECORDED% (%DATE_RECORDED_RAW%)||ttp:&7保存済みのアカウントをクリックして削除||cmd:/accounthistory delete %TARGET% %DATE_RECORDED_RAW%"
+    per-page: 10
+ip-records:
+  usage: "&cUsage: /libertybans ip-records <purge|whitelist>."
+  not-an-address: "&cArgument '%TARGET%' is not an IP address."
+  purge:
+    permission: "&cYou may not use this command."
+    success: "&aDeleted &e%COUNT%&a records relating to &7%ADDRESS&a."
+  whitelist:
+    not-enabled: "&cThis command is disabled (IP whitelisting is disabled in the configuration)."
+    usage: "&cUsage: /libertybans ip-records whitelist <add|remove|list>"
+    add:
+      success: "&aThe IP address &e%ADDRESS%&a was whitelisted."
+      failed: "&cThe IP address &e%ADDRESS%&c is already whitelisted."
+      permission: "&cYou may not add IPs to the whitelist."
+    remove:
+      success: "&aThe IP address &e%ADDRESS%&a was removed from the whitelist."
+      failed: "&cThe IP address &e%ADDRESS%&c is not on the whitelist."
+      permission: "&cYou may not remove IPs from the whitelist."
+    list:
+      usage: "&cUsage: /libertybans ip-records whitelist list [page]."
+      permission: "&cYou may not view the list of IPs on the whitelist."
+      no-pages: "&7There are no IP addresses on the whitelist."
+      max-pages: "&7Page &e%PAGE%&7 does not exist."
+      per-page: 10
+      layout:
+        header:
+          - "&e&oIP address &r&7at <date whitelisted> (by <staff member>)"
+        separator: "
+"
+        footer:
+          - "&7Page &e%PAGE%&7.||ttp:Click for next page||cmd:/libertybans ip-records whitelist list %NEXTPAGE_KEY%"
+        layout: "%ADDRESS% &r&7at %DATE_ADDED% (by %OPERATOR%)||ttp:&7Click to remove this IP address.||cmd:/libertybans ip-records whitelist remove %ADDRESS%"

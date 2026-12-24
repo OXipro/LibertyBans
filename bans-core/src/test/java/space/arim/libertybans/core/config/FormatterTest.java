@@ -95,12 +95,14 @@ public class FormatterTest {
 		this.globalScope = globalScope;
 
 		formatter = new Formatter(futuresFactory, configs, new AbacusForIds(configs), scopeManager, uuidManager,
-				new FixedTime(INSTANT_2021_01_05), Adventure5Compat.DEFAULT);
+				new FixedTime(INSTANT_2021_01_05), com.oxipro.cmu.platformsupport.text.MixedTextParser.INSTANCE);
 	}
 
 	@BeforeEach
 	public void setupMocks() {
 		when(configs.getMessagesConfig()).thenReturn(messagesConfig);
+		lenient().when(configs.getMessagesConfig(org.mockito.ArgumentMatchers.<java.util.UUID>any())).thenReturn(messagesConfig);
+		lenient().when(configs.getMessagesConfig((java.util.UUID) null)).thenReturn(messagesConfig);
 
 		lenient().when(scopeManager.globalScope()).thenReturn(globalScope);
 		lenient().when(scopeManager.display(same(globalScope), any())).thenAnswer(

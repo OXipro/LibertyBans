@@ -29,7 +29,10 @@ import space.arim.libertybans.bootstrap.plugin.PluginInfo;
 import space.arim.libertybans.core.addon.AddonCenter;
 import space.arim.libertybans.core.commands.extra.TabCompletion;
 import space.arim.libertybans.core.config.Configs;
+import space.arim.libertybans.core.configlang.language.LanguageService;
+import space.arim.libertybans.core.cssdb.CssdbService;
 import space.arim.libertybans.core.database.DatabaseManager;
+import space.arim.libertybans.core.event.PunishmentEventBridge;
 import space.arim.libertybans.core.env.EnvironmentManager;
 import space.arim.libertybans.core.selector.cache.MuteCache;
 import space.arim.libertybans.core.service.AsynchronicityManager;
@@ -44,12 +47,15 @@ public class LifecycleGodfather extends AbstractBaseFoundation {
 	private final PlatformId platformId;
 	private final AsynchronicityManager asyncManager;
 	private final Configs configs;
+	private final CssdbService cssdbService;
+	private final LanguageService languageService;
 	private final DatabaseManager databaseManager;
 	private final UUIDManager uuidManager;
 	private final MuteCache muteCache;
 	private final TabCompletion tabCompletion;
 	private final EnvironmentManager envManager;
 	private final AddonCenter addonCenter;
+	private final PunishmentEventBridge punishmentEventBridge;
 
 	private final LibertyBans api;
 	private Registration<LibertyBans> apiRegistration;
@@ -57,19 +63,25 @@ public class LifecycleGodfather extends AbstractBaseFoundation {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ThisClass.get());
 
 	@Inject
-	public LifecycleGodfather(PlatformId platformId, AsynchronicityManager asyncManager, Configs configs, DatabaseManager databaseManager,
+	public LifecycleGodfather(PlatformId platformId, AsynchronicityManager asyncManager, Configs configs,
+							  CssdbService cssdbService, LanguageService languageService,
+							  DatabaseManager databaseManager,
                               UUIDManager uuidManager, MuteCache muteCache, TabCompletion tabCompletion,
                               EnvironmentManager envManager, AddonCenter addonCenter,
+                              PunishmentEventBridge punishmentEventBridge,
                               LibertyBans api) {
         this.platformId = platformId;
         this.asyncManager = asyncManager;
 		this.configs = configs;
+		this.cssdbService = cssdbService;
+		this.languageService = languageService;
 		this.databaseManager = databaseManager;
 		this.uuidManager = uuidManager;
 		this.muteCache = muteCache;
 		this.tabCompletion = tabCompletion;
 		this.envManager = envManager;
 		this.addonCenter = addonCenter;
+		this.punishmentEventBridge = punishmentEventBridge;
 
 		this.api = api;
 	}
@@ -81,11 +93,14 @@ public class LifecycleGodfather extends AbstractBaseFoundation {
 		);
 		asyncManager.startup();
 		configs.startup();
+		cssdbService.startup();
+		languageService.startup();
 		databaseManager.startup();
 		uuidManager.startup();
 		muteCache.startup();
 		tabCompletion.startup();
 		addonCenter.startup();
+		punishmentEventBridge.startup();
 		envManager.startup();
 
 		apiRegistration = api.getOmnibus().getRegistry()
@@ -100,21 +115,27 @@ public class LifecycleGodfather extends AbstractBaseFoundation {
 		envManager.shutdown();
 		asyncManager.restart();
 		configs.restart();
+		cssdbService.restart();
+		languageService.restart();
 		databaseManager.restart();
 		uuidManager.restart();
 		muteCache.restart();
 		tabCompletion.restart();
 		addonCenter.restart();
+		punishmentEventBridge.restart();
 		envManager.startup();
 	}
 
 	@Override
 	void shutdown0() {
 		envManager.shutdown();
+		punishmentEventBridge.shutdown();
 		addonCenter.shutdown();
 		tabCompletion.shutdown();
 		muteCache.shutdown();
 		uuidManager.shutdown();
+		languageService.shutdown();
+		cssdbService.shutdown();
 		configs.shutdown();
 		asyncManager.shutdown();
 		databaseManager.shutdown();

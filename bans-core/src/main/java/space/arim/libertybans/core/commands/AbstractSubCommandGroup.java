@@ -26,6 +26,7 @@ import space.arim.libertybans.core.commands.extra.ArgumentParser;
 import space.arim.libertybans.core.config.Configs;
 import space.arim.libertybans.core.config.MainConfig;
 import space.arim.libertybans.core.config.MessagesConfig;
+import space.arim.libertybans.core.env.CmdSender;
 import space.arim.libertybans.core.event.FireEventWithTimeout;
 import space.arim.omnibus.events.AsyncEvent;
 import space.arim.omnibus.util.concurrent.CentralisedFuture;
@@ -116,6 +117,10 @@ public abstract class AbstractSubCommandGroup implements SubCommandGroup {
 
 	protected MessagesConfig messages() {
 		return configs().getMessagesConfig();
+	}
+
+	protected MessagesConfig messages(CmdSender sender) {
+		return configs().getMessagesConfig(sender);
 	}
 
 	<E extends AsyncEvent> CompletionStage<E> fireWithTimeout(E event) {

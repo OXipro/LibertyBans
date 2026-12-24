@@ -65,6 +65,12 @@ public interface InternalFormatter extends PunishmentFormatter {
 	CentralisedFuture<Component> formatWithPunishment(ComponentText componentText,
 													  Punishment punishment);
 
+	default CentralisedFuture<Component> formatWithPunishment(ComponentText componentText,
+															 Punishment punishment,
+															 java.util.UUID viewerId) {
+		return formatWithPunishment(componentText, punishment);
+	}
+
 	/**
 	 * Parses and formats a message with a punishment and silent status. Used when punishments are issued.
 	 *
@@ -75,6 +81,11 @@ public interface InternalFormatter extends PunishmentFormatter {
 	 */
 	CentralisedFuture<Component> formatNotificationIssue(
 			ComponentText componentText, Punishment punishment, boolean silent);
+
+	default CentralisedFuture<Component> formatNotificationIssue(
+			ComponentText componentText, Punishment punishment, boolean silent, java.util.UUID viewerId) {
+		return formatNotificationIssue(componentText, punishment, silent);
+	}
 
 	/**
 	 * Parses and formats a message with a punishment and an undoing operator. Used when punishments are revoked.
@@ -87,6 +98,12 @@ public interface InternalFormatter extends PunishmentFormatter {
 	 */
 	CentralisedFuture<Component> formatNotificationRevoke(
 			ComponentText componentText, Punishment punishment, Operator unOperator, boolean silent);
+
+	default CentralisedFuture<Component> formatNotificationRevoke(
+			ComponentText componentText, Punishment punishment, Operator unOperator, boolean silent,
+			java.util.UUID viewerId) {
+		return formatNotificationRevoke(componentText, punishment, unOperator, silent);
+	}
 
 	/**
 	 * Formats the value of a victim variable
@@ -103,5 +120,13 @@ public interface InternalFormatter extends PunishmentFormatter {
 	 * @return the formatted operator
 	 */
 	CentralisedFuture<String> formatOperator(Operator operator);
+
+	default String formatDuration(java.time.Duration duration, java.util.UUID viewerId) {
+		return formatDuration(duration);
+	}
+
+	default String formatScope(space.arim.libertybans.api.scope.ServerScope scope, java.util.UUID viewerId) {
+		return formatScope(scope);
+	}
 
 }

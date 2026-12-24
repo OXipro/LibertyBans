@@ -19,9 +19,11 @@
 
 package space.arim.libertybans.env.spigot;
 
+import com.oxipro.cmu.platformsupport.api.IPlatformSupport;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.ComponentLike;
 import org.bukkit.Server;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -46,16 +48,18 @@ public class SpigotEnforcer extends AbstractEnvEnforcer<Player> {
 	private final Server server;
 	private final MorePaperLibAdventure morePaperLibAdventure;
 	private final SpigotMessageChannel messageChannel;
+	private final IPlatformSupport platformSupport;
 
 	@Inject
 	public SpigotEnforcer(FactoryOfTheFuture futuresFactory, InternalFormatter formatter,
 						  Interlocutor interlocutor, AudienceRepresenter<CommandSender> audienceRepresenter,
 						  Server server, MorePaperLibAdventure morePaperLibAdventure,
-						  SpigotMessageChannel messageChannel) {
+						  SpigotMessageChannel messageChannel, IPlatformSupport platformSupport) {
 		super(futuresFactory, formatter, interlocutor, audienceRepresenter);
 		this.server = server;
 		this.morePaperLibAdventure = morePaperLibAdventure;
 		this.messageChannel = messageChannel;
+		this.platformSupport = platformSupport;
 	}
 
 	@SuppressWarnings("unchecked")
@@ -75,7 +79,12 @@ public class SpigotEnforcer extends AbstractEnvEnforcer<Player> {
 
 	@Override
 	public void kickPlayer(Player player, Component message) {
-		morePaperLibAdventure.kickPlayer(player, message);
+		platformSupport.kickPlayer(player, ComponentMessages.toPlatformText(message));
+	}
+
+	@Override
+	public void sendMessageNoPrefix(Player player, ComponentLike message) {
+		platformSupport.sendPlayerMessage(player, ComponentMessages.toPlatformText(message.asComponent()));
 	}
 
 	@Override

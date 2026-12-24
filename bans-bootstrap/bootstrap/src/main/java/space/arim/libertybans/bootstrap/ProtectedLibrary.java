@@ -77,7 +77,7 @@ public enum ProtectedLibrary {
 	 * A sample class from the library used to detect mistaken shading without relocation
 	 * @return a sample class name
 	 */
-	String sampleClass() {
+	public String sampleClass() {
 		return basePackage + '.' + sampleClassName;
 	}
 

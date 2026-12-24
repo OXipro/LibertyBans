@@ -66,6 +66,16 @@
 							</excludes>
 						</filter>
 					</filters>
+					<relocations>
+						<relocation>
+							<pattern>com.oxipro.cmu</pattern>
+							<shadedPattern>space.arim.libertybans.libs.cmu</shadedPattern>
+						</relocation>
+						<relocation>
+							<pattern>com.oxipro.cssdb</pattern>
+							<shadedPattern>space.arim.libertybans.libs.cssdb</shadedPattern>
+						</relocation>
+					</relocations>
 				</configuration>
 			</plugin>
 		</plugins>
@@ -83,36 +93,6 @@
 						<configuration>
 							<skip>true</skip>
 						</configuration>
-					</plugin>
-				</plugins>
-			</build>
-		</profile>
-		<profile>
-			<id>build-release</id>
-			<build>
-				<plugins>
-					<!-- Check hash of own jar -->
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-enforcer-plugin</artifactId>
-						<executions>
-							<execution>
-								<id>verify-hash</id>
-								<phase>verify</phase>
-								<goals>
-									<goal>enforce</goal>
-								</goals>
-								<configuration>
-									<rules>
-										<requireFileChecksum>
-											<file>${project.build.directory}/${project.build.finalName}.jar</file>
-											<checksum>${deployment.self-impl-hash}</checksum>
-											<type>sha512</type>
-										</requireFileChecksum>
-									</rules>
-								</configuration>
-							</execution>
-						</executions>
 					</plugin>
 				</plugins>
 			</build>

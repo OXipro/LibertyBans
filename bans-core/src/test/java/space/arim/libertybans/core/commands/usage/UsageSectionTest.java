@@ -19,13 +19,18 @@
 
 package space.arim.libertybans.core.commands.usage;
 
+import com.oxipro.cmu.configlang.api.language.ILanguage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.junit.jupiter.api.Test;
-import space.arim.api.jsonchat.adventure.util.Adventure5Compat;
+import space.arim.libertybans.api.language.LanguagePaths;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class UsageSectionTest {
 
@@ -35,7 +40,15 @@ public class UsageSectionTest {
 
 	@Test
 	public void punish() {
-		assertEquals(TextComponent.ofChildren(
+		ILanguage language = mock(ILanguage.class);
+		when(language.getMessage(LanguagePaths.usageHeader("punish"))).thenReturn("&bPunish commands:");
+		when(language.getMessageAsList(LanguagePaths.usageLines("punish"))).thenReturn(List.of(
+				"&e/ban, /ipban &7- ban players",
+				"&e/mute, /ipmute &7- mute players",
+				"&e/warn, /ipwarn &7- warn players",
+				"&e/kick, /ipkick &7- kick players"
+		));
+		Component expected = TextComponent.ofChildren(
 				deserialize("&bPunish commands:"),
 				Component.newline(),
 				deserialize("&e/ban, /ipban &7- ban players"),
@@ -45,6 +58,10 @@ public class UsageSectionTest {
 				deserialize("&e/warn, /ipwarn &7- warn players"),
 				Component.newline(),
 				deserialize("&e/kick, /ipkick &7- kick players")
-		), UsageSection.PUNISH.loadContent(Adventure5Compat.DEFAULT));
+		);
+		assertEquals(
+				LegacyComponentSerializer.legacySection().serialize(expected),
+				LegacyComponentSerializer.legacySection().serialize(UsageSection.PUNISH.loadContent(language))
+		);
 	}
 }

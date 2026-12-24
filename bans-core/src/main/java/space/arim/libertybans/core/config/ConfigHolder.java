@@ -21,41 +21,34 @@ package space.arim.libertybans.core.config;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import space.arim.dazzleconf.AuxiliaryKeys;
-import space.arim.dazzleconf.ConfigurationFactory;
-import space.arim.dazzleconf.ConfigurationOptions;
-import space.arim.dazzleconf.error.ConfigFormatSyntaxException;
-import space.arim.dazzleconf.error.InvalidConfigException;
-import space.arim.dazzleconf.ext.snakeyaml.CommentMode;
-import space.arim.dazzleconf.ext.snakeyaml.SnakeYamlConfigurationFactory;
-import space.arim.dazzleconf.ext.snakeyaml.SnakeYamlOptions;
+import space.arim.libertybans.core.configlang.ConfigFileFactory;
+import space.arim.libertybans.core.configlang.ConfigLangView;
+import space.arim.libertybans.core.configlang.StandaloneConfigFileFactory;
+import space.arim.libertybans.core.configlang.ViewOptions;
 import space.arim.omnibus.util.ThisClass;
 
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
 public final class ConfigHolder<C> {
 
 	private final Class<C> configClass;
-	private final ConfigurationOptions options;
+	private final ViewOptions options;
+	private final ConfigFileFactory files;
 	
 	private volatile C instance;
 
-	private static final SnakeYamlOptions YAML_OPTIONS;
 	private static final Logger logger = LoggerFactory.getLogger(ThisClass.get());
 
-	static {
-		YAML_OPTIONS = new SnakeYamlOptions.Builder().commentMode(CommentMode.alternativeWriter()).build();
+	public ConfigHolder(Class<C> configClass, ViewOptions options) {
+		this(configClass, options, new StandaloneConfigFileFactory(Path.of(".")));
 	}
 
-	public ConfigHolder(Class<C> configClass, ConfigurationOptions options) {
+	public ConfigHolder(Class<C> configClass, ViewOptions options, ConfigFileFactory files) {
 		this.configClass = Objects.requireNonNull(configClass, "configClass");
 		this.options = Objects.requireNonNull(options, "options");
+		this.files = Objects.requireNonNull(files, "files");
 	}
 
 	public Class<C> getConfigClass() {
@@ -68,73 +61,17 @@ public final class ConfigHolder<C> {
 
 	public CompletableFuture<ConfigResult> reload(Path path) {
 		return CompletableFuture.supplyAsync(() -> {
-			ConfigurationFactory<C> factory = SnakeYamlConfigurationFactory.create(configClass, options, YAML_OPTIONS);
-			C defaults = factory.loadDefaults();
 			try {
-				if (!Files.exists(path)) {
-					try (FileChannel fileChannel = FileChannel.open(path,
-							StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
-
-						factory.write(defaults, fileChannel);
-					}
-					this.instance = defaults;
-					return ConfigResult.SUCCESS_WITH_DEFAULTS;
-				}
-				C instance = loadFromPath(factory, defaults, path);
-				this.instance = instance;
-				if (instance == defaults) {
-					// loadFromPath indicates a user failure
-					return ConfigResult.USER_ERROR;
-				}
-				return ConfigResult.SUCCESS_LOADED;
-
-			} catch (IOException ex) {
-				logger.warn("Encountered I/O error while reloading the configuration", ex);
+				boolean existed = path.toFile().exists();
+				var file = files.openFile(path);
+				ConfigLangView.seedDefaults(configClass, file);
+				files.persist(file);
+				this.instance = ConfigLangView.create(configClass, file, options);
+				return existed ? ConfigResult.SUCCESS_LOADED : ConfigResult.SUCCESS_WITH_DEFAULTS;
+			} catch (RuntimeException ex) {
+				logger.warn("Encountered error while reloading the configuration", ex);
 				return ConfigResult.IO_ERROR;
 			}
 		});
 	}
-
-	/**
-	 * Attempts to load the configuration from the specified path
-	 *
-	 * @param defaults the default configuration
-	 * @param path the path
-	 * @return the loaded configuration if everything went properly, or the default configuration if invalid
-	 */
-	private C loadFromPath(ConfigurationFactory<C> factory,
-						   C defaults,
-						   Path path) throws IOException {
-		C config;
-		// Load existing configuration
-		try (FileChannel fileChannel = FileChannel.open(path, StandardOpenOption.READ)) {
-
-			config = factory.load(fileChannel, defaults);
-
-		} catch (ConfigFormatSyntaxException ex) {
-			logger.warn(
-					"The YAML syntax in your configuration is invalid. "
-					+ "Please use a YAML validator such as https://yaml-online-parser.appspot.com/. "
-					+ "Paste your configuration there and use it to work through errors. "
-					+ "Run /libertybans reload when done. For now, the default configuration will be used.", ex);
-			return defaults;
-
-		} catch (InvalidConfigException ex) {
-			logger.warn(
-					"The values in your configuration are invalid. "
-					+ "Please correct the issue and run /libertybans reload. "
-					+ "For now, the default configuration will be used.", ex);
-			return defaults;
-		}
-		if (config instanceof AuxiliaryKeys) {
-			// Update existing configuration with missing keys
-			try (FileChannel fileChannel = FileChannel.open(path,
-					StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
-
-				factory.write(config, fileChannel);
-			}
-		}
-		return config;
-	}
-	
 }

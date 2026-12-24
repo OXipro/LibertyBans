@@ -25,8 +25,7 @@ import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.serializer.ComponentSerializer;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import space.arim.api.jsonchat.adventure.ChatMessageComponentSerializer;
-import space.arim.api.jsonchat.adventure.JsonSkFormattingSerializer;
+import com.oxipro.cmu.platformsupport.text.MixedTextParser;
 import space.arim.api.jsonchat.adventure.util.Adventure5Compat;
 import space.arim.api.jsonchat.adventure.util.ComponentText;
 import space.arim.libertybans.api.AddressVictim;
@@ -71,19 +70,18 @@ public class Formatter implements InternalFormatter {
 	private final InternalScopeManager scopeManager;
 	private final UUIDManager uuidManager;
 	private final Time time;
-	private final ComponentSerializer<Component, ? extends Component, String> messageParser;
+	private final MixedTextParser messageParser;
 
 	private static final long MARGIN_OF_INITIATION = 10; // seconds
 	
 	@Inject
 	public Formatter(FactoryOfTheFuture futuresFactory, Configs configs, AbacusForIds abacusForIds,
 	                 InternalScopeManager scopeManager, UUIDManager uuidManager, Time time, Adventure5Compat adventure5Compat) {
-		this(futuresFactory, configs, abacusForIds, scopeManager, uuidManager, time,
-				new ChatMessageComponentSerializer(new JsonSkFormattingSerializer(), adventure5Compat));
+		this(futuresFactory, configs, abacusForIds, scopeManager, uuidManager, time, MixedTextParser.INSTANCE);
 	}
 
 	Formatter(FactoryOfTheFuture futuresFactory, Configs configs, AbacusForIds abacusForIds, InternalScopeManager scopeManager,
-              UUIDManager uuidManager, Time time, ComponentSerializer<Component, ? extends Component, String> messageParser) {
+              UUIDManager uuidManager, Time time, MixedTextParser messageParser) {
 		this.futuresFactory = futuresFactory;
 		this.configs = configs;
         this.abacusForIds = abacusForIds;
@@ -96,15 +94,41 @@ public class Formatter implements InternalFormatter {
 	private MessagesConfig messages() {
 		return configs.getMessagesConfig();
 	}
+
+	private MessagesConfig messages(UUID viewerId) {
+		return configs.getMessagesConfig(viewerId);
+	}
+
+	private MessagesConfig messages(Punishment punishment) {
+		return messages(victimId(punishment));
+	}
+
+	private static UUID victimId(Punishment punishment) {
+		if (punishment.getVictim() instanceof PlayerVictim playerVictim) {
+			return playerVictim.getUUID();
+		}
+		if (punishment.getVictim() instanceof CompositeVictim compositeVictim) {
+			return compositeVictim.getUUID();
+		}
+		return null;
+	}
+
+	private UUID viewerOrVictim(UUID viewerId, Punishment punishment) {
+		return viewerId != null ? viewerId : victimId(punishment);
+	}
 	
 	@Override
 	public Component parseMessageWithoutPrefix(String messageToParse) {
-		return messageParser.deserialize(messageToParse);
+		return messageParser.parse(messageToParse);
 	}
 	
 	@Override
 	public ComponentLike prefix(ComponentLike message) {
-		Component prefix = configs.getMessagesConfig().all().getPrefix();
+		return prefix(message, null);
+	}
+
+	public ComponentLike prefix(ComponentLike message, UUID viewerId) {
+		Component prefix = messages(viewerId).all().getPrefix();
 		if (prefix instanceof TextComponent && ((TextComponent) prefix).content().isEmpty() && prefix.children().isEmpty()) {
 			// Empty prefix optimization
 			return message;
@@ -114,32 +138,57 @@ public class Formatter implements InternalFormatter {
 	
 	@Override
 	public CentralisedFuture<Component> getPunishmentMessage(Punishment punishment) {
-		return formatWithPunishment(messages().additions().forType(punishment.getType()).layout(), punishment);
+		return formatWithPunishment(messages(punishment).additions().forType(punishment.getType()).layout(), punishment);
 	}
 
 	@Override
 	public CentralisedFuture<Component> formatWithPunishment(ComponentText componentText,
 															 Punishment punishment) {
-		return formatWithPunishment(componentText, punishment, null, null);
+		return formatWithPunishment(componentText, punishment, victimId(punishment));
+	}
+
+	@Override
+	public CentralisedFuture<Component> formatWithPunishment(ComponentText componentText,
+															 Punishment punishment, UUID viewerId) {
+		return formatWithPunishment(componentText, punishment, null, null, viewerOrVictim(viewerId, punishment));
 	}
 
 	@Override
 	public CentralisedFuture<Component> formatNotificationIssue(ComponentText componentText,
 	                                                            Punishment punishment,
 	                                                            boolean silent) {
-		return formatWithPunishment(componentText, punishment, null, silent);
+		return formatNotificationIssue(componentText, punishment, silent, victimId(punishment));
+	}
+
+	@Override
+	public CentralisedFuture<Component> formatNotificationIssue(ComponentText componentText,
+	                                                            Punishment punishment,
+	                                                            boolean silent, UUID viewerId) {
+		return formatWithPunishment(componentText, punishment, null, silent, viewerOrVictim(viewerId, punishment));
 	}
 	
 	@Override
 	public CentralisedFuture<Component> formatNotificationRevoke(
 			ComponentText componentText, Punishment punishment, Operator unOperator, boolean silent) {
+		return formatNotificationRevoke(componentText, punishment, unOperator, silent, victimId(punishment));
+	}
+
+	@Override
+	public CentralisedFuture<Component> formatNotificationRevoke(
+			ComponentText componentText, Punishment punishment, Operator unOperator, boolean silent, UUID viewerId) {
 		Objects.requireNonNull(unOperator, "unOperator");
-		return formatWithPunishment(componentText, punishment, unOperator, silent);
+		return formatWithPunishment(componentText, punishment, unOperator, silent, viewerOrVictim(viewerId, punishment));
 	}
 
 	private CentralisedFuture<Component> formatWithPunishment(
 			ComponentText componentText, Punishment punishment, @Nullable Operator unOperator, @Nullable Boolean silence) {
-		Formatting formatting = new Formatting(punishment, unOperator, silence);
+		return formatWithPunishment(componentText, punishment, unOperator, silence, victimId(punishment));
+	}
+
+	private CentralisedFuture<Component> formatWithPunishment(
+			ComponentText componentText, Punishment punishment, @Nullable Operator unOperator, @Nullable Boolean silence,
+			UUID viewerId) {
+		Formatting formatting = new Formatting(punishment, unOperator, silence, viewerId);
 		formatting.requestFutureVars(componentText);
 		return futuresFactory.supplyAsync(() -> {
 			formatting.computeRemaining();
@@ -199,15 +248,17 @@ public class Formatter implements InternalFormatter {
 		private final Punishment punishment;
 		private final @Nullable Operator unOperator;
 		private final @Nullable Boolean silence;
+		private final UUID viewerId;
 
 		private final EnumMap<SimpleReplaceable, String> simpleReplacements = new EnumMap<>(SimpleReplaceable.class);
 		private final EnumMap<ComponentReplaceable, Component> componentReplacements = new EnumMap<>(ComponentReplaceable.class);
 		private final Map<FutureReplaceable, CentralisedFuture<String>> futureReplacements = new EnumMap<>(FutureReplaceable.class);
 
-        private Formatting(Punishment punishment, @Nullable Operator unOperator, @Nullable Boolean silence) {
+        private Formatting(Punishment punishment, @Nullable Operator unOperator, @Nullable Boolean silence, UUID viewerId) {
             this.punishment = punishment;
             this.unOperator = unOperator;
             this.silence = silence;
+			this.viewerId = viewerId;
         }
 
         void requestFutureVars(ComponentText componentText) {
@@ -217,24 +268,24 @@ public class Formatter implements InternalFormatter {
 					continue;
 				}
 				if (componentText.contains(futureReplaceable.getVariable())) {
-					CentralisedFuture<String> replacement = getFutureReplacement(futureReplaceable, punishment, unOperator);
+					CentralisedFuture<String> replacement = getFutureReplacement(futureReplaceable, punishment, unOperator, viewerId);
 					futureReplacements.put(futureReplaceable, replacement);
 				}
 			}
 		}
 
 		void computeRemaining() {
-			MessagesConfig.Formatting formatting = messages().formatting();
+			MessagesConfig.Formatting formatting = messages(viewerId).formatting();
 
 			simpleReplacements.put(SimpleReplaceable.ID, abacusForIds.displayId(punishment.getIdentifier()));
-			simpleReplacements.put(SimpleReplaceable.TYPE, formatPunishmentType(punishment.getType()));
-			simpleReplacements.put(SimpleReplaceable.TYPE_VERB, formatPunishmentTypeVerb(punishment.getType()));
+			simpleReplacements.put(SimpleReplaceable.TYPE, formatPunishmentType(punishment.getType(), viewerId));
+			simpleReplacements.put(SimpleReplaceable.TYPE_VERB, formatPunishmentTypeVerb(punishment.getType(), viewerId));
 			simpleReplacements.put(SimpleReplaceable.VICTIM_ID, formatVictimId(punishment.getVictim()));
-			simpleReplacements.put(SimpleReplaceable.OPERATOR_ID, formatOperatorId(punishment.getOperator()));
+			simpleReplacements.put(SimpleReplaceable.OPERATOR_ID, formatOperatorId(punishment.getOperator(), viewerId));
 			if (unOperator != null)
-				simpleReplacements.put(SimpleReplaceable.UNOPERATOR_ID, formatOperatorId(unOperator));
+				simpleReplacements.put(SimpleReplaceable.UNOPERATOR_ID, formatOperatorId(unOperator, viewerId));
 			simpleReplacements.put(SimpleReplaceable.REASON, punishment.getReason());
-			simpleReplacements.put(SimpleReplaceable.SCOPE, formatScope(punishment.getScope()));
+			simpleReplacements.put(SimpleReplaceable.SCOPE, formatScope(punishment.getScope(), viewerId));
 			{
 				final long now = time.currentTime();
 				final long start = punishment.getStartDateSeconds();
@@ -258,13 +309,13 @@ public class Formatter implements InternalFormatter {
 					assert end != 0 : end;
 					// Temporary punishment
 					long duration = end - start;
-					durationFormatted = formatRelative(duration);
+					durationFormatted = formatRelative(duration, viewerId);
 
 					if (timePassed < MARGIN_OF_INITIATION) {
 						// Punishment recently enacted
 						// Using a margin of initiation prevents the "29 days, 23 hours, 59 minutes" issue
 						relativeEndFormatted = durationFormatted;
-						relativeEndFormattedSimple = formatRelativeSimple(duration);
+						relativeEndFormattedSimple = formatRelativeSimple(duration, viewerId);
 						notExpired = true;
 
 					} else if (timePassed >= duration) {
@@ -274,16 +325,16 @@ public class Formatter implements InternalFormatter {
 					} else {
 						// Punishment still active
 						long timeRemaining = end - now;
-						relativeEndFormatted = formatRelative(timeRemaining);
-						relativeEndFormattedSimple = formatRelativeSimple(timeRemaining);
+						relativeEndFormatted = formatRelative(timeRemaining, viewerId);
+						relativeEndFormattedSimple = formatRelativeSimple(timeRemaining, viewerId);
 						notExpired = true;
 					}
 				}
 				simpleReplacements.put(SimpleReplaceable.DURATION, durationFormatted);
-				simpleReplacements.put(SimpleReplaceable.START_DATE, formatAbsoluteDate(punishment.getStartDate()));
-				simpleReplacements.put(SimpleReplaceable.TIME_PASSED, formatRelative(timePassed));
-				simpleReplacements.put(SimpleReplaceable.TIME_PASSED_SIMPLE, formatRelativeSimple(timePassed));
-				simpleReplacements.put(SimpleReplaceable.END_DATE, formatAbsoluteDate(punishment.getEndDate()));
+				simpleReplacements.put(SimpleReplaceable.START_DATE, formatAbsoluteDate(punishment.getStartDate(), viewerId));
+				simpleReplacements.put(SimpleReplaceable.TIME_PASSED, formatRelative(timePassed, viewerId));
+				simpleReplacements.put(SimpleReplaceable.TIME_PASSED_SIMPLE, formatRelativeSimple(timePassed, viewerId));
+				simpleReplacements.put(SimpleReplaceable.END_DATE, formatAbsoluteDate(punishment.getEndDate(), viewerId));
 				simpleReplacements.put(SimpleReplaceable.TIME_REMAINING, relativeEndFormatted);
 				simpleReplacements.put(SimpleReplaceable.TIME_REMAINING_SIMPLE, relativeEndFormattedSimple);
 				MessagesConfig.Formatting.PunishmentExpiredDisplay display = formatting.punishmentExpiredDisplay();
@@ -343,11 +394,11 @@ public class Formatter implements InternalFormatter {
 	}
 
 	private CentralisedFuture<String> getFutureReplacement(FutureReplaceable futureReplaceable, Punishment punishment,
-			Operator unOperator) {
+			Operator unOperator, UUID viewerId) {
 		return switch (futureReplaceable) {
-			case VICTIM -> formatVictim(punishment.getVictim());
-			case OPERATOR -> formatOperator(punishment.getOperator());
-			case UNOPERATOR -> formatOperator(unOperator);
+			case VICTIM -> formatVictim(punishment.getVictim(), viewerId);
+			case OPERATOR -> formatOperator(punishment.getOperator(), viewerId);
+			case UNOPERATOR -> formatOperator(unOperator, viewerId);
 		};
 	}
 
@@ -367,6 +418,10 @@ public class Formatter implements InternalFormatter {
 
 	@Override
 	public CentralisedFuture<String> formatVictim(Victim victim) {
+		return formatVictim(victim, null);
+	}
+
+	private CentralisedFuture<String> formatVictim(Victim victim, UUID viewerId) {
 		UUID uuid;
 		if (victim instanceof PlayerVictim playerVictim) {
 			uuid = playerVictim.getUUID();
@@ -383,19 +438,27 @@ public class Formatter implements InternalFormatter {
 		 */
 		return uuidManager.lookupName(uuid)
 				.thenApply((optName) -> optName.orElse(
-						messages().formatting().victimDisplay().playerNameUnknown()
+						messages(viewerId).formatting().victimDisplay().playerNameUnknown()
 				));
 	}
 
 	private String formatOperatorId(Operator operator) {
+		return formatOperatorId(operator, null);
+	}
+
+	private String formatOperatorId(Operator operator, UUID viewerId) {
 		if (operator instanceof PlayerOperator playerOperator) {
 			return UUIDUtil.toShortString(playerOperator.getUUID());
 		}
-		return messages().formatting().consoleDisplay();
+		return messages(viewerId).formatting().consoleDisplay();
 	}
 
 	@Override
 	public CentralisedFuture<String> formatOperator(Operator operator) {
+		return formatOperator(operator, null);
+	}
+
+	private CentralisedFuture<String> formatOperator(Operator operator, UUID viewerId) {
 		if (operator instanceof PlayerOperator playerOperator) {
 			/*
 			 * Similarly in #formatVictim, this should be a complete future every time we call this ourselves,
@@ -403,10 +466,10 @@ public class Formatter implements InternalFormatter {
 			 */
 			return uuidManager.lookupName(playerOperator.getUUID())
 					.thenApply((optName) -> optName.orElse(
-							messages().formatting().victimDisplay().playerNameUnknown()
+							messages(viewerId).formatting().victimDisplay().playerNameUnknown()
 					));
 		}
-		return futuresFactory.completedFuture(messages().formatting().consoleDisplay());
+		return futuresFactory.completedFuture(messages(viewerId).formatting().consoleDisplay());
 	}
 
 	private String formatAddressVictim(AddressVictim addressVictim) {
@@ -415,10 +478,14 @@ public class Formatter implements InternalFormatter {
 
 	/** Visible for testing */
 	String formatRelative(long diff) {
+		return formatRelative(diff, null);
+	}
+
+	String formatRelative(long diff, UUID viewerId) {
 		if (diff < 0) {
-			return formatRelative(-diff);
+			return formatRelative(-diff, viewerId);
 		}
-		MessagesConfig.Misc.Time timeConfig = messages().misc().time();
+		MessagesConfig.Misc.Time timeConfig = messages(viewerId).misc().time();
 
 		List<Map.Entry<ChronoUnit, String>> fragments = new ArrayList<>(timeConfig.fragments().entrySet());
 		fragments.sort(Map.Entry.<ChronoUnit, String>comparingByKey().reversed());
@@ -450,10 +517,14 @@ public class Formatter implements InternalFormatter {
 	}
 
 	String formatRelativeSimple(long diff) {
+		return formatRelativeSimple(diff, null);
+	}
+
+	String formatRelativeSimple(long diff, UUID viewerId) {
 		if (diff < 0) {
-			return formatRelativeSimple(-diff);
+			return formatRelativeSimple(-diff, viewerId);
 		}
-		MessagesConfig.Misc.Time timeConfig = messages().misc().time();
+		MessagesConfig.Misc.Time timeConfig = messages(viewerId).misc().time();
 
 		List<Map.Entry<ChronoUnit, String>> fragments = new ArrayList<>(timeConfig.fragments().entrySet());
 		fragments.sort(Map.Entry.<ChronoUnit, String>comparingByKey().reversed());
@@ -477,13 +548,21 @@ public class Formatter implements InternalFormatter {
 	
 	@Override
 	public String formatPunishmentType(PunishmentType type) {
-		String formatted = messages().formatting().punishmentTypeDisplay().get(type);
+		return formatPunishmentType(type, null);
+	}
+
+	private String formatPunishmentType(PunishmentType type, UUID viewerId) {
+		String formatted = messages(viewerId).formatting().punishmentTypeDisplay().get(type);
 		return (formatted == null) ? type.toString() : formatted;
 	}
 
 	@Override
 	public String formatPunishmentTypeVerb(PunishmentType type) {
-		String formatted = messages().formatting().punishmentTypeVerbDisplay().get(type);
+		return formatPunishmentTypeVerb(type, null);
+	}
+
+	private String formatPunishmentTypeVerb(PunishmentType type, UUID viewerId) {
+		String formatted = messages(viewerId).formatting().punishmentTypeVerbDisplay().get(type);
 		return (formatted == null) ? type.toString() + "ed" : formatted;
 	}
 
@@ -499,24 +578,42 @@ public class Formatter implements InternalFormatter {
 	
 	@Override
 	public String formatAbsoluteDate(Instant date) {
+		return formatAbsoluteDate(date, null);
+	}
+
+	private String formatAbsoluteDate(Instant date, UUID viewerId) {
 		if (date.equals(Instant.MAX)) { // implicit null check
-			return messages().formatting().permanentDisplay().absolute();
+			return messages(viewerId).formatting().permanentDisplay().absolute();
 		}
 		return getDateTimeFormatter().format(date.atZone(getTimezone()));
 	}
 
 	@Override
 	public String formatDuration(Duration duration) {
+		return formatDuration(duration, null);
+	}
+
+	@Override
+	public String formatDuration(Duration duration, UUID viewerId) {
 		if (duration.equals(Duration.ZERO)) { // implicit null check
-			return messages().formatting().permanentDisplay().duration();
+			return messages(viewerId).formatting().permanentDisplay().duration();
 		}
-		return formatRelative(duration.toSeconds());
+		return formatRelative(duration.toSeconds(), viewerId);
 	}
 	
 	@Override
 	public String formatScope(ServerScope scope) {
+		return formatScope(scope, null);
+	}
+
+	@Override
+	public String formatScope(ServerScope scope, UUID viewerId) {
+		return formatScopeInternal(scope, viewerId);
+	}
+
+	private String formatScopeInternal(ServerScope scope, UUID viewerId) {
 		Objects.requireNonNull(scope, "scope");
-		String globalScopeDisplay = messages().formatting().globalScopeDisplay();
+		String globalScopeDisplay = messages(viewerId).formatting().globalScopeDisplay();
 		return scopeManager.display(scope, globalScopeDisplay);
 	}
 	

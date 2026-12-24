@@ -50,8 +50,8 @@ public final class AccountHistoryCommands extends AbstractSubCommandGroup {
 		this.tabCompletion = tabCompletion;
 	}
 
-	private AccountHistorySection accountHistoryConfig() {
-		return messages().accountHistory();
+	private AccountHistorySection accountHistoryConfig(CmdSender sender) {
+		return messages(sender).accountHistory();
 	}
 
 	@Override
@@ -60,7 +60,7 @@ public final class AccountHistoryCommands extends AbstractSubCommandGroup {
 
 			@Override
 			public ReactionStage<Void> execute() {
-				sender.sendMessage(accountHistoryConfig().usage());
+				sender.sendMessage(accountHistoryConfig(sender).usage());
 				return null;
 			}
 		}
@@ -104,7 +104,7 @@ public final class AccountHistoryCommands extends AbstractSubCommandGroup {
 		}
 
 		private AccountHistorySection.Delete delete() {
-			return accountHistoryConfig().delete();
+			return accountHistoryConfig(sender()).delete();
 		}
 
 		@Override
@@ -153,7 +153,7 @@ public final class AccountHistoryCommands extends AbstractSubCommandGroup {
 		}
 
 		private AccountHistorySection.Listing listing() {
-			return accountHistoryConfig().listing();
+			return accountHistoryConfig(sender()).listing();
 		}
 
 		@Override
@@ -196,7 +196,7 @@ public final class AccountHistoryCommands extends AbstractSubCommandGroup {
 						sender().sendMessage(listing().noneFound().replaceText("%PAGE%", Integer.toString(page)));
 						return;
 					}
-					sender().sendMessage(accountHistoryFormatter.formatMessage(response, target, page));
+					sender().sendMessage(accountHistoryFormatter.formatMessage(response, target, page, sender().viewerId()));
 				});
 			});
 		}

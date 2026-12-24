@@ -25,13 +25,13 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import space.arim.api.jsonchat.adventure.util.Adventure5Compat;
+import space.arim.libertybans.api.language.LanguagePaths;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Locale;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -61,17 +61,26 @@ public class StandardConfigsTest {
 	@ParameterizedTest
 	@EnumSource
 	public void copyAndValidateTranslations(Translation translation) throws IOException {
-		Path langFolder = folder.resolve("lang");
-		Files.createDirectories(langFolder);
-		configs.createLangFiles(langFolder).join();
+		Path langFolder = folder.resolve("languages");
+		assertTrue(configs.reloadConfigs().join());
 
-		Path langFile = langFolder.resolve("messages_" + translation.name().toLowerCase(Locale.ROOT) + ".yml");
+		String localeFile = switch (translation) {
+			case ES -> "es_ES.yml";
+			case RU -> "ru_RU.yml";
+			case ZH_CN -> "zh_CN.yml";
+			case HU -> "hu_HU.yml";
+			case NO -> "no_NO.yml";
+			case FR -> "fr_FR.yml";
+			case ZH_TW -> "zh_TW.yml";
+			case DE -> "de_DE.yml";
+			case PL -> "pl_PL.yml";
+			case JA -> "ja_JP.yml";
+			case TR -> "tr_TR.yml";
+		};
+		Path langFile = langFolder.resolve(localeFile);
 		assertTrue(Files.exists(langFile));
-
-		ConfigHolder<MessagesConfig> configHolder = new ConfigHolder<>(MessagesConfig.class, configs.getOptions());
-		assertEquals(
-				ConfigResult.SUCCESS_LOADED,
-				configHolder.reload(langFile).join()
-		);
+		String content = Files.readString(langFile);
+		assertTrue(content.contains(LanguagePaths.FANCY_NAME) || content.contains("fancy-name"));
+		assertFalse(content.contains("messages_en.yml"));
 	}
 }

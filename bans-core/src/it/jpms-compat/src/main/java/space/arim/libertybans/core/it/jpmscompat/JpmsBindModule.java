@@ -19,6 +19,8 @@
 
 package space.arim.libertybans.core.it.jpmscompat;
 
+import space.arim.libertybans.core.configlang.ConfigFileFactory;
+import space.arim.libertybans.core.configlang.StandaloneConfigFileFactory;
 import space.arim.libertybans.core.env.EnvMessageChannel;
 import space.arim.libertybans.core.selector.cache.MuteCache;
 import space.arim.libertybans.core.selector.cache.OnDemandMuteCache;
@@ -41,5 +43,13 @@ public class JpmsBindModule {
 
 	public Adventure5Compat adventure5Compat() {
 		return Adventure5Compat.DEFAULT;
+	}
+
+	public ConfigFileFactory configFileFactory(StandaloneConfigFileFactory factory) {
+		return factory;
+	}
+
+	public space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier() {
+		return new space.arim.libertybans.core.event.PunishmentNotifier.NoOp();
 	}
 }

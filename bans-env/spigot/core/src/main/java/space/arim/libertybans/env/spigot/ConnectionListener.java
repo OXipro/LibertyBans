@@ -19,6 +19,7 @@
 
 package space.arim.libertybans.env.spigot;
 
+import com.oxipro.cmu.platformsupport.api.IPlatformSupport;
 import jakarta.inject.Inject;
 import net.kyori.adventure.text.Component;
 import org.bukkit.event.EventHandler;
@@ -28,9 +29,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent.Result;
 import org.bukkit.plugin.Plugin;
+import space.arim.libertybans.core.configlang.language.ConnectingPlayers;
+import space.arim.libertybans.core.cssdb.CssdbService;
 import space.arim.libertybans.core.env.ParallelisedListener;
 import space.arim.libertybans.core.selector.Guardian;
-import space.arim.morepaperlib.adventure.MorePaperLibAdventure;
 
 import java.net.InetAddress;
 import java.util.UUID;
@@ -39,13 +41,18 @@ public final class ConnectionListener extends ParallelisedListener<AsyncPlayerPr
 
 	private final Plugin plugin;
 	private final Guardian guardian;
-	private final MorePaperLibAdventure morePaperLibAdventure;
+	private final IPlatformSupport platformSupport;
+	private final CssdbService cssdbService;
+	private final ConnectingPlayers connectingPlayers;
 
 	@Inject
-	public ConnectionListener(Plugin plugin, Guardian guardian, MorePaperLibAdventure morePaperLibAdventure) {
+	public ConnectionListener(Plugin plugin, Guardian guardian, IPlatformSupport platformSupport,
+							  CssdbService cssdbService, ConnectingPlayers connectingPlayers) {
 		this.plugin = plugin;
 		this.guardian = guardian;
-		this.morePaperLibAdventure = morePaperLibAdventure;
+		this.platformSupport = platformSupport;
+		this.cssdbService = cssdbService;
+		this.connectingPlayers = connectingPlayers;
 	}
 
 	@Override
@@ -67,6 +74,8 @@ public final class ConnectionListener extends ParallelisedListener<AsyncPlayerPr
 		UUID uuid = event.getUniqueId();
 		String name = event.getName();
 		InetAddress address = event.getAddress();
+		connectingPlayers.remember(uuid, address, null);
+		cssdbService.loadPlayer(uuid);
 		begin(event, guardian.executeAndCheckConnection(uuid, name, address));
 	}
 
@@ -82,6 +91,8 @@ public final class ConnectionListener extends ParallelisedListener<AsyncPlayerPr
 			debugResultPermitted(event);
 			return;
 		}
-		morePaperLibAdventure.disallowPreLoginEvent(event, Result.KICK_BANNED, message);
+		platformSupport.disallowPreLogin(event, ComponentMessages.toPlatformText(message));
+		connectingPlayers.forget(event.getUniqueId());
+		cssdbService.unloadPlayer(event.getUniqueId());
 	}
 }

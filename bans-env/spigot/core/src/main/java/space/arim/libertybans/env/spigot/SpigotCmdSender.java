@@ -19,6 +19,8 @@
 
 package space.arim.libertybans.env.spigot;
 
+import com.oxipro.cmu.platformsupport.api.IPlatformSupport;
+import net.kyori.adventure.text.ComponentLike;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -33,12 +35,28 @@ import java.util.stream.Stream;
 final class SpigotCmdSender extends AbstractCmdSender<CommandSender> {
 
 	private final Plugin plugin;
+	private final Interlocutor interlocutor;
+	private final IPlatformSupport platformSupport;
 
 	SpigotCmdSender(InternalFormatter formatter, Interlocutor interlocutor,
 					AudienceRepresenter<CommandSender> audienceRepresenter,
-					CommandSender sender, Operator operator, Plugin plugin) {
+					CommandSender sender, Operator operator, Plugin plugin, IPlatformSupport platformSupport) {
 		super(formatter, interlocutor, audienceRepresenter, sender, operator);
 		this.plugin = plugin;
+		this.interlocutor = interlocutor;
+		this.platformSupport = platformSupport;
+	}
+
+	@Override
+	public void sendMessageNoPrefix(ComponentLike message) {
+		if (getRawSender() instanceof Player player) {
+			platformSupport.sendPlayerMessage(
+					player,
+					ComponentMessages.toPlatformText(interlocutor.filterIpAddresses(this, message).asComponent())
+			);
+			return;
+		}
+		super.sendMessageNoPrefix(message);
 	}
 
 	@Override

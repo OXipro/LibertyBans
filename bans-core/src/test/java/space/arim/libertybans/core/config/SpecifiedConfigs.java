@@ -34,12 +34,12 @@ import java.util.concurrent.CompletableFuture;
 
 public class SpecifiedConfigs implements Configs {
 
-	private final StandardConfigs delegate;
+	private final Configs delegate;
 	private final ConfigSpec spec;
 	private final DatabaseInstance.Credential databaseCredential;
 
 	@Inject
-	public SpecifiedConfigs(StandardConfigs delegate, ConfigSpec spec, DatabaseInstance.Credential databaseCredential) {
+	public SpecifiedConfigs(space.arim.libertybans.core.configlang.ConfigManager delegate, ConfigSpec spec, DatabaseInstance.Credential databaseCredential) {
 		this.delegate = delegate;
 		this.spec = spec;
 		this.databaseCredential = databaseCredential;

@@ -54,7 +54,7 @@ public final class IpRecordCommands extends AbstractSubCommandGroup {
 
     @Override
     public CommandExecution execute(CmdSender sender, CommandPackage command, String arg) {
-        return new Execution(sender, command, messages().ipRecords());
+        return new Execution(sender, command, messages(sender).ipRecords());
     }
 
     @Override
@@ -215,7 +215,7 @@ public final class IpRecordCommands extends AbstractSubCommandGroup {
                                     }
                                     return;
                                 }
-                                sender().sendMessage(addressWhitelistFormatter.formatMessage(response, page));
+                                sender().sendMessage(addressWhitelistFormatter.formatMessage(response, page, sender().viewerId()));
                             });
                         }
                     };

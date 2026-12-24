@@ -47,8 +47,8 @@ public final class AltCommands extends AbstractSubCommandGroup {
 		this.tabCompletion = tabCompletion;
 	}
 
-	private AltsSection altsConfig() {
-		return messages().alts();
+	private AltsSection altsConfig(CmdSender sender) {
+		return messages(sender).alts();
 	}
 
 	@Override
@@ -82,11 +82,11 @@ public final class AltCommands extends AbstractSubCommandGroup {
 		@Override
 		public ReactionStage<Void> execute() {
 			if (!hasPermission(sender())) {
-				sender().sendMessage(altsConfig().command().permission());
+				sender().sendMessage(altsConfig(sender()).command().permission());
 				return null;
 			}
 			if (!command().hasNext()) {
-				sender().sendMessage(altsConfig().command().usage());
+				sender().sendMessage(altsConfig(sender()).command().usage());
 				return null;
 			}
 			String target = command().next();
@@ -99,15 +99,15 @@ public final class AltCommands extends AbstractSubCommandGroup {
 				{
 					KeysetAnchor<InstantThenUUID> anchor = KeysetAnchor.instantThenUUID(command());
 					if (anchor == null) {
-						sender().sendMessage(altsConfig().command().usage());
+						sender().sendMessage(altsConfig(sender()).command().usage());
 						return completedFuture(null);
 					}
 					UUID uuid = userDetails.uuid();
 					NetworkAddress address = userDetails.address();
-					boolean oldestFirst = altsConfig().command().oldestFirst();
+					boolean oldestFirst = altsConfig(sender()).command().oldestFirst();
 
 					page = anchor.page();
-					int pageSize = altsConfig().command().perPage();
+					int pageSize = altsConfig(sender()).command().perPage();
 					int skipCount = 0;
 					if (anchor.borderValue() == null) {
 						// Traditional pagination
@@ -117,12 +117,12 @@ public final class AltCommands extends AbstractSubCommandGroup {
 				}
 				return altDetection.detectAlts(request).thenAccept((response) -> {
 					if (response.data().isEmpty()) {
-						sender().sendMessage(altsConfig().command().noneFound().replaceText(
+						sender().sendMessage(altsConfig(sender()).command().noneFound().replaceText(
 								"%PAGE%", Integer.toString(page)));
 						return;
 					}
 					sender().sendMessage(altCheckFormatter.formatMessage(
-							altsConfig().command(), response, target, page
+							altsConfig(sender()).command(), response, target, page, sender().viewerId()
 					));
 				});
 			});

@@ -1,0 +1,371 @@
+fancy-name: Norsk
+all:
+  prefix:
+    enable: true
+    value: "&6&lLibertyBans &8»&7 "
+  base-permission-message: "&cDu kan ikke gjøre dette."
+  not-found:
+    player: "&c&o%TARGET%&7 kunne ikke bli funnet hverken online eller offline"
+    uuid: "&c&o%TARGET%&7 er ikke et gyldig uuid."
+    player-or-address: "&c&o%TARGET%&7 kunne ikke bli funnet hverken online eller offline, og er ikke en gyldig IP adresse."
+  usage: "&cUkjent underkommando. Viser bruk:"
+  scopes:
+    invalid: "&cInvalid scope specified: &e%SCOPE_ARG%&c."
+    no-permission: "&cYou may not use scope &e%SCOPE%&c."
+    no-permission-for-default: "&cYou may not use this command without specifying a scope."
+admin:
+  no-permission: "&cBeklager, du kan ikke bruke dette."
+  ellipses: "&a..."
+  reloaded: "&aLastet inn på nytt"
+  reload-failed: "&cAn error occurred reloading the configuration. Please check the server console."
+  restarted: "&aRestartet"
+  importing:
+    in-progress: "&cDet pågår allerede en import."
+    started: "&7Importen har startet. Se serverkonsollen for detaljer og fremgang."
+    usage: "&cBruk: /libertybans import <advancedban|litebans|vanilla>"
+    complete: "&7Import fullført."
+    failure: "&cImport mislyktes. Se serverkonsollen for detaljer."
+  addons:
+    usage: "&cUsage: /libertybans addon <install|list|reload>"
+    listing:
+      message: "&b&lAddons Installed"
+      layout: "&7- %ADDON%"
+    install:
+      usage: "&cUsage: /libertybans addon install <addon>"
+      already-installed: "&aAddon &e%ADDON%&a is already installed or on the file system."
+      does-not-exist: "&cCannot find &e%ADDON%&c among the standard addon packages. &7If you want to use an external or custom addon, please install the jar directly to plugins/LibertyBans/addons."
+      installed: "&aInstalled addon &e%ADDON%&a. It will be loaded after the next server restart."
+    reload-addon:
+      usage: "&cUsage: /libertybans addon reload <addon>. To reload all addons, /libertybans reload will suffice."
+      does-not-exist: "&cThat addon does not exist."
+      success: "&aReloaded addon &e%ADDON%&a."
+      failed: "&cAn error occurred reloading addon configuration. Please check the server console."
+formatting:
+  id-display:
+    scrambling-algorithm: NONE
+    number-of-algorithm-runs: 2
+    base: 10
+    capitalize-letters-in-display: false
+  permanent-arguments:
+    - perm
+    - permanent
+    - permanent
+  permanent-display:
+    duration: Uendelig
+    relative: Permanent
+    absolute: Aldri
+  no-time-remaining-display: N/A
+  victim-display:
+    censor-ip-addresses: false
+    censored-ip-address: "<censored IP address>"
+    player-name-unknown: -NameUnknown-
+  console-arguments:
+    - konsoll
+  console-display: Konsoll
+  global-scope-display: Alle servere
+  punishment-type-display:
+    ban: Ban
+    mute: Mute
+    warn: Warn
+    kick: Kick
+    WARN: Advarse
+    KICK: Kaste ut
+    MUTE: Dempe
+    BAN: Utestenge
+  punishment-type-verb-display:
+    ban: Banned
+    mute: Muted
+    warn: Warned
+    kick: Kicked
+    WARN: Advart
+    KICK: Kastet ut
+    MUTE: Dempet
+    BAN: Utestengt
+  punishment-expired-display:
+    not-expired: Ikke utløpt
+    expired: Utløpt
+  silence:
+    silent: "&7 [&f&oSilent&r&7]"
+    not-silent: ""
+  track-display:
+    no-track: No track
+    no-track-id: No track ID
+    no-track-namespace: (none)
+    track-display-names:
+      hacking: Hacking
+      spam: Spamming
+additions:
+  bans:
+    permission:
+      uuid: "&cDu kan ikke gjøre dette mot spillere."
+      ip-address: "&cDu kan ikke gjøre dette mot IP adresser."
+      both: "&cDu kan ikke gjøre dette mot spillere og deres IP adresser."
+      duration: "&cDu kan ikke gjøre dette for &e%DURATION%&c."
+    usage: "&cBruk: /ban &e<spiller> [tid] <grunn>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be banned."
+    conflicting: "&c&o%TARGET%&7 er allerede utestengt."
+    success:
+      message: "&aUtestengt &c&o%VICTIM%&a for &o%DURATION%&r&a på grunn av &e&o%REASON%&a."
+      notification: "&c&o%OPERATOR%&7 utestengte &c&o%VICTIM%&7 for &a&o%DURATION%&7 på grunn av &e&o%REASON%&7."
+    layout:
+      - "&7&lUtestengt&f"
+      - "&Varighet: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lGrunnet&f"
+      - "&7%REASON%&f"
+      - ""
+      - "&3&lAnke straffen din&f"
+      - "&cNettside: &7website&f"
+      - "&cDiscord: &7discord"
+  mutes:
+    permission:
+      uuid: "&cDu kan ikke gjøre dette mot spillere."
+      ip-address: "&cDu kan ikke gjøre dette mot IP adresser."
+      both: "&cDu kan ikke gjøre dette mot spillere og deres IP adresser."
+      duration: "&cDu kan ikke gjøre dette for &e%DURATION%&c."
+    usage: "&cBruk: /mute &e<spiller> [tid] <grunn>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be muted."
+    conflicting: "&c&o%TARGET%&7 er allerede dempet."
+    success:
+      message: "&aDempet &c&o%VICTIM%&a for &o%DURATION%&r&a på grunn av &e&o%REASON%&a."
+      notification: "&c&o%OPERATOR%&7 dempet &c&o%VICTIM%&7 for &a&o%DURATION%&7 på grunn av &e&o%REASON%&7."
+    layout:
+      - "&7&lDempet&f"
+      - "&cVarighet: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lGrunnet&f"
+      - "&7%REASON%"
+  warns:
+    permission:
+      uuid: "&cDu kan ikke gjøre dette mot spillere."
+      ip-address: "&cDu kan ikke gjøre dette mot IP adresser."
+      both: "&cDu kan ikke gjøre dette mot spillere og deres IP adresser."
+      duration: "&cDu kan ikke gjøre dette for &e%DURATION%&c."
+    usage: "&cBruk: /warn &e<spiller> [tid] <grunn>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be warned."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&aAdvart &c&o%VICTIM%&a for &o%DURATION%&r&a på grunn av &e&o%REASON%&a."
+      notification: "&c&o%OPERATOR%&7 advarte &c&o%VICTIM%&7 for &a&o%DURATION%&7 på grunn av &e&o%REASON%&7."
+    layout:
+      - "&7&lAdvart&f"
+      - "&cVarighet: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lGrunnet&f"
+      - "&7%REASON%"
+  kicks:
+    permission:
+      uuid: "&cDu kan ikke gjøre dette mot spillere."
+      ip-address: "&cDu kan ikke gjøre dette mot IP adresser."
+      both: "&cDu kan ikke gjøre dette mot spillere og deres IP adresser."
+    usage: "&cBruk: /kick &e<spiller> <grunn>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be kicked."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&aKastet ut &c&o%VICTIM%&a grunnet &e&o%REASON%&a."
+      notification: "&c&o%OPERATOR%&7 kastet ut &c&o%VICTIM%&7 på grunn av &e&o%REASON%&7."
+    layout:
+      - "&7&lKastet ut&f"
+      - ""
+      - "&c&lGrunnet&f"
+      - "&7%REASON%"
+    must-be-online: "&c&o%TARGET%&7 må være online."
+removals:
+  bans:
+    permission:
+      uuid: "&cDu kan ikke gjøre dette mot spillere."
+      ip-address: "&cDu kan ikke gjøre dette mot IP adresser."
+      both: "&cDu kan ikke gjøre dette mot spillere og deres IP adresser."
+    usage: "&cBruk: /unban &e<spiller>&c."
+    not-found: "&c&o%TARGET%&7 er ikke utestengt."
+    success:
+      message: "&7Opphevet utestengelse for &c&o%VICTIM%&7."
+      notification: "&c&o%UNOPERATOR%&7 Opphevet utestengelse for &c&o%VICTIM%&7."
+  mutes:
+    permission:
+      uuid: "&cDu kan ikke gjøre dette mot spillere."
+      ip-address: "&cDu kan ikke gjøre dette mot IP adresser."
+      both: "&cDu kan ikke gjøre dette mot spillere og deres IP adresser."
+    usage: "&cBruk: /unmute &e<spiller>&c."
+    not-found: "&c&o%TARGET%&7 er ikke dempet."
+    success:
+      message: "&7Opphevet dempelse for &c&o%VICTIM%&7."
+      notification: "&c&o%UNOPERATOR%&7 Opphevet dempelse for &c&o%VICTIM%&7."
+  warns:
+    permission:
+      uuid: "&cDu kan ikke gjøre dette mot spillere."
+      ip-address: "&cDu kan ikke gjøre dette mot IP adresser."
+      both: "&cDu kan ikke gjøre dette mot spillere og deres IP adresser."
+    usage: "&cBruk: /unwarn &e<spiller> <id>&c."
+    not-found: "&c&o%TARGET%&7 har ingen advarsler gitt av &c&o%ID%&7."
+    success:
+      message: "&7Advarsel fjernet for &c&o%VICTIM%&7."
+      notification: "&c&o%UNOPERATOR%&7 fjernet advarsel for &c&o%VICTIM%&7."
+    not-a-number: "&c&o%ID_ARG%&7 er ikke et godkjent tall."
+lists:
+  ban-list:
+    usage: "&cBruk: /banlist &e[side]"
+    per-page: 10
+    no-pages: "&7Det er ingen aktive utestengelser"
+    max-pages: "&7Side &e%PAGE%&7 eksisterer ikke."
+    permission:
+      command: "&7Du kan ikke se listen over utestengelser."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oSubjekt&f"
+        - "&7Operatør &8/ &7Grunn &8/ &7Gjenstående tid&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Side &e%PAGE%&7.||ttp:Trykk for neste side||cmd:/libertybans banlist %NEXTPAGE_KEY%"
+  mute-list:
+    usage: "&cBruk: /mutelist &e[side]"
+    per-page: 10
+    no-pages: "&7Ingen spillere er dempet"
+    max-pages: "&7Side &e%PAGE%&7 eksisterer ikke."
+    permission:
+      command: "&7Du kan ikke se listen over dempet spillere"
+    layout:
+      header:
+        - "&7[&eID&7] &e&oSubjekt&f"
+        - "&7Operatør &8/ &7Grunn &8/ &7Gjenstående tid&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Side &e%PAGE%&7.||ttp:Trykk for neste side||cmd:/libertybans mutelist %NEXTPAGE_KEY%"
+  history:
+    usage: "&cBruk: /history &e<spiller> [side]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 har ingen historie."
+    max-pages: "&7Side &e%PAGE%&7 eksisterer ikke."
+    permission:
+      command: "&7Du kan ikke se historikk."
+    layout:
+      header:
+        - "&7[&eID&7] &8/ &7Type staff &f"
+        - "&7Operatør &8/ &7Grunn &8/ &7Vedtatt dato&f"
+      body:
+        - "&7[&e%ID%&7] / %TYPE%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7Side &e%PAGE%&7.||ttp:Trykk for neste side||cmd:/libertybans history %TARGET% %NEXTPAGE_KEY%"
+  warns:
+    usage: "&cBruk: /warns &e<spiller> [side]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 har ingen advarsler."
+    max-pages: "&7Side &e%PAGE%&7 eksisterer ikke."
+    permission:
+      command: "&7Du kan ikke se advarsler."
+    layout:
+      header: "&7[&eID&7] Operatør &8/ &7Grunn &8/ &7Gjenstående tid&f"
+      body: "&7[&e%ID%&7] %OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Side &e%PAGE%&7.||ttp:Trykk for neste side||cmd:/libertybans warns %TARGET% %NEXTPAGE_KEY%"
+  blame:
+    usage: "&cBruk: /blame &e<spiller> [side]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 har ikke straffet noen spillere."
+    max-pages: "&7Side &e%PAGE%&7 eksisterer ikke."
+    permission:
+      command: "&7Du kan ikke gjøre dette."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oSubjekt &8/ &7Type staffe&f"
+        - "&7Grunn &8/ &7Vedtatt dato&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM% &8 / &7%TYPE%&f"
+        - "&7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7Side &e%PAGE%&7.||ttp:Trykk for neste side||cmd:/libertybans blame %TARGET% %NEXTPAGE_KEY%"
+misc:
+  unknown-error: "&cEn ukjent feil oppstod."
+  sync-chat-denial-message: "&cSynkron chat nektet. &7Vennligst prøv igjen."
+  time:
+    fragments:
+      YEARS: "%VALUE% år"
+      MONTHS: "%VALUE% måneder"
+      WEEKS: "%VALUE% uker"
+      DAYS: "%VALUE% dager"
+      HOURS: "%VALUE% timer"
+      MINUTES: "%VALUE% minutter"
+    fallback-seconds: "%VALUE% sekunder"
+    grammar:
+      comma: true
+      and: "og "
+alts:
+  command:
+    header:
+      - "&7Alt-konto rapport for &c&o%TARGET%&7 tilsier.&f"
+      - "&7Sterk sannsynlighet - Samme adresse som utestengt spiller.&f"
+      - "&7Liten sannsynlighet - Koblet til utestengt spiller etter vanlig tidligere adresse"
+    separator: ""
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans alts %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cBruk: /alts &e<spiller>&c."
+    permission: "&cDu kan ikke sjekke alt-kontoer."
+    none-found: "&7Ingen alt brukere funnet."
+    oldest-first: true
+    per-page: 10
+  auto-show:
+    header:
+      - "&c&o%TARGET%&7 kan være en alt-konto. Rapport tilsier.&f"
+      - "&7Sterk sannsynlighet - Samme adresse som utestengt spiller.&f"
+      - "&7Liten sannsynlighet - Koblet til utestengt spiller etter tidligere felles adresse"
+    separator: ", "
+    footer: ""
+    oldest-first: true
+    limit: 4
+  formatting:
+    layout: "%RELEVANT_USER% &7(per %ADDRESS%) på %DATE_RECORDED% - %DETECTION_KIND%"
+    normal: "&cSterk sannsynlighet"
+    strict: "&eLiten sannsynlighet"
+    name-display:
+      banned: "&c&o%USERNAME%"
+      muted: "&e&o%USERNAME%"
+      not-punished: "&o%USERNAME%"
+account-history:
+  usage: "&cBruk: /accounthistory <delete|list>"
+  delete:
+    usage:
+      - "&cBruk: /accounthistory delete <spiller> <tidspunkt>.&f"
+      - "&7Tidsstemplet er i unix sekunder og er vanligvis hentet fra /accounthistory list"
+    permission: "&cDu kan ikke slette registrerte kontoer."
+    no-such-account: "&c%TARGET% har ingen registrert konto for det angitte tidsstemplet."
+    success: "&7Slettet den registrerte kontoen til &e%TARGET%"
+  listing:
+    header: "&7Kjente kontoer rapport for &c&o%TARGET%&7 tilsier."
+    separator: "
+"
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans accounthistory %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cBruk: /accounthistory list <spiller|ip>"
+    permission: "&cDu kan ikke føre opp registrerte kontoer."
+    none-found: "&7Ingen registrerte kontoer funnet"
+    layout: "%USERNAME% &7(på %ADDRESS%) ved %DATE_RECORDED% (%DATE_RECORDED_RAW%)||ttp:&7Klikk for å slette denne lagrede kontoen||cmd:/accounthistory delete %TARGET% %DATE_RECORDED_RAW%"
+    per-page: 10
+ip-records:
+  usage: "&cUsage: /libertybans ip-records <purge|whitelist>."
+  not-an-address: "&cArgument '%TARGET%' is not an IP address."
+  purge:
+    permission: "&cYou may not use this command."
+    success: "&aDeleted &e%COUNT%&a records relating to &7%ADDRESS&a."
+  whitelist:
+    not-enabled: "&cThis command is disabled (IP whitelisting is disabled in the configuration)."
+    usage: "&cUsage: /libertybans ip-records whitelist <add|remove|list>"
+    add:
+      success: "&aThe IP address &e%ADDRESS%&a was whitelisted."
+      failed: "&cThe IP address &e%ADDRESS%&c is already whitelisted."
+      permission: "&cYou may not add IPs to the whitelist."
+    remove:
+      success: "&aThe IP address &e%ADDRESS%&a was removed from the whitelist."
+      failed: "&cThe IP address &e%ADDRESS%&c is not on the whitelist."
+      permission: "&cYou may not remove IPs from the whitelist."
+    list:
+      usage: "&cUsage: /libertybans ip-records whitelist list [page]."
+      permission: "&cYou may not view the list of IPs on the whitelist."
+      no-pages: "&7There are no IP addresses on the whitelist."
+      max-pages: "&7Page &e%PAGE%&7 does not exist."
+      per-page: 10
+      layout:
+        header:
+          - "&e&oIP address &r&7at <date whitelisted> (by <staff member>)"
+        separator: "
+"
+        footer:
+          - "&7Page &e%PAGE%&7.||ttp:Click for next page||cmd:/libertybans ip-records whitelist list %NEXTPAGE_KEY%"
+        layout: "%ADDRESS% &r&7at %DATE_ADDED% (by %OPERATOR%)||ttp:&7Click to remove this IP address.||cmd:/libertybans ip-records whitelist remove %ADDRESS%"

@@ -28,6 +28,8 @@ import space.arim.api.env.PlatformHandle;
 import space.arim.api.env.sponge.SpongeAudienceRepresenter;
 import space.arim.api.env.sponge.SpongePlatformHandle;
 import space.arim.api.jsonchat.adventure.util.Adventure5Compat;
+import space.arim.libertybans.core.configlang.ConfigFileFactory;
+import space.arim.libertybans.core.configlang.StandaloneConfigFileFactory;
 import space.arim.libertybans.core.env.EnvEnforcer;
 import space.arim.libertybans.core.env.EnvMessageChannel;
 import space.arim.libertybans.core.env.EnvServerNameDetection;
@@ -88,5 +90,13 @@ public class SpongeBindModule {
 
 	public Adventure5Compat adventure5Compat() {
 		return Adventure5Compat.DEFAULT;
+	}
+
+	public ConfigFileFactory configFileFactory(StandaloneConfigFileFactory factory) {
+		return factory;
+	}
+
+	public space.arim.libertybans.core.event.PunishmentNotifier punishmentNotifier() {
+		return new space.arim.libertybans.core.event.PunishmentNotifier.NoOp();
 	}
 }

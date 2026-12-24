@@ -63,17 +63,20 @@ public final class CommandHandler extends BukkitCommandSkeleton implements Alias
 		private final Commands commands;
 		private final Plugin plugin;
 		private final CommandMapHelper commandMapHelper;
+		private final com.oxipro.cmu.platformsupport.api.IPlatformSupport platformSupport;
 
 		@Inject
 		public CommandHelper(InternalFormatter formatter, Interlocutor interlocutor,
 							 AudienceRepresenter<CommandSender> audienceRepresenter, Commands commands,
-							 Plugin plugin, CommandMapHelper commandMapHelper) {
+							 Plugin plugin, CommandMapHelper commandMapHelper,
+							 com.oxipro.cmu.platformsupport.api.IPlatformSupport platformSupport) {
 			this.formatter = formatter;
 			this.interlocutor = interlocutor;
 			this.audienceRepresenter = audienceRepresenter;
 			this.commands = commands;
 			this.plugin = plugin;
 			this.commandMapHelper = commandMapHelper;
+			this.platformSupport = platformSupport;
 		}
 
 		private CmdSender adaptSender(CommandSender platformSender) {
@@ -83,7 +86,7 @@ public final class CommandHandler extends BukkitCommandSkeleton implements Alias
 			} else {
 				operator = ConsoleOperator.INSTANCE;
 			}
-			return new SpigotCmdSender(formatter, interlocutor, audienceRepresenter, platformSender, operator, plugin);
+			return new SpigotCmdSender(formatter, interlocutor, audienceRepresenter, platformSender, operator, plugin, platformSupport);
 		}
 	}
 

@@ -29,7 +29,7 @@ import space.arim.libertybans.api.Operator;
 import space.arim.libertybans.api.PlayerOperator;
 import space.arim.libertybans.api.PlayerVictim;
 import space.arim.libertybans.api.Victim;
-import space.arim.libertybans.api.formatter.PunishmentFormatter;
+import space.arim.libertybans.core.config.InternalFormatter;
 import space.arim.libertybans.api.scope.ServerScope;
 import space.arim.libertybans.core.commands.CommandPackage;
 import space.arim.libertybans.core.config.Configs;
@@ -51,12 +51,12 @@ public class StandardArgumentParser implements ArgumentParser {
 	private final FactoryOfTheFuture futuresFactory;
 	private final Configs configs;
 	private final InternalScopeManager scopeManager;
-	private final PunishmentFormatter formatter;
+	private final InternalFormatter formatter;
 	private final UUIDManager uuidManager;
 
 	@Inject
 	public StandardArgumentParser(FactoryOfTheFuture futuresFactory, Configs configs, InternalScopeManager scopeManager,
-								  PunishmentFormatter formatter, UUIDManager uuidManager) {
+								  InternalFormatter formatter, UUIDManager uuidManager) {
 		this.futuresFactory = futuresFactory;
 		this.configs = configs;
 		this.scopeManager = scopeManager;
@@ -68,12 +68,12 @@ public class StandardArgumentParser implements ArgumentParser {
 		return futuresFactory.completedFuture(value);
 	}
 
-	private MessagesConfig.All all() {
-		return configs.getMessagesConfig().all();
+	private MessagesConfig.All all(CmdSender sender) {
+		return configs.getMessagesConfig(sender).all();
 	}
 
-	private MessagesConfig.All.NotFound notFound() {
-		return all().notFound();
+	private MessagesConfig.All.NotFound notFound(CmdSender sender) {
+		return all(sender).notFound();
 	}
 
 	private <R> CentralisedFuture<@Nullable R> parseUUIDIfPossible(CmdSender sender, String targetArg,
@@ -85,7 +85,7 @@ public class StandardArgumentParser implements ArgumentParser {
 				try {
 					uuid = UUID.fromString(targetArg);
 				} catch (IllegalArgumentException ex) {
-					sender.sendMessage(notFound().uuid().replaceText("%TARGET%", targetArg));
+					sender.sendMessage(notFound(sender).uuid().replaceText("%TARGET%", targetArg));
 					yield completedFuture(null);
 				}
 				yield ifUuid.apply(uuid);
@@ -97,7 +97,7 @@ public class StandardArgumentParser implements ArgumentParser {
 					mostSigBits = Long.parseUnsignedLong(targetArg.substring(0, 16), 16);
 					leastSigBits = Long.parseUnsignedLong(targetArg.substring(16, 32), 16);
 				} catch (NumberFormatException ex) {
-					sender.sendMessage(notFound().uuid().replaceText("%TARGET%", targetArg));
+					sender.sendMessage(notFound(sender).uuid().replaceText("%TARGET%", targetArg));
 					yield completedFuture(null);
 				}
 				yield ifUuid.apply(new UUID(mostSigBits, leastSigBits));
@@ -111,7 +111,7 @@ public class StandardArgumentParser implements ArgumentParser {
 		return parseUUIDIfPossible(sender, targetArg, this::completedFuture,
 				() -> uuidManager.lookupUUID(targetArg).thenApply((uuid) -> {
 					if (uuid.isEmpty()) {
-						sender.sendMessage(notFound().player().replaceText("%TARGET%", targetArg));
+						sender.sendMessage(notFound(sender).player().replaceText("%TARGET%", targetArg));
 						return null;
 					}
 					return uuid.get();
@@ -120,7 +120,7 @@ public class StandardArgumentParser implements ArgumentParser {
 
 	@Override
 	public CentralisedFuture<@Nullable Operator> parseOperator(CmdSender sender, String operatorArg) {
-		if (ContainsCI.containsIgnoreCase(configs.getMessagesConfig().formatting().consoleArguments(), operatorArg)) {
+		if (ContainsCI.containsIgnoreCase(configs.getMessagesConfig(sender).formatting().consoleArguments(), operatorArg)) {
 			return completedFuture(ConsoleOperator.INSTANCE);
 		}
 		return parseOrLookupUUID(sender, operatorArg)
@@ -146,7 +146,7 @@ public class StandardArgumentParser implements ArgumentParser {
 			});
 			case ADDRESS -> uuidManager.lookupAddress(targetArg).thenApply((address) -> {
 				if (address == null) {
-					sender.sendMessage(notFound().playerOrAddress().replaceText("%TARGET%", targetArg));
+					sender.sendMessage(notFound(sender).playerOrAddress().replaceText("%TARGET%", targetArg));
 					return null;
 				}
 				return AddressVictim.of(address);
@@ -165,14 +165,14 @@ public class StandardArgumentParser implements ArgumentParser {
 		return parseUUIDIfPossible(sender, targetArg, (uuid) -> {
 			return uuidManager.lookupLastAddress(uuid).thenApply((optAddress) -> {
 				if (optAddress.isEmpty()) {
-					sender.sendMessage(notFound().player().replaceText("%TARGET%", targetArg));
+					sender.sendMessage(notFound(sender).player().replaceText("%TARGET%", targetArg));
 					return null;
 				}
 				return new UUIDAndAddress(uuid, optAddress.get());
 			});
 		}, () -> uuidManager.lookupPlayer(targetArg).thenApply((optUuidAndAddress) -> {
 			if (optUuidAndAddress.isEmpty()) {
-				sender.sendMessage(notFound().player().replaceText("%TARGET%", targetArg));
+				sender.sendMessage(notFound(sender).player().replaceText("%TARGET%", targetArg));
 				return null;
 			}
 			return optUuidAndAddress.get();
@@ -195,13 +195,13 @@ public class StandardArgumentParser implements ArgumentParser {
 		} else if ((rawScopeInput = command.findHiddenArgumentSpecifiedValue("scope")) != null) {
 			Optional<ServerScope> parsed = scopeManager.parseFrom(rawScopeInput);
 			if (parsed.isEmpty()) {
-				sender.sendMessage(all().scopes().invalid().replaceText("%SCOPE_ARG%", rawScopeInput));
+				sender.sendMessage(all(sender).scopes().invalid().replaceText("%SCOPE_ARG%", rawScopeInput));
 				return null;
 			}
 			explicitScope = parsed.get();
 		} else {
 			if (requirePermissions && !sender.hasPermission("libertybans.scope.default")) {
-				sender.sendMessage(all().scopes().noPermissionForDefault());
+				sender.sendMessage(all(sender).scopes().noPermissionForDefault());
 				return null;
 			}
 			return how.defaultValue(scopeManager);
@@ -215,7 +215,7 @@ public class StandardArgumentParser implements ArgumentParser {
 				};
 			});
 			if (!sender.hasPermission("libertybans.scope." + permissionSuffix)) {
-				sender.sendMessage(all().scopes().noPermission().replaceText("%SCOPE%", formatter.formatScope(explicitScope)));
+				sender.sendMessage(all(sender).scopes().noPermission().replaceText("%SCOPE%", formatter.formatScope(explicitScope, sender.viewerId())));
 				return null;
 			}
 		}

@@ -123,12 +123,12 @@ public final class CheckUserCommand extends AbstractSubCommandGroup {
 								return completedFuture(null);
 							}
 							Punishment punishment = optMute.get();
-							return formatter.formatWithPunishment(config.layout(), punishment)
+							return formatter.formatWithPunishment(config.layout(), punishment, sender().viewerId())
 									.thenAccept(sender()::sendMessage);
 						});
 					}
 					Punishment punishment = optPunishment.get();
-					return formatter.formatWithPunishment(config.layout(), punishment)
+					return formatter.formatWithPunishment(config.layout(), punishment, sender().viewerId())
 							.thenAccept(sender()::sendMessage);
 				});
 			});

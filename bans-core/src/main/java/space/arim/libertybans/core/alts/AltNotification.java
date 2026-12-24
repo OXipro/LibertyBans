@@ -54,10 +54,11 @@ public class AltNotification {
 		if (response.data().isEmpty()) {
 			return futuresFactory.completedFuture(null);
 		}
-		Component notification = altCheckFormatter.formatMessage(
-				configs.getMessagesConfig().alts().autoShow(), response, name, -1
+		return envEnforcer.sendToThoseWithPermission("libertybans.alts.autoshow", viewerId ->
+				futuresFactory.completedFuture(altCheckFormatter.formatMessage(
+						configs.getMessagesConfig(viewerId).alts().autoShow(), response, name, -1, viewerId
+				))
 		);
-		return envEnforcer.sendToThoseWithPermission("libertybans.alts.autoshow", notification);
 	}
 
 }

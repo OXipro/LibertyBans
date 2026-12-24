@@ -100,7 +100,7 @@ public final class CheckPunishCommand extends AbstractSubCommandGroup {
 					return completedFuture(null);
 				}
 				Punishment punishment = optPunishment.get();
-				return formatter.formatWithPunishment(config.layout(), punishment).thenAccept(sender()::sendMessage);
+				return formatter.formatWithPunishment(config.layout(), punishment, sender().viewerId()).thenAccept(sender()::sendMessage);
 			});
 		}
 	}

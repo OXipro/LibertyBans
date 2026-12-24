@@ -53,6 +53,15 @@ public interface EnvEnforcer<@PlatformPlayer P> {
 	CentralisedFuture<Void> sendToThoseWithPermission(String permission, ComponentLike message);
 
 	/**
+	 * Broadcasts a punishment notification rendered in each recipient's language.
+	 */
+	default CentralisedFuture<Void> sendToThoseWithPermission(
+			String permission,
+			java.util.function.Function<java.util.UUID, CentralisedFuture<Component>> messageForViewer) {
+		return messageForViewer.apply(null).thenCompose(message -> sendToThoseWithPermission(permission, message));
+	}
+
+	/**
 	 * For all players with the specified permission, sends the message.
 	 *
 	 * @param permission the permission

@@ -27,7 +27,10 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
+import space.arim.libertybans.core.configlang.language.ConnectingPlayers;
+import space.arim.libertybans.core.cssdb.CssdbService;
 import space.arim.libertybans.core.env.PlatformListener;
 import space.arim.libertybans.core.scope.ServerNameListener;
 import space.arim.libertybans.core.selector.Guardian;
@@ -39,14 +42,19 @@ public final class JoinListener implements PlatformListener, Listener {
 	private final Guardian guardian;
 	private final ServerNameListener<Player, ?> serverNameListener;
 	private final SpigotEnforcer spigotEnforcer;
+	private final CssdbService cssdbService;
+	private final ConnectingPlayers connectingPlayers;
 
 	@Inject
 	public JoinListener(Plugin plugin, Guardian guardian,
-						ServerNameListener<Player, ?> serverNameListener, SpigotEnforcer spigotEnforcer) {
+						ServerNameListener<Player, ?> serverNameListener, SpigotEnforcer spigotEnforcer,
+						CssdbService cssdbService, ConnectingPlayers connectingPlayers) {
 		this.plugin = plugin;
         this.guardian = guardian;
         this.serverNameListener = serverNameListener;
         this.spigotEnforcer = spigotEnforcer;
+		this.cssdbService = cssdbService;
+		this.connectingPlayers = connectingPlayers;
     }
 
 	@Override
@@ -64,8 +72,16 @@ public final class JoinListener implements PlatformListener, Listener {
 	@EventHandler(priority = EventPriority.LOW)
 	public void onJoin(PlayerJoinEvent event) {
 		Player player = event.getPlayer();
+		cssdbService.loadPlayer(player.getUniqueId());
+		connectingPlayers.remember(player.getUniqueId(), player.getAddress().getAddress(), SpigotLocales.of(player));
 		guardian.onJoin(player, spigotEnforcer);
 		serverNameListener.onJoin(player, spigotEnforcer);
+	}
+
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onQuit(PlayerQuitEvent event) {
+		cssdbService.unloadPlayer(event.getPlayer().getUniqueId());
+		connectingPlayers.forget(event.getPlayer().getUniqueId());
 	}
 
 }

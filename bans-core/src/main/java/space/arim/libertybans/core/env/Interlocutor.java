@@ -48,7 +48,11 @@ public final class Interlocutor {
 	}
 
 	private MessagesConfig.Formatting.VictimDisplay conf() {
-		return configs.getMessagesConfig().formatting().victimDisplay();
+		return conf(null);
+	}
+
+	private MessagesConfig.Formatting.VictimDisplay conf(java.util.UUID viewerId) {
+		return configs.getMessagesConfig(viewerId).formatting().victimDisplay();
 	}
 
 	/**
@@ -60,7 +64,7 @@ public final class Interlocutor {
 	 */
 	public ComponentLike filterIpAddresses(CmdSender sender, ComponentLike message) {
 		if (!sender.hasPermission(PERMISSION_TO_VIEW_IPS) && shouldFilterIpAddresses()) {
-			return stripIpAddresses(message);
+			return stripIpAddresses(message, sender.viewerId());
 		}
 		return message;
 	}
@@ -72,8 +76,12 @@ public final class Interlocutor {
 	 * @return the new message
 	 */
 	public Component stripIpAddresses(ComponentLike message) {
+		return stripIpAddresses(message, null);
+	}
+
+	public Component stripIpAddresses(ComponentLike message, java.util.UUID viewerId) {
 		return message.asComponent().replaceText((config) -> {
-			config.match(IP_ADDRESS_PATTERN).replacement(conf().censoredIpAddress());
+			config.match(IP_ADDRESS_PATTERN).replacement(conf(viewerId).censoredIpAddress());
 		});
 	}
 

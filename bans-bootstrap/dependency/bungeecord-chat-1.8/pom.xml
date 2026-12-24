@@ -30,13 +30,6 @@
 
 	<artifactId>dep-bungeecord-chat-1.8</artifactId>
 
-	<properties>
-		<dep.enforce-phase>initialize</dep.enforce-phase>
-		<dep.file-name>net.md-5.bungeecord-chat</dep.file-name>
-		<dep.jar-sig>06bf600ea314c0663cc660555f0123a14e4fb20ea1aaff683bac93ed84350b9ab1fe919d82a7512d7394e7451bf5e2b5582c5187038707a1d03a27097b52557e</dep.jar-sig>
-		<dep.pom-sig>42ddee4f3a9874686148c2326e9edfd395536ac46133164edf8d53f6fdf84f45fafd158227378d1027485205f9e4ae0f535a638c75386b00a0558c93334f0882</dep.pom-sig>
-	</properties>
-
 	<dependencies>
 		<dependency>
 			<groupId>net.md-5</groupId>

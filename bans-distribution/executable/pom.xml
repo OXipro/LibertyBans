@@ -35,6 +35,56 @@
 		<finalName>LibertyBans_${project.version}</finalName>
 		<plugins>
 			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>create-unshaded-plugins-directory</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>mkdir</executable>
+							<arguments>
+								<argument>-p</argument>
+								<argument>${project.build.directory}/unshaded-plugins</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
+						<id>unpack-unshaded-bukkit-plugin</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>jar</executable>
+							<workingDirectory>${project.build.directory}/unshaded-plugins</workingDirectory>
+							<arguments>
+								<argument>xf</argument>
+								<argument>${maven.multiModuleProjectDirectory}/bans-env/spigot/plugin/target/original-LibertyBans-Bukkit.jar</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
+						<id>unpack-unshaded-velocity-plugin</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>jar</executable>
+							<workingDirectory>${project.build.directory}/unshaded-plugins</workingDirectory>
+							<arguments>
+								<argument>xf</argument>
+								<argument>${maven.multiModuleProjectDirectory}/bans-env/velocity/plugin/target/original-LibertyBans-Velocity.jar</argument>
+							</arguments>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-assembly-plugin</artifactId>
 				<executions>

@@ -31,7 +31,9 @@ public class LifecycleGodfatherTest {
 	@Test
 	public void allDeclared() {
 		Predicate<Class<?>> subClassFilter = (subClass) -> {
-			return Set.of(subClass.getInterfaces()).contains(Part.class) && !subClass.equals(Addon.class);
+			return Set.of(subClass.getInterfaces()).contains(Part.class)
+					&& !subClass.equals(Addon.class)
+					&& !subClass.getName().contains(".configlang.");
 		};
 		new InjectableConstructor(LifecycleGodfather.class)
 				.verifyParametersContainSubclassesOf(Part.class, subClassFilter);

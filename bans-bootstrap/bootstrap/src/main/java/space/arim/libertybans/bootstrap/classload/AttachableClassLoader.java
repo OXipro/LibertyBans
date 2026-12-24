@@ -19,16 +19,13 @@
 
 package space.arim.libertybans.bootstrap.classload;
 
-import space.arim.libertybans.bootstrap.depend.BootstrapException;
-import space.arim.libertybans.bootstrap.depend.JarAttachment;
-
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.Arrays;
 
-public final class AttachableClassLoader extends URLClassLoader implements JarAttachment {
+public final class AttachableClassLoader extends URLClassLoader {
 
 	static {
 		ClassLoader.registerAsParallelCapable();
@@ -38,13 +35,12 @@ public final class AttachableClassLoader extends URLClassLoader implements JarAt
 		super(classLoaderName, new URL[] {}, parent);
     }
 
-	@Override
 	public void addJarPath(Path jarFile) {
 		URL url;
 		try {
 			url = jarFile.toUri().toURL();
 		} catch (MalformedURLException ex) {
-			throw new BootstrapException("Unable to convert Path to URL", ex);
+			throw new IllegalStateException("Unable to convert Path to URL", ex);
 		}
 		addURL(url);
 	}

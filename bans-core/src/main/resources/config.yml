@@ -1,0 +1,115 @@
+# The main LibertyBans configuration
+# All options here can be updated with /libertybans reload
+
+language:
+  client-locale: true
+  ip-language: true
+  fallback: en_US
+
+date-formatting:
+  format: "dd/MM/yyyy kk:mm"
+  timezone: default
+
+reasons:
+  permit-blank: false
+  unspecified-reason-behavior: SUBSTITUTE_DEFAULT
+  default-reason: "No reason stated."
+
+duration-permissions:
+  enable: false
+  permissions-to-check:
+    - perm
+    - 30d
+    - 10d
+    - 4h
+
+enforcement:
+  address-strictness: NORMAL
+  alts-auto-show:
+    enable: false
+    show-which-alts: ALL_ALTS
+    enable-bypass-permission: false
+  connection-limiter:
+    enable: false
+    limit: 5
+    duration-seconds: 1800
+  mute-commands:
+    - me
+    - say
+    - msg
+    - reply
+    - r
+    - whisper
+    - w
+    - tell
+    - t
+    - clan chat
+  alt-account-expiration:
+    enable: false
+    expiration-time-days: 30
+  alts-registry:
+    servers-without-ip-registration:
+      - auth
+      - server-name
+    should-register-on-connection: true
+  ip-whitelist:
+    enable: false
+
+player-uuid-resolution:
+  server-type: ONLINE
+  web-api-resolvers:
+    - MOJANG
+  force-geyser-prefix: ""
+
+commands:
+  enable-tab-completion: true
+  tab-completion:
+    offline-player-names:
+      enable: false
+      retention-minutes: 4320
+      cache-refresh-seconds: 120
+    use-only-players-on-same-server: true
+    punishment-durations:
+      enable: false
+      durations-to-supply:
+        - perm
+        - 30d
+        - 10d
+        - 4h
+  aliases:
+    - ban
+    - ipban
+    - ban-ip:ipban
+    - mute
+    - ipmute
+    - warn
+    - ipwarn
+    - kick
+    - ipkick
+    - unban
+    - unbanip
+    - unmute
+    - unmuteip
+    - unwarn
+    - unwarnip
+    - banlist
+    - mutelist
+    - history
+    - warns
+    - blame
+    - alts
+    - accounthistory
+  use-composite-victims-by-default: false
+  blame-shows-active-only: true
+  show-applicable-for-history: false
+
+platforms:
+  game-servers:
+    # Dual install with Velocity: set true on backend Paper/Spigot so kicks are
+    # forwarded to the proxy. Leave false on Velocity itself.
+    use-plugin-messaging: false
+  proxies:
+    multiple-proxy-instances: false
+    enforce-server-switch: true
+  fabric:
+    register-commands-dynamically: true

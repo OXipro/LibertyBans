@@ -1,0 +1,376 @@
+fancy-name: Deutsch
+all:
+  prefix:
+    enable: true
+    value: "&6&lLibertyBans &8»&7 "
+  base-permission-message: "&cUnzureichende Berechtigung."
+  not-found:
+    player: "&c&o%TARGET%&7 wurde weder online noch offline gefunden."
+    uuid: "&c&o%TARGET%&7 ist keine valide UUID."
+    player-or-address: "&c&o%TARGET%&7 wurde weder online noch offline gefunden, und ist keine valide IP-Adresse."
+  usage: "&cUnbekannter Subcommand. Syntax:"
+  scopes:
+    invalid: "&cInvalid scope specified: &e%SCOPE_ARG%&c."
+    no-permission: "&cYou may not use scope &e%SCOPE%&c."
+    no-permission-for-default: "&cYou may not use this command without specifying a scope."
+admin:
+  no-permission: "&cSorry, du kannst das nicht benutzen."
+  ellipses: "&a..."
+  reloaded: "&aLibertybans wurde neugeladen"
+  reload-failed: "&cAn error occurred reloading the configuration. Please check the server console."
+  restarted: "&aLibertybans wurde neugestartet"
+  importing:
+    in-progress: "&cEs läuft bereits ein Import."
+    started: "&7Import wurde gestartet. In der Server-Konsole findest du mehr Details und den Fortschritt."
+    usage: "&cSyntax: /libertybans import <advancedban|litebans|vanilla|self>"
+    complete: "&7Import abgeschlossen."
+    failure: "&cImport fehlgeschlagen. In der Server-Konsole findest du mehr Details."
+  addons:
+    usage: "&cUsage: /libertybans addon <install|list|reload>"
+    listing:
+      message: "&b&lAddons Installed"
+      layout: "&7- %ADDON%"
+    install:
+      usage: "&cUsage: /libertybans addon install <addon>"
+      already-installed: "&aAddon &e%ADDON%&a is already installed or on the file system."
+      does-not-exist: "&cCannot find &e%ADDON%&c among the standard addon packages. &7If you want to use an external or custom addon, please install the jar directly to plugins/LibertyBans/addons."
+      installed: "&aInstalled addon &e%ADDON%&a. It will be loaded after the next server restart."
+    reload-addon:
+      usage: "&cUsage: /libertybans addon reload <addon>. To reload all addons, /libertybans reload will suffice."
+      does-not-exist: "&cThat addon does not exist."
+      success: "&aReloaded addon &e%ADDON%&a."
+      failed: "&cAn error occurred reloading addon configuration. Please check the server console."
+formatting:
+  id-display:
+    scrambling-algorithm: NONE
+    number-of-algorithm-runs: 2
+    base: 10
+    capitalize-letters-in-display: false
+  permanent-arguments:
+    - perm
+    - permanent
+    - permanently
+    - perma
+    - dauerhaft
+    - unendlich
+    - bigmacbanndenweg
+  permanent-display:
+    duration: ∞
+    relative: Permanent
+    absolute: Nie
+  no-time-remaining-display: N/A
+  victim-display:
+    censor-ip-addresses: false
+    censored-ip-address: "<censored IP address>"
+    player-name-unknown: -NameUnknown-
+  console-arguments:
+    - console
+    - konsole
+  console-display: Konsole
+  global-scope-display: Alle Server
+  punishment-type-display:
+    ban: Ban
+    mute: Mute
+    warn: Warn
+    kick: Kick
+    MUTE: Mute
+    WARN: Warn
+    KICK: Kick
+    BAN: Ban
+  punishment-type-verb-display:
+    ban: Banned
+    mute: Muted
+    warn: Warned
+    kick: Kicked
+    MUTE: gemuted
+    WARN: verwarnt
+    KICK: gekickt
+    BAN: gebannt
+  punishment-expired-display:
+    not-expired: Aktiv
+    expired: Ausgelaufen
+  silence:
+    silent: "&7 [&f&oSilent&r&7]"
+    not-silent: ""
+  track-display:
+    no-track: No track
+    no-track-id: No track ID
+    no-track-namespace: (none)
+    track-display-names:
+      hacking: Hacking
+      spam: Spamming
+additions:
+  bans:
+    permission:
+      uuid: "&cDu kannst das nicht für Spieler tun."
+      ip-address: "&cDu kannst das nicht für IP-Adressen tun."
+      both: "&cDu kannst das nicht für Spieler / IP-Adressen tun."
+      duration: "&cDu kannst das nicht für &e%DURATION%&c tun."
+    usage: "&cSyntax: /ban &e<Spieler> [Zeit] <Grund>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be banned."
+    conflicting: "&c&o%TARGET%&7 ist schon gebannt."
+    success:
+      message: "&aBan erfolgreich!"
+      notification: "&c&o%OPERATOR%&7 hat &c&o%VICTIM%&7 wegen &e&o%REASON%&7 für &a&o%DURATION%&7 gebannt."
+    layout:
+      - "&7&lBanned&f"
+      - "&cDauer: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lGrund&f"
+      - "&7%REASON%&f"
+      - ""
+      - "&3&lDer Ban ist nicht gerechtfertigt?&f"
+      - "&cWebsite: &7website"
+      - "&cDiscord: &7discord"
+  mutes:
+    permission:
+      uuid: "&cDu kannst das nicht für Spieler tun."
+      ip-address: "&cDu kannst das nicht für IP-Adressen tun."
+      both: "&cDu kannst das nicht für Spieler / IP-Adressen tun."
+      duration: "&cDu kannst das nicht für &e%DURATION%&c tun."
+    usage: "&cSyntax: /mute &e<Spieler> [Zeit] <Grund>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be muted."
+    conflicting: "&c&o%TARGET%&7 ist schon gemuted."
+    success:
+      message: "&aMute erfolgreich!"
+      notification: "&c&o%OPERATOR%&7 hat &c&o%VICTIM%&7 wegen &e&o%REASON%&7 für &a&o%DURATION%&7 gemuted."
+    layout:
+      - "&7&lMuted&f"
+      - "&cDauer: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lGrund&f"
+      - "&7%REASON%"
+  warns:
+    permission:
+      uuid: "&cDu kannst das nicht für Spieler tun."
+      ip-address: "&cDu kannst das nicht für IP-Adressen tun."
+      both: "&cDu kannst das nicht für Spieler / IP-Adressen tun."
+      duration: "&cDu kannst das nicht für &e%DURATION%&c tun."
+    usage: "&cSyntax: /warn &e<Spieler> [Zeit] <Grund>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be warned."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&aWarn erfolgreich!"
+      notification: "&c&o%OPERATOR%&7 hat &c&o%VICTIM%&7 wegen &e&o%REASON%&7 für &a&o%DURATION%&7 verwarnt."
+    layout:
+      - "&7&lWarned&f"
+      - "&cDauer: &e%TIME_REMAINING%&f"
+      - ""
+      - "&c&lGrund&f"
+      - "&7%REASON%"
+  kicks:
+    permission:
+      uuid: "&cDu kannst das nicht für Spieler tun."
+      ip-address: "&cDu kannst das nicht für IP-Adressen tun."
+      both: "&cDu kannst das nicht für Spieler / IP-Adressen tun."
+    usage: "&cSyntax: /kick &e<Spieler> <Grund>&c."
+    exempted: "&c&o%TARGET%&r&7 cannot be kicked."
+    conflicting: "&cUnable to add punishment due to a conflict, but a conflict is impossible. Please report this as a bug"
+    success:
+      message: "&aKick erfolgreich!"
+      notification: "&c&o%OPERATOR%&7 hat &c&o%VICTIM%&7 wegen &e&o%REASON%&7 gekickt."
+    layout:
+      - "&7&lKicked&f"
+      - ""
+      - "&c&lGrund&f"
+      - "&7%REASON%"
+    must-be-online: "&c&o%TARGET%&7 muss online sein."
+removals:
+  bans:
+    permission:
+      uuid: "&cDu kannst das nicht für Spieler tun."
+      ip-address: "&cDu kannst das nicht für IP-Adressen tun."
+      both: "&cDu kannst das nicht für Spieler / IP-Adressen tun."
+    usage: "&cSyntax: /unban &e<Spieler>&c."
+    not-found: "&c&o%TARGET%&7 ist nicht gebannt."
+    success:
+      message: "&aUnban erfolgreich!"
+      notification: "&c&o%UNOPERATOR%&7 hat &c&o%VICTIM%&7 entbannt."
+  mutes:
+    permission:
+      uuid: "&cDu kannst das nicht für Spieler tun."
+      ip-address: "&cDu kannst das nicht für IP-Adressen tun."
+      both: "&cDu kannst das nicht für Spieler / IP-Adressen tun."
+    usage: "&cSyntax: /unmute &e<Spieler>&c."
+    not-found: "&c&o%TARGET%&7 ist nicht gemuted."
+    success:
+      message: "&aUnmute erfolgreich!"
+      notification: "&c&o%UNOPERATOR%&7 hat &c&o%VICTIM%&7 geunmuted."
+  warns:
+    permission:
+      uuid: "&cDu kannst das nicht für Spieler tun."
+      ip-address: "&cDu kannst das nicht für IP-Adressen tun."
+      both: "&cDu kannst das nicht für Spieler / IP-Adressen tun."
+    usage: "&cSyntax: /unwarn &e<Spieler> <ID>&c."
+    not-found: "&c&o%TARGET%&7 hat keine Warnung mit ID &c&o%ID%&7."
+    success:
+      message: "&aUnwarn erfolgreich!"
+      notification: "&c&o%UNOPERATOR%&7 hat &c&o%VICTIM%&7 unwarned."
+    not-a-number: "&c&o%ID_ARG%&7 ist keine Nummer."
+lists:
+  ban-list:
+    usage: "&cSyntax: /banlist &e[Seite]"
+    per-page: 10
+    no-pages: "&7Es gibt keine aktiven Bans."
+    max-pages: "&7Seite &e%PAGE%&7 existiert nicht."
+    permission:
+      command: "&7Du darfst die Banlist nicht sehen."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oSpieler&f"
+        - "&7Ausführender &8/ &7Grund &8/ &7Verbleibende Zeit&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Seite &e%PAGE%&7.||ttp:Klicke für die nächste Seite||cmd:/libertybans banlist %NEXTPAGE_KEY%"
+  mute-list:
+    usage: "&cSyntax: /mutelist &e[Seite]"
+    per-page: 10
+    no-pages: "&7Es gibt keine aktiven Mutes."
+    max-pages: "&7Seite &e%PAGE%&7 existiert nicht."
+    permission:
+      command: "&7Du darfst die Mutelist nicht sehen."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oSpieler&f"
+        - "&7Ausführender &8/ &7Grund &8/ &7Verbleibende Zeit&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Seite &e%PAGE%&7.||ttp:Klicke für die nächste Seite||cmd:/libertybans mutelist %NEXTPAGE_KEY%"
+  history:
+    usage: "&cSyntax: /history &e<Spieler> [Seite]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 hat keine History."
+    max-pages: "&7Seite &e%PAGE%&7 existiert nicht."
+    permission:
+      command: "&7Du darfst die History nicht sehen."
+    layout:
+      header:
+        - "&7[&eID&7] &8/ &7Bestrafungstyp&f"
+        - "&7Ausführender &8/ &7Grund &8/ &7Erlassdatum&f"
+      body:
+        - "&7[&e%ID%&7] / %TYPE%&f"
+        - "&7%OPERATOR% &8/ &7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7Seite &e%PAGE%&7.||ttp:Klicke für die nächste Seite||cmd:/libertybans history %TARGET% %NEXTPAGE_KEY%"
+  warns:
+    usage: "&cSyntax: /warns &e<Spieler> [Seite]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 hat keine Warns."
+    max-pages: "&7Seite &e%PAGE%&7 existiert nicht."
+    permission:
+      command: "&7Du darfst keine Warns sehen."
+    layout:
+      header: "&7[&eID&7] Ausführender &8/ &7Grund &8/ &7Verbleibende Zeit&f"
+      body: "&7[&e%ID%&7] %OPERATOR% &8/ &7%REASON% &8/ &7%TIME_REMAINING%&f"
+      footer: "&7Seite &e%PAGE%&7.||ttp:Klicke für die nächste Seite||cmd:/libertybans warns %TARGET% %NEXTPAGE_KEY%"
+  blame:
+    usage: "&cSyntax: /blame &e<Spieler> [Seite]"
+    per-page: 10
+    no-pages: "&c&o%TARGET%&7 hat noch niemanden bestraft."
+    max-pages: "&7Seite &e%PAGE%&7 existiert nicht."
+    permission:
+      command: "&7Du darfst Blame nicht nutzen."
+    layout:
+      header:
+        - "&7[&eID&7] &e&oSpieler &8/ &7Bestrafungstyp&f"
+        - "&7Grund &8/ &7Erlassdatum&f"
+      body:
+        - "&7[&e%ID%&7] &e&o%VICTIM% &8 / &7%TYPE%&f"
+        - "&7%REASON% &8/ &7%START_DATE%&f"
+      footer: "&7Seite &e%PAGE%&7.||ttp:Klicke für die nächste Seite||cmd:/libertybans blame %TARGET% %NEXTPAGE_KEY%"
+misc:
+  unknown-error: "&cEs ist ein unbekannter Fehler aufgetreten."
+  sync-chat-denial-message: "&cChatfehler (Synchronisation). &7Bitte versuche es nochmal."
+  time:
+    fragments:
+      YEARS: "%VALUE% Jahre"
+      MONTHS: "%VALUE% Monate"
+      WEEKS: "%VALUE% Wochen"
+      DAYS: "%VALUE% Tage"
+      HOURS: "%VALUE% Stunden"
+      MINUTES: "%VALUE% Minuten"
+    fallback-seconds: "%VALUE% Sekunden"
+    grammar:
+      comma: true
+      and: "und "
+alts:
+  command:
+    header:
+      - "&7Alt Account Meldung f+r &c&o%TARGET%&7.&f"
+      - "&7Hohe Wahrscheinlichkeit - Selbe Adresse wie ein gebannter Spieler.&f"
+      - "&7Geringe Wahrscheinlichkeit -  Verbindung zu gesperrtem Spieler durch gemeinsame frühere Adresse"
+    separator: ""
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans alts %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cSyntax: /alts &e<Spieler>&c."
+    permission: "&cDu darfst Alts nicht überprüfen."
+    none-found: "&7Keine Alt Accounts gefunden"
+    oldest-first: true
+    per-page: 10
+  auto-show:
+    header:
+      - "&c&o%TARGET%&7 könnte ein Alt Account sein.&f"
+      - "&7Hohe Wahrscheinlichkeit - Selbe Adresse wie ein gebannter Spieler.&f"
+      - "&7Geringe Wahrscheinlichkeit -  Verbindung zu gesperrtem Spieler durch gemeinsame frühere Adresse"
+    separator: ", "
+    footer: ""
+    oldest-first: true
+    limit: 4
+  formatting:
+    layout: "%RELEVANT_USER% &7(via %ADDRESS%) um %DATE_RECORDED% - %DETECTION_KIND%"
+    normal: "&cHohe Wahrscheinlichkeit"
+    strict: "&eGeringe Wahrscheinlichkeit"
+    name-display:
+      banned: "&c&o%USERNAME%"
+      muted: "&e&o%USERNAME%"
+      not-punished: "&o%USERNAME%"
+account-history:
+  usage: "&cSyntax: /accounthistory <delete|list>"
+  delete:
+    usage:
+      - "&cSyntax: /accounthistory delete <Spieler> <Timestamp>.&f"
+      - "&7Der Timestamp (in Unix-Sekunden) kann von /accounthistory list bekommen werden"
+    permission: "&cDu darfst aufgenommene Accounts nicht löschen."
+    no-such-account: "&c%TARGET% hat, für den angegebenen Timestamp, keinen aufgenommenen Account."
+    success: "&7Aufgenommenen Account von &e%TARGET% &7erfolgreich gelöscht."
+  listing:
+    header: "&7Bekannte Account Meldungen für &c&o%TARGET%&7."
+    separator: "
+"
+    footer: "&7<Next Page>||ttp:Click for next page||cmd:/libertybans accounthistory %TARGET% %NEXTPAGE_KEY%"
+    usage: "&cSyntax: /accounthistory list <Spieler|IP>"
+    permission: "&cDu darfst aufgenommene Accounts nicht listen."
+    none-found: "&7Keine aufgenommen Accounts gefunden."
+    layout: "%USERNAME% &7(via %ADDRESS%) um %DATE_RECORDED% (%DATE_RECORDED_RAW%)||ttp:&7Klicke, um diesen gespeicherten Account zu löschen||cmd:/accounthistory delete %TARGET% %DATE_RECORDED_RAW%"
+    per-page: 10
+ip-records:
+  usage: "&cUsage: /libertybans ip-records <purge|whitelist>."
+  not-an-address: "&cArgument '%TARGET%' is not an IP address."
+  purge:
+    permission: "&cYou may not use this command."
+    success: "&aDeleted &e%COUNT%&a records relating to &7%ADDRESS&a."
+  whitelist:
+    not-enabled: "&cThis command is disabled (IP whitelisting is disabled in the configuration)."
+    usage: "&cUsage: /libertybans ip-records whitelist <add|remove|list>"
+    add:
+      success: "&aThe IP address &e%ADDRESS%&a was whitelisted."
+      failed: "&cThe IP address &e%ADDRESS%&c is already whitelisted."
+      permission: "&cYou may not add IPs to the whitelist."
+    remove:
+      success: "&aThe IP address &e%ADDRESS%&a was removed from the whitelist."
+      failed: "&cThe IP address &e%ADDRESS%&c is not on the whitelist."
+      permission: "&cYou may not remove IPs from the whitelist."
+    list:
+      usage: "&cUsage: /libertybans ip-records whitelist list [page]."
+      permission: "&cYou may not view the list of IPs on the whitelist."
+      no-pages: "&7There are no IP addresses on the whitelist."
+      max-pages: "&7Page &e%PAGE%&7 does not exist."
+      per-page: 10
+      layout:
+        header:
+          - "&e&oIP address &r&7at <date whitelisted> (by <staff member>)"
+        separator: "
+"
+        footer:
+          - "&7Page &e%PAGE%&7.||ttp:Click for next page||cmd:/libertybans ip-records whitelist list %NEXTPAGE_KEY%"
+        layout: "%ADDRESS% &r&7at %DATE_ADDED% (by %OPERATOR%)||ttp:&7Click to remove this IP address.||cmd:/libertybans ip-records whitelist remove %ADDRESS%"

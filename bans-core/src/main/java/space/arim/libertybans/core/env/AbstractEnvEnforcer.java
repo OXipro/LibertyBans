@@ -64,6 +64,29 @@ public abstract class AbstractEnvEnforcer<P> implements EnvEnforcer<P> {
 	}
 
 	@Override
+	public CentralisedFuture<Void> sendToThoseWithPermission(
+			String permission,
+			java.util.function.Function<java.util.UUID, space.arim.omnibus.util.concurrent.CentralisedFuture<Component>> messageForViewer) {
+		return doForAllPlayers((players) -> {
+			for (P player : players) {
+				if (!hasPermission(player, permission)) {
+					continue;
+				}
+				java.util.UUID viewerId = getUniqueIdFor(player);
+				Component notification = messageForViewer.apply(viewerId).join();
+				Component prefixed = formatter instanceof space.arim.libertybans.core.config.Formatter concrete
+						? concrete.prefix(notification, viewerId).asComponent()
+						: formatter.prefix(notification).asComponent();
+				if (interlocutor.shouldFilterIpAddresses()
+						&& !hasPermission(player, Interlocutor.PERMISSION_TO_VIEW_IPS)) {
+					prefixed = interlocutor.stripIpAddresses(prefixed, viewerId);
+				}
+				sendMessageNoPrefix(player, prefixed);
+			}
+		});
+	}
+
+	@Override
 	public final CentralisedFuture<Void> sendToThoseWithPermissionNoPrefix(String permission, ComponentLike message) {
 		return sendToThoseWithPermissionNoPrefixComponent(permission, message.asComponent());
 	}
@@ -94,7 +117,7 @@ public abstract class AbstractEnvEnforcer<P> implements EnvEnforcer<P> {
 	}
 
 	@Override
-	public final void sendMessageNoPrefix(P player, ComponentLike message) {
+	public void sendMessageNoPrefix(P player, ComponentLike message) {
 		audienceRepresenter.toAudience(player).sendMessage(message);
 	}
 

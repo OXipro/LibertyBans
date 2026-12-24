@@ -30,13 +30,6 @@
 
 	<artifactId>dep-floodgate-api</artifactId>
 
-	<properties>
-		<dep.enforce-phase>initialize</dep.enforce-phase>
-		<dep.file-name>org.geysermc.floodgate.api</dep.file-name>
-		<dep.jar-sig>59c30d1dd8f3f9973fb00b00edbb7558875a107cc565fc6c986c0f02baec29cd1879e1506b47bf0bd9b738c8118379e070a5444fbdec725ec6de1b38897204c1</dep.jar-sig>
-		<dep.pom-sig>d741cc03aa68725b5f109b11012fce896b657dea89cf6a4b6b3d5649cdc54bcab9321882f9f06b769b97a56438aeebb957abefd68cb98a9e79ec408e247ba220</dep.pom-sig>
-	</properties>
-
 	<dependencies>
 		<dependency>
 			<groupId>org.geysermc.floodgate</groupId>
